@@ -48,16 +48,16 @@ import '../M-UNI-Seal/MUniSeal.css';
 import './DiaphragmAodd.css';
 
 // existing product photographs - kept exactly as they are
-import imgDiaphragm from './assets/Diaphragm.png';
-import imgShaft from './assets/PILOT Shaft.png';
-import imgBall from './assets/PTFE Ball.png';
-import imgOring from './assets/PTFE O-Ring.png';
-import imgSeat from './assets/PTFE Seat.png';
+import imgDiaphragm from './assets/Diaphragm.webp';
+import imgShaft from './assets/PILOT Shaft.webp';
+import imgBall from './assets/PTFE Ball.webp';
+import imgOring from './assets/PTFE O-Ring.webp';
+import imgSeat from './assets/PTFE Seat.webp';
 // supporting photographs added for the new sections
 import refBalls from './assets/ref/balls-and-seats-group.webp';
-import refDiaphragmFace from './assets/ref/diaphragm-face.png';
-import refShaft from './assets/ref/pilot-shaft.png';
-import refOring from './assets/ref/ptfe-oring.png';
+import refDiaphragmFace from './assets/ref/diaphragm-face.webp';
+import refShaft from './assets/ref/pilot-shaft.webp';
+import refOring from './assets/ref/ptfe-oring.webp';
 import refSeat from './assets/ref/valve-seat.webp';
 import refPumps from './assets/ref/pumps-installed.webp';
 

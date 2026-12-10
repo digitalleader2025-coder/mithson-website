@@ -3,10 +3,10 @@ import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import StaggeredText from '../StaggeredText';
 import './OurJourney.css';
 
-import Img1996 from '../../../assets/history/FCS.png';
-import Img2000s from '../../../assets/history/SpringEnergized.png';
-import Img2010s from '../../../assets/history/Certifications.png';
-import ImgToday from '../../../assets/history/Mithson.png';
+import Img1996 from '../../../assets/history/FCS.webp';
+import Img2000s from '../../../assets/history/SpringEnergized.webp';
+import Img2010s from '../../../assets/history/Certifications.webp';
+import ImgToday from '../../../assets/history/Mithson.webp';
 
 import { company } from '../../../content/company';
 

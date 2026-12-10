@@ -2,8 +2,8 @@
 // Rules the brief sets: no FDA, USP Class VI, ISO 10993, GMP or cleanroom claims; only
 // ISO 9001:2015 is stated as a Mithson certification; suitability is always application-specific.
 import hero from '../../assets/industries/Life Science.webp';
-import labAutomation from '../../assets/industries/life-science/lab-automation.jpg';
-import sampleTrack from '../../assets/industries/life-science/sample-track.jpg';
+import labAutomation from '../../assets/industries/life-science/lab-automation.webp';
+import sampleTrack from '../../assets/industries/life-science/sample-track.webp';
 import * as img from './images';
 
 const { PATHS } = img;

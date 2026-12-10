@@ -36,11 +36,11 @@ import {
 import '../MITH-PLATE/MithPlate.css';
 import './MUniSeal.css';
 
-import imgCanti from './assets/genre/Canti Seals.png';
-import imgCoil from './assets/genre/Coil Seals.png';
-import imgHeli from './assets/genre/Heli Seals.png';
-import imgIdFace from './assets/genre/ID Face Seals.png';
-import imgOdFace from './assets/genre/OD Face Seals.png';
+import imgCanti from './assets/genre/Canti Seals.webp';
+import imgCoil from './assets/genre/Coil Seals.webp';
+import imgHeli from './assets/genre/Heli Seals.webp';
+import imgIdFace from './assets/genre/ID Face Seals.webp';
+import imgOdFace from './assets/genre/OD Face Seals.webp';
 import imgPtfeRod from './assets/ref/ptfe-rod.webp';
 import imgFilledPtfe from './assets/ref/filled-ptfe.webp';
 import imgPtfeRods from './assets/ref/ptfe-rods.webp';

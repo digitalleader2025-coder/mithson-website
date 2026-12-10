@@ -3,15 +3,15 @@
 // back-up ring's -60°C to +260°C is a typical PEEK reference and its pressure is application-
 // specific; API, NORSOK and ISO are standards the equipment refers to, never certifications
 // claimed for every Mithson product; temperature ranges are indicative material-family values.
-import imgUnifiedStack from '../assets/downhole/Unified Stack Seal.png';
-import imgPacker from '../assets/downhole/Packer.png';
-import imgRgdOring from '../assets/downhole/RGD O-Ring.png';
-import imgPeekBackup from '../assets/downhole/Peek Back-Up Ring.png';
-import imgValve from '../pages/Products/Seals-Valve/assets/Peek Seat Ring.png';
-import imgPlugLined from '../pages/Products/Plug-Lined-Valve/assets/PFA Lined Disc.png';
-import imgHydraulic from '../pages/Products/Seals-Hydraulic/assets/Piston Seals.png';
-import imgUniLube from '../pages/Products/UNI-LUBE-Bearing/assets/Main Image.png';
-import imgDiaphragm from '../pages/Products/Diaphragm-AODD/assets/Diaphragm.png';
+import imgUnifiedStack from '../assets/downhole/Unified Stack Seal.webp';
+import imgPacker from '../assets/downhole/Packer.webp';
+import imgRgdOring from '../assets/downhole/RGD O-Ring.webp';
+import imgPeekBackup from '../assets/downhole/Peek Back-Up Ring.webp';
+import imgValve from '../pages/Products/Seals-Valve/assets/Peek Seat Ring.webp';
+import imgPlugLined from '../pages/Products/Plug-Lined-Valve/assets/PFA Lined Disc.webp';
+import imgHydraulic from '../pages/Products/Seals-Hydraulic/assets/Piston Seals.webp';
+import imgUniLube from '../pages/Products/UNI-LUBE-Bearing/assets/Main Image.webp';
+import imgDiaphragm from '../pages/Products/Diaphragm-AODD/assets/Diaphragm.webp';
 import imgMolded from '../pages/Products/CustomManufacturing/assets/molded/seals-range.webp';
 import imgMachined from '../pages/Products/CustomManufacturing/assets/machined/parts-custom-blocks.webp';
 

@@ -1,9 +1,9 @@
 // Product data for the Oil & Gas Seal family pages, moved here unchanged from each page so the
 // Oil & Gas Seal and Downhole Tools overview pages can show the same products and photos.
-import imgStemPacking from '../assets/api6a/Stem Packing Set.png';
-import imgStemSeal from '../assets/api6a/Stem Seal.png';
-import imgFaceSeal from '../assets/api6a/ID OD Seal.png';
-import imgBopSeal from '../assets/api6a/BOP Seal.png';
+import imgStemPacking from '../assets/api6a/Stem Packing Set.webp';
+import imgStemSeal from '../assets/api6a/Stem Seal.webp';
+import imgFaceSeal from '../assets/api6a/ID OD Seal.webp';
+import imgBopSeal from '../assets/api6a/BOP Seal.webp';
 
 export const api6aItems = [
   { 
@@ -36,10 +36,10 @@ export const api6aItems = [
   }
 ];
 
-import imgPlungerPacking from '../assets/wellservice/Plunger Packing Set.png';
-import imgPumpPacking from '../assets/wellservice/Pump Packing Set.png';
-import imgValveSeat from '../assets/wellservice/Valve Seat Insert.png';
-import imgMudPumpLiner from '../assets/wellservice/Mud Pump Liner Seal.png';
+import imgPlungerPacking from '../assets/wellservice/Plunger Packing Set.webp';
+import imgPumpPacking from '../assets/wellservice/Pump Packing Set.webp';
+import imgValveSeat from '../assets/wellservice/Valve Seat Insert.webp';
+import imgMudPumpLiner from '../assets/wellservice/Mud Pump Liner Seal.webp';
 
 export const wellServiceItems = [
   { 
@@ -72,10 +72,10 @@ export const wellServiceItems = [
   }
 ];
 
-import imgBodyBonnet from '../assets/api6d/Body-Bonnet Seal.png';
-import imgSeatRetainer from '../assets/api6d/Seat Retainer.png';
-import imgPeekSeatRing from '../assets/api6d/Peek Seat Ring.png';
-import imgLngSeal from '../assets/api6d/LNG Seal.png';
+import imgBodyBonnet from '../assets/api6d/Body-Bonnet Seal.webp';
+import imgSeatRetainer from '../assets/api6d/Seat Retainer.webp';
+import imgPeekSeatRing from '../assets/api6d/Peek Seat Ring.webp';
+import imgLngSeal from '../assets/api6d/LNG Seal.webp';
 
 export const api6dItems = [
   { 
@@ -108,10 +108,10 @@ export const api6dItems = [
   }
 ];
 
-import imgUnifiedStack from '../assets/downhole/Unified Stack Seal.png';
-import imgPacker from '../assets/downhole/Packer.png';
-import imgRgdOring from '../assets/downhole/RGD O-Ring.png';
-import imgPeekBackup from '../assets/downhole/Peek Back-Up Ring.png';
+import imgUnifiedStack from '../assets/downhole/Unified Stack Seal.webp';
+import imgPacker from '../assets/downhole/Packer.webp';
+import imgRgdOring from '../assets/downhole/RGD O-Ring.webp';
+import imgPeekBackup from '../assets/downhole/Peek Back-Up Ring.webp';
 
 export const downholeItems = [
   { 

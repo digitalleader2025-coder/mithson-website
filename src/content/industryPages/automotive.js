@@ -3,7 +3,7 @@
 // rating or service-life guarantee; the old PEEK 260°C and gasket 150°C / 50 bar figures are not
 // shown because Mithson has not confirmed the grade and design behind them.
 import hero from '../../assets/industries/Automotive.webp';
-import gears from '../../assets/industries/automotive/gears-close.jpg';
+import gears from '../../assets/industries/automotive/gears-close.webp';
 import * as img from './images';
 
 const { PATHS } = img;

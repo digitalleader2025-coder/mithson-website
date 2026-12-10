@@ -37,19 +37,19 @@ import '../M-UNI-Seal/MUniSeal.css';
 import './CustomMolded.css';
 
 // supporting photographs for the new sections
-import imgSealsGaskets from '../CustomManufacturing/assets/molded/seals-gaskets.png';
-import imgGasketsColour from '../CustomManufacturing/assets/molded/gaskets-colour.png';
-import imgPolymerBushes from '../CustomManufacturing/assets/molded/polymer-bushes.png';
+import imgSealsGaskets from '../CustomManufacturing/assets/molded/seals-gaskets.webp';
+import imgGasketsColour from '../CustomManufacturing/assets/molded/gaskets-colour.webp';
+import imgPolymerBushes from '../CustomManufacturing/assets/molded/polymer-bushes.webp';
 import imgPtfeBushes from '../CustomManufacturing/assets/molded/ptfe-bushes.webp';
 import imgDiaphragmsGroup from '../CustomManufacturing/assets/molded/diaphragms-group.webp';
-import imgDiaphragmsRow from '../CustomManufacturing/assets/molded/diaphragms-row.png';
+import imgDiaphragmsRow from '../CustomManufacturing/assets/molded/diaphragms-row.webp';
 import imgPuParts from '../CustomManufacturing/assets/molded/pu-parts.webp';
 import imgRubberRange from '../CustomManufacturing/assets/molded/rubber-range.webp';
-import imgBonded from '../CustomManufacturing/assets/molded/rubber-metal-bonded.png';
+import imgBonded from '../CustomManufacturing/assets/molded/rubber-metal-bonded.webp';
 import imgSealsRange from '../CustomManufacturing/assets/molded/seals-range.webp';
-import imgPtfeMachined from '../CustomManufacturing/assets/molded/ptfe-machined.png';
+import imgPtfeMachined from '../CustomManufacturing/assets/molded/ptfe-machined.webp';
 import imgPtfePress from '../CustomManufacturing/assets/molded/ptfe-press.webp';
-import imgCompressionTooling from '../CustomManufacturing/assets/molded/compression-tooling.png';
+import imgCompressionTooling from '../CustomManufacturing/assets/molded/compression-tooling.webp';
 import imgOilGasSkid from '../CustomManufacturing/assets/molded/oil-gas-skid.webp';
 
 const IMAGES = {

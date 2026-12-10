@@ -2,8 +2,8 @@
 // Rules the brief sets: no robotics-specific certifications; no temperature, pressure, speed or
 // load ratings; no maintenance-free or service-life promises; Mithson makes components, not robots.
 import hero from '../../assets/industries/Robotics.webp';
-import robotArm from '../../assets/industries/robotics/robot-arm-white.jpg';
-import robotLine from '../../assets/industries/robotics/robot-line.jpg';
+import robotArm from '../../assets/industries/robotics/robot-arm-white.webp';
+import robotLine from '../../assets/industries/robotics/robot-line.webp';
 import * as img from './images';
 
 const { PATHS } = img;

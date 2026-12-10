@@ -50,12 +50,12 @@ import '../M-UNI-Seal/MUniSeal.css';
 import './EncapsulatedORing.css';
 
 // existing product photograph - kept exactly as it is
-import imgHero from './assets/Encapsulated O-Ring.png';
+import imgHero from './assets/Encapsulated O-Ring.webp';
 // supporting images added for the new sections
-import refCores from './assets/ref/cores-fep-silicone-fkm.png';
-import refSilicone from './assets/ref/silicone-core.png';
-import refFkm from './assets/ref/fkm-core.png';
-import refRings from './assets/ref/rings-group.png';
+import refCores from './assets/ref/cores-fep-silicone-fkm.webp';
+import refSilicone from './assets/ref/silicone-core.webp';
+import refFkm from './assets/ref/fkm-core.webp';
+import refRings from './assets/ref/rings-group.webp';
 import refPharma from './assets/ref/pharma-cleanroom.webp';
 import refProcess from './assets/ref/process-equipment.webp';
 

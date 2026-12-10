@@ -1,12 +1,11 @@
-import { Suspense, useState, useEffect } from 'react';
+import { Suspense, lazy, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import SceneWrapper from '../../shared/3d/SceneWrapper';
-import ProductViewer from '../../shared/3d/ProductViewer';
 import ProductSpecList from './ProductSpecList';
-import EnvironmentLight from '../../shared/3d/EnvironmentLight';
 import InteractiveProximityImage from '../../shared/components/InteractiveProximityImage';
 import './ProductPage.css';
+
+const ProductHeroScene = lazy(() => import('../../shared/3d/ProductHeroScene'));
 
 /* ----------------------------------------------------------------
    Reusable product page section components
@@ -89,19 +88,9 @@ export function ProductHero({ product }) {
             style={{ '--accent': accent, background: product.has3D ? undefined : 'transparent' }}
           >
             {product.has3D ? (
-              <SceneWrapper
-                style={{ height: '100%' }}
-                camera={{ position: [0, 0, 4], fov: 45 }}
-                dpr={[1, 1.5]}
-              >
-                <EnvironmentLight shadowOpacity={0.15} />
-                <ProductViewer
-                  imageSrc={heroImageSrc}
-                  modelSrc={modelSrc}
-                  alt={name}
-                  accent={accent}
-                />
-              </SceneWrapper>
+              <Suspense fallback={null}>
+                <ProductHeroScene imageSrc={heroImageSrc} modelSrc={modelSrc} alt={name} accent={accent} />
+              </Suspense>
             ) : images && images.length > 1 ? (
               <div style={{ position: 'relative', width: '100%', height: '100%' }}>
                 {images.map((src, i) => (

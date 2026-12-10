@@ -1,0 +1,20 @@
+/* a bigger box than a plain picture gets: it uses the free space around it */
+.plate-model { width: calc(100% + 56px); margin: -28px -28px -20px; }
+.plate-model-box { position: relative; display: grid; place-items: center; height: clamp(440px, 35vw, 530px); }
+.plate-model .plate-model-box > img { display: block; width: 100%; height: 100%; max-height: 100%; object-fit: contain; }
+.plate-model-stage { position: absolute; inset: 0; cursor: grab; }
+.plate-model-stage:active { cursor: grabbing; }
+/* a finger swiping up or down still scrolls the page */
+.plate-model-stage canvas { touch-action: pan-y !important; }
+.plate-model-note { min-height: 44px; margin-top: var(--space-2); text-align: center; font-size: var(--text-xs); color: rgba(255, 255, 255, 0.75); }
+.plate-model-note button { min-height: 44px; padding: 0 var(--space-5); font-size: var(--text-sm); font-weight: 600; color: var(--color-white); border: 1px solid rgba(255, 255, 255, 0.45); border-radius: var(--radius-full); background: rgba(255, 255, 255, 0.08); }
+
+@media (max-width: 900px) {
+  .mp-hero-visual:has(.plate-model) { max-width: 640px; width: 100%; }
+  .plate-model-box { height: min(72vw, 520px); }
+}
+
+@media (max-width: 640px) {
+  .plate-model { width: calc(100% + 16px); margin: 0 -8px; }
+  .plate-model-box { height: min(100vw, 420px); }
+}

@@ -5,21 +5,21 @@
 
 import { elastomerRanges } from './typicalSpecs';
 
-import imgORing from '../pages/Products/Seals-Valve/assets/Elastomer O-Ring.png';
-import imgPacker from '../assets/downhole/Packer.png';
-import imgBopSeal from '../assets/api6a/BOP Seal.png';
-import imgDiaphragm from '../pages/Products/Diaphragm-AODD/assets/Diaphragm.png';
-import imgPumpSeal from '../assets/wellservice/Mud Pump Liner Seal.png';
-import imgEncapsulated from '../pages/Products/Encapsulated-O-Ring/assets/Encapsulated O-Ring.png';
+import imgORing from '../pages/Products/Seals-Valve/assets/Elastomer O-Ring.webp';
+import imgPacker from '../assets/downhole/Packer.webp';
+import imgBopSeal from '../assets/api6a/BOP Seal.webp';
+import imgDiaphragm from '../pages/Products/Diaphragm-AODD/assets/Diaphragm.webp';
+import imgPumpSeal from '../assets/wellservice/Mud Pump Liner Seal.webp';
+import imgEncapsulated from '../pages/Products/Encapsulated-O-Ring/assets/Encapsulated O-Ring.webp';
 
-import imgSeatRing from '../assets/api6d/Peek Seat Ring.png';
-import imgBackUpRing from '../assets/downhole/Peek Back-Up Ring.png';
-import imgThrustWasher from '../pages/Products/Washers-Transmission/assets/PEEK-Thrust Washer.png';
-import imgWearRing from '../pages/Products/Seals-Hydraulic/assets/Wear Rings.png';
-import imgBall from '../pages/Products/Diaphragm-AODD/assets/PTFE Ball.png';
-import imgNozzle from '../pages/Products/Nozzles-Power-Grid/assets/PTFE Nozzles-1.png';
-import imgRetainer from '../assets/api6d/Seat Retainer.png';
-import imgSpringSeal from '../pages/Products/Seals-Valve/assets/Spring Energized Seals.png';
+import imgSeatRing from '../assets/api6d/Peek Seat Ring.webp';
+import imgBackUpRing from '../assets/downhole/Peek Back-Up Ring.webp';
+import imgThrustWasher from '../pages/Products/Washers-Transmission/assets/PEEK-Thrust Washer.webp';
+import imgWearRing from '../pages/Products/Seals-Hydraulic/assets/Wear Rings.webp';
+import imgBall from '../pages/Products/Diaphragm-AODD/assets/PTFE Ball.webp';
+import imgNozzle from '../pages/Products/Nozzles-Power-Grid/assets/PTFE Nozzles-1.webp';
+import imgRetainer from '../assets/api6d/Seat Retainer.webp';
+import imgSpringSeal from '../pages/Products/Seals-Valve/assets/Spring Energized Seals.webp';
 
 const typicalTemperature = (material) =>
   elastomerRanges.rows.find((row) => row.material === material)?.temperature;

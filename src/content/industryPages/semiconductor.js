@@ -2,7 +2,7 @@
 // Rules the brief sets: no cleanroom manufacturing, semiconductor-grade, ultra-low-outgassing or
 // contamination-standard claims; no universal pressure/temperature ratings; ISO 9001:2015 only.
 import hero from '../../assets/industries/Semiconductor.webp';
-import wafer from '../../assets/industries/semiconductor/wafer.jpg';
+import wafer from '../../assets/industries/semiconductor/wafer.webp';
 import * as img from './images';
 
 const { PATHS } = img;

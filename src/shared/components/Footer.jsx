@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { company } from '../../content/company';
 import { navigation } from '../../content/navigation';
-import logoImage from '../../../images/mithson-logo/Mithson-logo.png';
+import logoImage from '../../../images/mithson-logo/Mithson-logo.webp';
 import './Footer.css';
 
 const certifications = ['ISO 9001:2015', 'QIMA', 'Materials compliant with NORSOK M-710', 'Materials tested to BAM requirements'];

@@ -9,8 +9,8 @@ import {
   slotsByLocalDate,
 } from '../../content/booking';
 import { COUNTRIES, detectLocation, zoneLabel, zoneOptions } from '../../content/timezones';
-import googleMeetLogo from '../../assets/platforms/google-meet.png';
-import microsoftTeamsLogo from '../../assets/platforms/microsoft-teams.png';
+import googleMeetLogo from '../../assets/platforms/google-meet.webp';
+import microsoftTeamsLogo from '../../assets/platforms/microsoft-teams.webp';
 import './BookMeeting.css';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];

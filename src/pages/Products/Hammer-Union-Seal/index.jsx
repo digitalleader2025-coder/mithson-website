@@ -39,8 +39,8 @@ import '../MITH-PLATE/MithPlate.css';
 import '../M-UNI-Seal/MUniSeal.css';
 import './HammerUnion.css';
 
-import imgHero from './assets/hero.png';
-import imgMeasure from './assets/measurements/Seal Measurement.png';
+import imgHero from './assets/hero.webp';
+import imgMeasure from './assets/measurements/Seal Measurement.webp';
 import imgBrass from './assets/ref/seal-brass-insert.webp';
 import imgSteel from './assets/ref/seal-steel-insert.webp';
 import imgPtfe from './assets/ref/ptfe-rings.webp';

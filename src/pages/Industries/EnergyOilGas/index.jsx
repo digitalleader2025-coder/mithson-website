@@ -48,11 +48,11 @@ import '../../Products/M-UNI-Seal/MUniSeal.css';
 import './EnergyOilGas.css';
 import '../IndustryPage.css';
 
-import imgOffshore from '../../../assets/industries/oil-gas/offshore-rigs.jpg';
-import imgRefinery from '../../../assets/industries/oil-gas/refinery.jpg';
-import imgGasPlant from '../../../assets/industries/oil-gas/gas-plant.jpg';
-import imgLng from '../../../assets/industries/oil-gas/lng-terminal.jpg';
-import imgPipeline from '../../../assets/industries/oil-gas/pipeline-valve.jpg';
+import imgOffshore from '../../../assets/industries/oil-gas/offshore-rigs.webp';
+import imgRefinery from '../../../assets/industries/oil-gas/refinery.webp';
+import imgGasPlant from '../../../assets/industries/oil-gas/gas-plant.webp';
+import imgLng from '../../../assets/industries/oil-gas/lng-terminal.webp';
+import imgPipeline from '../../../assets/industries/oil-gas/pipeline-valve.webp';
 import imgOilGasHero from '../../../assets/industries/Oil & Gas.webp';
 
 const IMAGES = { offshore: imgOffshore, refinery: imgRefinery, gasplant: imgGasPlant, lng: imgLng, pipeline: imgPipeline };

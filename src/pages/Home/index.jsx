@@ -1,15 +1,12 @@
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect, useState, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useMotionValue } from 'framer-motion';
+import { motion, useMotionValue, useInView } from 'framer-motion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-import SceneWrapper from '../../shared/3d/SceneWrapper';
 import HeroBackdrop from './HeroBackdrop';
 import heroVideo from '../../assets/video/plug-valve.mp4';
-import heroPoster from '../../assets/video/plug-valve-poster.jpg';
-import ParticleField from '../../shared/3d/ParticleField';
-import FloatingRing from '../../shared/3d/FloatingRing';
+import heroPoster from '../../assets/video/plug-valve-poster.webp';
 import ScrollReveal from '../../shared/components/ScrollReveal';
 import ProductCarousel from '../../shared/components/ProductCarousel';
 import OurJourney from '../../shared/components/OurJourney';
@@ -29,7 +26,7 @@ import imgAero from '../../assets/industries/Aerospace.webp';
 import imgSusAgri from '../../assets/site-images/sustainability-agriculture.webp';
 import imgSusEv from '../../assets/site-images/sustainability-ev.webp';
 import imgSusSolar from '../../assets/site-images/sustainability-solar.webp';
-import imgSusScrap from '../../assets/site-images/manufacturing.jpeg';
+import imgSusScrap from '../../assets/site-images/manufacturing.webp';
 import imgSusCarbon from '../../assets/industries/EnvironmentalSustainablility.webp';
 
 const industryItems = [
@@ -43,6 +40,8 @@ const industryItems = [
 ];
 
 import './Home.css';
+
+const CtaRings = lazy(() => import('./CtaRings'));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -364,20 +363,17 @@ function SustainabilitySection() {
 
 /* ----- Home CTA ----- */
 function HomeCTA() {
+  const ref = useRef(null);
+  const near = useInView(ref, { once: true, margin: '600px' });
   return (
-    <section className="home-cta-section" aria-labelledby="home-cta-title">
+    <section ref={ref} className="home-cta-section" aria-labelledby="home-cta-title">
       {/* Subtle 3D rings */}
       <div className="home-cta-canvas" aria-hidden="true">
-        <SceneWrapper
-          camera={{ position: [0, 0, 6], fov: 50 }}
-          dpr={[1, 1.2]}
-          style={{ height: '100%' }}
-        >
-          <ambientLight intensity={0.5} />
-          <FloatingRing position={[-2, 0, 0]} scale={1.5} color="#42A4FF" speed={0.5} />
-          <FloatingRing position={[2, 0, 0]} scale={1.5} color="#0336A3" speed={0.4} tubeRadius={0.05} />
-          <ParticleField count={200} spread={10} size={0.02} color="#42A4FF" />
-        </SceneWrapper>
+        {near && (
+          <Suspense fallback={null}>
+            <CtaRings />
+          </Suspense>
+        )}
       </div>
       <div className="home-cta-gradient" aria-hidden="true" />
       <div className="container home-cta-content">

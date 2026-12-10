@@ -27,8 +27,8 @@ import imgBuilding from '../../../assets/about/mithson-building.webp';
 // Backgrounds differ from the About page so each page has its own look
 import imgHeroBg from '../../../assets/industries/Life Science.webp';
 import imgCommitBg from '../../../assets/industries/Automotive.webp';
-import imgIso from '../../../assets/certificates/ISO.png';
-import imgQima from '../../../assets/certificates/QIMA.png';
+import imgIso from '../../../assets/certificates/ISO.webp';
+import imgQima from '../../../assets/certificates/QIMA.webp';
 import './HSSEQuality.css';
 
 const REQUEST_DOCS = '/connect-with-us?subject=Quality%20documents';

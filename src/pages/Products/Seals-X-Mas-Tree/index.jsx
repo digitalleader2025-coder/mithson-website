@@ -41,10 +41,10 @@ import imgSpringCutaway from './assets/ref/spring-cutaway.webp';
 import imgSpringRing from './assets/ref/spring-seal-ring.webp';
 import imgORings from './assets/ref/o-rings.webp';
 import imgValve from './assets/ref/valve-cutaway.webp';
-import imgSpringSeal from './assets/genre/Spring Energized Seals.png';
-import imgStemPacking from './assets/genre/Stem Packing.png';
-import imgSeatSeal from './assets/genre/SEAT Seal.png';
-import imgORing from './assets/genre/Elastomer O-Ring.png';
+import imgSpringSeal from './assets/genre/Spring Energized Seals.webp';
+import imgStemPacking from './assets/genre/Stem Packing.webp';
+import imgSeatSeal from './assets/genre/SEAT Seal.webp';
+import imgORing from './assets/genre/Elastomer O-Ring.webp';
 
 const IMAGES = {
   'Spring Energized Seals': imgSpringSeal,

@@ -42,12 +42,12 @@ import '../M-UNI-Seal/MUniSeal.css';
 import './UniLube.css';
 
 // existing Mithson product photographs, unchanged
-import imgHero from './assets/Main Image.png';
-import imgMf from './assets/MSS-MF Self Lube - 1.png';
-import imgMp from './assets/MSS-MP Pre Lube - 1.png';
-import imgBim from './assets/MSS-BIM BI-Metal.png';
-import imgMb from './assets/MSS-MB Solid Bush.png';
-import imgMithlon from './assets/MSS-Mithlon.png';
+import imgHero from './assets/Main Image.webp';
+import imgMf from './assets/MSS-MF Self Lube - 1.webp';
+import imgMp from './assets/MSS-MP Pre Lube - 1.webp';
+import imgBim from './assets/MSS-BIM BI-Metal.webp';
+import imgMb from './assets/MSS-MB Solid Bush.webp';
+import imgMithlon from './assets/MSS-Mithlon.webp';
 // added construction and application photographs
 import refMfPolymer from './assets/ref/mf-polymer.webp';
 import refMpPockets from './assets/ref/mp-pockets.webp';

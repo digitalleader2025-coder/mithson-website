@@ -20,72 +20,72 @@ import { typicalSpecs } from '../../content/typicalSpecs';
 import { ItemSpecList } from './ProductSpecList';
 import { productItems } from '../../content/productItems';
 
-import imgCanti from '../../pages/Products/M-UNI-Seal/assets/genre/Canti Seals.png';
-import imgCoil from '../../pages/Products/M-UNI-Seal/assets/genre/Coil Seals.png';
-import imgHeli from '../../pages/Products/M-UNI-Seal/assets/genre/Heli Seals.png';
-import imgIDFace from '../../pages/Products/M-UNI-Seal/assets/genre/ID Face Seals.png';
-import imgODFace from '../../pages/Products/M-UNI-Seal/assets/genre/OD Face Seals.png';
+import imgCanti from '../../pages/Products/M-UNI-Seal/assets/genre/Canti Seals.webp';
+import imgCoil from '../../pages/Products/M-UNI-Seal/assets/genre/Coil Seals.webp';
+import imgHeli from '../../pages/Products/M-UNI-Seal/assets/genre/Heli Seals.webp';
+import imgIDFace from '../../pages/Products/M-UNI-Seal/assets/genre/ID Face Seals.webp';
+import imgODFace from '../../pages/Products/M-UNI-Seal/assets/genre/OD Face Seals.webp';
 
-import imgHammerUnionSeal from '../../pages/Products/Hammer-Union-Seal/assets/measurements/Seal Measurement.png';
+import imgHammerUnionSeal from '../../pages/Products/Hammer-Union-Seal/assets/measurements/Seal Measurement.webp';
 import imgHammerUnionMeasurement from '../../pages/Products/Hammer-Union-Seal/assets/measurements/measurement.avif';
 
-import imgXmasElastomer from '../../pages/Products/Seals-X-Mas-Tree/assets/genre/Elastomer O-Ring.png';
-import imgXmasSeat from '../../pages/Products/Seals-X-Mas-Tree/assets/genre/SEAT Seal.png';
-import imgXmasSpring from '../../pages/Products/Seals-X-Mas-Tree/assets/genre/Spring Energized Seals.png';
-import imgXmasStem from '../../pages/Products/Seals-X-Mas-Tree/assets/genre/Stem Packing.png';
+import imgXmasElastomer from '../../pages/Products/Seals-X-Mas-Tree/assets/genre/Elastomer O-Ring.webp';
+import imgXmasSeat from '../../pages/Products/Seals-X-Mas-Tree/assets/genre/SEAT Seal.webp';
+import imgXmasSpring from '../../pages/Products/Seals-X-Mas-Tree/assets/genre/Spring Energized Seals.webp';
+import imgXmasStem from '../../pages/Products/Seals-X-Mas-Tree/assets/genre/Stem Packing.webp';
 
-import vsImg1 from '../../pages/Products/Seals-Valve/assets/Devlon Insert Metal Seat.png';
-import vsImg2a from '../../pages/Products/Seals-Valve/assets/Devlon Seat Ring.png';
-import vsImg2b from '../../pages/Products/Seals-Valve/assets/Devlon Seat Ring (2).png';
-import vsImg4 from '../../pages/Products/Seals-Valve/assets/Elastomer O-Ring.png';
-import vsImg5 from '../../pages/Products/Seals-Valve/assets/PTFE Carbon Graphite Chevron Packing.png';
-import vsImg6 from '../../pages/Products/Seals-Valve/assets/PTFE Carbon Graphite Seat.png';
-import vsImg7 from '../../pages/Products/Seals-Valve/assets/PTFE Cavity Seat.png';
-import vsImg8 from '../../pages/Products/Seals-Valve/assets/PTFE Chevron Packing.png';
-import vsImg9 from '../../pages/Products/Seals-Valve/assets/PTFE Seat.png';
-import vsImg10 from '../../pages/Products/Seals-Valve/assets/Peek Insert Metal Seat.png';
-import vsImg11 from '../../pages/Products/Seals-Valve/assets/Peek Seat Ring.png';
-import vsImg12 from '../../pages/Products/Seals-Valve/assets/Spring Energized Seals.png';
-import vsImg13a from '../../pages/Products/Seals-Valve/assets/Stem packing API 6A.png';
-import vsImg13b from '../../pages/Products/Seals-Valve/assets/Stem Packing API 6A (unpacked).png';
+import vsImg1 from '../../pages/Products/Seals-Valve/assets/Devlon Insert Metal Seat.webp';
+import vsImg2a from '../../pages/Products/Seals-Valve/assets/Devlon Seat Ring.webp';
+import vsImg2b from '../../pages/Products/Seals-Valve/assets/Devlon Seat Ring (2).webp';
+import vsImg4 from '../../pages/Products/Seals-Valve/assets/Elastomer O-Ring.webp';
+import vsImg5 from '../../pages/Products/Seals-Valve/assets/PTFE Carbon Graphite Chevron Packing.webp';
+import vsImg6 from '../../pages/Products/Seals-Valve/assets/PTFE Carbon Graphite Seat.webp';
+import vsImg7 from '../../pages/Products/Seals-Valve/assets/PTFE Cavity Seat.webp';
+import vsImg8 from '../../pages/Products/Seals-Valve/assets/PTFE Chevron Packing.webp';
+import vsImg9 from '../../pages/Products/Seals-Valve/assets/PTFE Seat.webp';
+import vsImg10 from '../../pages/Products/Seals-Valve/assets/Peek Insert Metal Seat.webp';
+import vsImg11 from '../../pages/Products/Seals-Valve/assets/Peek Seat Ring.webp';
+import vsImg12 from '../../pages/Products/Seals-Valve/assets/Spring Energized Seals.webp';
+import vsImg13a from '../../pages/Products/Seals-Valve/assets/Stem packing API 6A.webp';
+import vsImg13b from '../../pages/Products/Seals-Valve/assets/Stem Packing API 6A (unpacked).webp';
 
-import plvImg1 from '../../pages/Products/Plug-Lined-Valve/assets/Image1.png';
-import plvImg2 from '../../pages/Products/Plug-Lined-Valve/assets/Image2.png';
-import plvImg3 from '../../pages/Products/Plug-Lined-Valve/assets/Image3.png';
-import plvImg4 from '../../pages/Products/Plug-Lined-Valve/assets/PFA Lined Disc.png';
+import plvImg1 from '../../pages/Products/Plug-Lined-Valve/assets/Image1.webp';
+import plvImg2 from '../../pages/Products/Plug-Lined-Valve/assets/Image2.webp';
+import plvImg3 from '../../pages/Products/Plug-Lined-Valve/assets/Image3.webp';
+import plvImg4 from '../../pages/Products/Plug-Lined-Valve/assets/PFA Lined Disc.webp';
 
-import ubImg1 from '../../pages/Products/UNI-LUBE-Bearing/assets/MSS-MF Self Lube - 1.png';
-import ubImg2 from '../../pages/Products/UNI-LUBE-Bearing/assets/MSS-MF Self Lube - 2.png';
-import ubImg3 from '../../pages/Products/UNI-LUBE-Bearing/assets/MSS-MP Pre Lube - 1.png';
-import ubImg4 from '../../pages/Products/UNI-LUBE-Bearing/assets/MSS-MF Pre Lube - 2.png';
-import ubImg5 from '../../pages/Products/UNI-LUBE-Bearing/assets/MSS-BIM BI-Metal.png';
-import ubImg6 from '../../pages/Products/UNI-LUBE-Bearing/assets/MSS-MB Solid Bush.png';
-import ubImg7 from '../../pages/Products/UNI-LUBE-Bearing/assets/MSS-Mithlon.png';
+import ubImg1 from '../../pages/Products/UNI-LUBE-Bearing/assets/MSS-MF Self Lube - 1.webp';
+import ubImg2 from '../../pages/Products/UNI-LUBE-Bearing/assets/MSS-MF Self Lube - 2.webp';
+import ubImg3 from '../../pages/Products/UNI-LUBE-Bearing/assets/MSS-MP Pre Lube - 1.webp';
+import ubImg4 from '../../pages/Products/UNI-LUBE-Bearing/assets/MSS-MF Pre Lube - 2.webp';
+import ubImg5 from '../../pages/Products/UNI-LUBE-Bearing/assets/MSS-BIM BI-Metal.webp';
+import ubImg6 from '../../pages/Products/UNI-LUBE-Bearing/assets/MSS-MB Solid Bush.webp';
+import ubImg7 from '../../pages/Products/UNI-LUBE-Bearing/assets/MSS-Mithlon.webp';
 
-import shImg1 from '../../pages/Products/Seals-Hydraulic/assets/Wear Rings.png';
-import shImg2 from '../../pages/Products/Seals-Hydraulic/assets/Piston Seals.png';
-import shImg3 from '../../pages/Products/Seals-Hydraulic/assets/Wiper Seals.png';
-import shImg4 from '../../pages/Products/Seals-Hydraulic/assets/Rod Seals.png';
-import shImg5 from '../../pages/Products/Seals-Hydraulic/assets/Hydraulic Seal Kit.png';
+import shImg1 from '../../pages/Products/Seals-Hydraulic/assets/Wear Rings.webp';
+import shImg2 from '../../pages/Products/Seals-Hydraulic/assets/Piston Seals.webp';
+import shImg3 from '../../pages/Products/Seals-Hydraulic/assets/Wiper Seals.webp';
+import shImg4 from '../../pages/Products/Seals-Hydraulic/assets/Rod Seals.webp';
+import shImg5 from '../../pages/Products/Seals-Hydraulic/assets/Hydraulic Seal Kit.webp';
 
-import diaImg1 from '../../pages/Products/Diaphragm-AODD/assets/Diaphragm.png';
-import diaImg2 from '../../pages/Products/Diaphragm-AODD/assets/PILOT Shaft.png';
-import diaImg3 from '../../pages/Products/Diaphragm-AODD/assets/PTFE Ball.png';
-import diaImg4 from '../../pages/Products/Diaphragm-AODD/assets/PTFE O-Ring.png';
-import diaImg5 from '../../pages/Products/Diaphragm-AODD/assets/PTFE Seat.png';
-import diaImg6 from '../../pages/Products/Diaphragm-AODD/assets/Rubber Diaphragm.png';
+import diaImg1 from '../../pages/Products/Diaphragm-AODD/assets/Diaphragm.webp';
+import diaImg2 from '../../pages/Products/Diaphragm-AODD/assets/PILOT Shaft.webp';
+import diaImg3 from '../../pages/Products/Diaphragm-AODD/assets/PTFE Ball.webp';
+import diaImg4 from '../../pages/Products/Diaphragm-AODD/assets/PTFE O-Ring.webp';
+import diaImg5 from '../../pages/Products/Diaphragm-AODD/assets/PTFE Seat.webp';
+import diaImg6 from '../../pages/Products/Diaphragm-AODD/assets/Rubber Diaphragm.webp';
 
-import wtImg1 from '../../pages/Products/Washers-Transmission/assets/PEEK-Split Lock Washer.png';
-import wtImg2 from '../../pages/Products/Washers-Transmission/assets/PEEK-Thrust Washer.png';
-import wtImg3 from '../../pages/Products/Washers-Transmission/assets/Product 1.png';
-import wtImg4 from '../../pages/Products/Washers-Transmission/assets/PTFE Transmission Seals.png';
+import wtImg1 from '../../pages/Products/Washers-Transmission/assets/PEEK-Split Lock Washer.webp';
+import wtImg2 from '../../pages/Products/Washers-Transmission/assets/PEEK-Thrust Washer.webp';
+import wtImg3 from '../../pages/Products/Washers-Transmission/assets/Product 1.webp';
+import wtImg4 from '../../pages/Products/Washers-Transmission/assets/PTFE Transmission Seals.webp';
 
-import npImg1 from '../../pages/Products/Nozzles-Power-Grid/assets/PTFE Nozzles-1.png';
-import npImg2 from '../../pages/Products/Nozzles-Power-Grid/assets/PTFE Nozzles-2.png';
-import npImg3 from '../../pages/Products/Nozzles-Power-Grid/assets/PTFE Nozzles-3.png';
+import npImg1 from '../../pages/Products/Nozzles-Power-Grid/assets/PTFE Nozzles-1.webp';
+import npImg2 from '../../pages/Products/Nozzles-Power-Grid/assets/PTFE Nozzles-2.webp';
+import npImg3 from '../../pages/Products/Nozzles-Power-Grid/assets/PTFE Nozzles-3.webp';
 
-import productDetailsImg from '../../shared/assets/Product details.png';
-import eoImg1 from '../../pages/Products/Encapsulated-O-Ring/assets/Encapsulated O-Ring.png';
+import productDetailsImg from '../../shared/assets/Product details.webp';
+import eoImg1 from '../../pages/Products/Encapsulated-O-Ring/assets/Encapsulated O-Ring.webp';
 
 export default function GenericProductPage({ product }) {
   // Update document title

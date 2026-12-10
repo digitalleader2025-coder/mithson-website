@@ -41,10 +41,10 @@ import '../M-UNI-Seal/MUniSeal.css';
 import './WashersTransmission.css';
 
 // existing product photographs - kept exactly as they are
-import imgSplit from './assets/PEEK-Split Lock Washer.png';
-import imgThrust from './assets/PEEK-Thrust Washer.png';
-import imgSeals from './assets/PTFE Transmission Seals.png';
-import imgProduct1 from './assets/Product 1.png';
+import imgSplit from './assets/PEEK-Split Lock Washer.webp';
+import imgThrust from './assets/PEEK-Thrust Washer.webp';
+import imgSeals from './assets/PTFE Transmission Seals.webp';
+import imgProduct1 from './assets/Product 1.webp';
 
 const IMAGES = { thrust: imgThrust, split: imgSplit, seals: imgSeals, product1: imgProduct1 };
 

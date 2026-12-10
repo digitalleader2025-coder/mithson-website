@@ -21,8 +21,9 @@ import {
   specNote,
   validation,
 } from '../../../content/mithPlate';
-import mithPlateImage from './assets/mith-plate.png';
+import mithPlateImage from './assets/mith-plate.webp';
 import './MithPlate.css';
+import PlateModel from './PlateModel';
 
 const product = getProductBySlug('mith-plate');
 const EASE = [0.22, 1, 0.36, 1];
@@ -124,7 +125,7 @@ function Hero() {
           transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
         >
           <span className="mp-hero-mark" aria-hidden="true">MITH</span>
-          <img src={mithPlateImage} alt={product.name} />
+          <PlateModel />
         </motion.div>
 
         <motion.aside

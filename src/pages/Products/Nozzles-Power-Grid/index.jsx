@@ -44,9 +44,9 @@ import '../M-UNI-Seal/MUniSeal.css';
 import './NozzlesPowerGrid.css';
 
 // existing product photographs - kept exactly as they are
-import imgNozzle1 from './assets/PTFE Nozzles-1.png';
-import imgNozzle2 from './assets/PTFE Nozzles-2.png';
-import imgNozzle3 from './assets/PTFE Nozzles-3.png';
+import imgNozzle1 from './assets/PTFE Nozzles-1.webp';
+import imgNozzle2 from './assets/PTFE Nozzles-2.webp';
+import imgNozzle3 from './assets/PTFE Nozzles-3.webp';
 
 const IMAGES = { nozzle1: imgNozzle1, nozzle2: imgNozzle2, nozzle3: imgNozzle3 };
 

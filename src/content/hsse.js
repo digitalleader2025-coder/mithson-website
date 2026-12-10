@@ -1,15 +1,15 @@
 // HSSE & Quality content. Wording for test records matches the text printed on each file in
 // src/assets/certificates. Do not call these company certifications: they cover named materials.
-import imgIso from '../assets/certificates/ISO.png';
-import imgApi2B from '../assets/certificates/API 6A FC002B.png';
-import imgApi4G from '../assets/certificates/API 6A FC004G.png';
-import imgApi5C from '../assets/certificates/API 6A FC005C.png';
-import imgApi21A from '../assets/certificates/API 6A FC021A.png';
-import imgNorsok1 from '../assets/certificates/NORSOK E1001.png';
-import imgNorsok4 from '../assets/certificates/NORSOK E1004.png';
-import imgBam2B from '../assets/certificates/BAM FC002B.png';
-import imgBam5C from '../assets/certificates/BAM FC005C.png';
-import imgQima from '../assets/certificates/QIMA.png';
+import imgIso from '../assets/certificates/ISO.webp';
+import imgApi2B from '../assets/certificates/API 6A FC002B.webp';
+import imgApi4G from '../assets/certificates/API 6A FC004G.webp';
+import imgApi5C from '../assets/certificates/API 6A FC005C.webp';
+import imgApi21A from '../assets/certificates/API 6A FC021A.webp';
+import imgNorsok1 from '../assets/certificates/NORSOK E1001.webp';
+import imgNorsok4 from '../assets/certificates/NORSOK E1004.webp';
+import imgBam2B from '../assets/certificates/BAM FC002B.webp';
+import imgBam5C from '../assets/certificates/BAM FC005C.webp';
+import imgQima from '../assets/certificates/QIMA.webp';
 
 const pending = 'pending-validation';
 const API = 'API 6A / ISO 10423 sour fluid (FF/HH) resistance';

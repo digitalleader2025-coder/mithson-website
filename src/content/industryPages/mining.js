@@ -2,7 +2,7 @@
 // Rules the brief sets: no universal temperature, pressure, speed or load values; no invented
 // customers, projects or service-life claims; final selection needs an engineering assessment.
 import hero from '../../assets/industries/Mining.webp';
-import excavator from '../../assets/industries/mining/excavator-open-pit.jpg';
+import excavator from '../../assets/industries/mining/excavator-open-pit.webp';
 import * as img from './images';
 
 const { PATHS } = img;

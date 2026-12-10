@@ -34,7 +34,7 @@ import imgSemiconductor from '../../../assets/industries/Semiconductor.webp';
 import imgAerospace from '../../../assets/industries/Aerospace.webp';
 import imgMining from '../../../assets/industries/Mining.webp';
 import imgDownholetools from '../../../assets/industries/Downhole Tools.webp';
-import imgIso from '../../../assets/certificates/ISO.png';
+import imgIso from '../../../assets/certificates/ISO.webp';
 import './AboutUs.css';
 
 const INDUSTRY_IMAGES = {

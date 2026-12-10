@@ -38,10 +38,10 @@ import '../MITH-PLATE/MithPlate.css';
 import '../M-UNI-Seal/MUniSeal.css';
 import './PlugLined.css';
 
-import imgSleeve from './assets/Image1.png';
-import imgPlug from './assets/Image2.png';
-import imgLiner from './assets/Image3.png';
-import imgDisc from './assets/PFA Lined Disc.png';
+import imgSleeve from './assets/Image1.webp';
+import imgPlug from './assets/Image2.webp';
+import imgLiner from './assets/Image3.webp';
+import imgDisc from './assets/PFA Lined Disc.webp';
 
 const IMAGES = { sleeve: imgSleeve, plug: imgPlug, liner: imgLiner, disc: imgDisc };
 

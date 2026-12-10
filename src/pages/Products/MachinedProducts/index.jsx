@@ -34,23 +34,23 @@ import './MachinedProducts.css';
 
 // supporting photographs for the new sections
 import imgStockPtfe from '../CustomManufacturing/assets/machined/stock-ptfe.webp';
-import imgStockPeek from '../CustomManufacturing/assets/machined/stock-peek.png';
-import imgStockPom from '../CustomManufacturing/assets/machined/stock-pom.png';
+import imgStockPeek from '../CustomManufacturing/assets/machined/stock-peek.webp';
+import imgStockPom from '../CustomManufacturing/assets/machined/stock-pom.webp';
 import imgTurning from '../CustomManufacturing/assets/machined/cnc-turning.webp';
 import imgMillingPeek from '../CustomManufacturing/assets/machined/cnc-milling-peek.webp';
 import imgMillingCad from '../CustomManufacturing/assets/machined/cnc-milling-cad.webp';
-import imgDrilling from '../CustomManufacturing/assets/machined/cnc-drilling.png';
-import imgInspection from '../CustomManufacturing/assets/machined/inspection.png';
-import imgPtfeWhite from '../CustomManufacturing/assets/machined/parts-ptfe-white.png';
+import imgDrilling from '../CustomManufacturing/assets/machined/cnc-drilling.webp';
+import imgInspection from '../CustomManufacturing/assets/machined/inspection.webp';
+import imgPtfeWhite from '../CustomManufacturing/assets/machined/parts-ptfe-white.webp';
 import imgPeekRange from '../CustomManufacturing/assets/machined/parts-peek-range.webp';
 import imgFilledPtfe from '../CustomManufacturing/assets/machined/parts-filled-ptfe.webp';
-import imgPfa from '../CustomManufacturing/assets/machined/parts-pfa.png';
+import imgPfa from '../CustomManufacturing/assets/machined/parts-pfa.webp';
 import imgPomGears from '../CustomManufacturing/assets/machined/parts-pom-gears.webp';
-import imgNylonBushes from '../CustomManufacturing/assets/machined/parts-nylon-bushes.png';
+import imgNylonBushes from '../CustomManufacturing/assets/machined/parts-nylon-bushes.webp';
 import imgUhmwStrips from '../CustomManufacturing/assets/machined/parts-uhmw-strips.webp';
 import imgCustomBlocks from '../CustomManufacturing/assets/machined/parts-custom-blocks.webp';
-import imgBushesBlack from '../CustomManufacturing/assets/machined/parts-bushes-black.png';
-import imgWearRing from '../CustomManufacturing/assets/machined/parts-wear-ring.png';
+import imgBushesBlack from '../CustomManufacturing/assets/machined/parts-bushes-black.webp';
+import imgWearRing from '../CustomManufacturing/assets/machined/parts-wear-ring.webp';
 import imgSemiconductor from '../CustomManufacturing/assets/machined/ind-semiconductor.webp';
 import imgTransmission from '../CustomManufacturing/assets/machined/ind-transmission.webp';
 

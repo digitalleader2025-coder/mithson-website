@@ -2,11 +2,11 @@
 // Anything else is `pending-validation`, so it stays hidden until Mithson confirms it.
 // Do not add equipment, sizes, lead times or test ranges without Mithson's approval.
 import { company } from './company';
-import imgPeekRing from '../pages/Products/Seals-Valve/assets/Peek Seat Ring.png';
-import imgSpringSeal from '../pages/Products/Seals-Valve/assets/Spring Energized Seals.png';
-import imgPistonSeal from '../pages/Products/Seals-Hydraulic/assets/Piston Seals.png';
-import imgWearRing from '../pages/Products/Seals-Hydraulic/assets/Wear Rings.png';
-import imgElastomerRing from '../pages/Products/Seals-Valve/assets/Elastomer O-Ring.png';
+import imgPeekRing from '../pages/Products/Seals-Valve/assets/Peek Seat Ring.webp';
+import imgSpringSeal from '../pages/Products/Seals-Valve/assets/Spring Energized Seals.webp';
+import imgPistonSeal from '../pages/Products/Seals-Hydraulic/assets/Piston Seals.webp';
+import imgWearRing from '../pages/Products/Seals-Hydraulic/assets/Wear Rings.webp';
+import imgElastomerRing from '../pages/Products/Seals-Valve/assets/Elastomer O-Ring.webp';
 
 const pending = 'pending-validation';
 

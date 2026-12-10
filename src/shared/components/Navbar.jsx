@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { navigation } from '../../content/navigation';
-import logoImage from '../../../images/mithson-logo/Mithson-logo.png';
+import logoImage from '../../../images/mithson-logo/Mithson-logo.webp';
 import './Navbar.css';
 
 /* One icon per top-level menu item. Phone drawer only: CSS hides them above 640px. */

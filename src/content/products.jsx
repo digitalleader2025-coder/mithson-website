@@ -2,67 +2,67 @@
 // Do NOT invent technical specifications not listed here.
 
 import React from 'react';
-import mithPlateImg from '../pages/Products/MITH-PLATE/assets/mith-plate.png';
-import muniSealImg from '../pages/Products/M-UNI-Seal/assets/hero.jpg';
-import hammerUnionImg from '../pages/Products/Hammer-Union-Seal/assets/hero.png';
-import xmasTreeImg from '../pages/Products/Seals-X-Mas-Tree/assets/hero.png';
+import mithPlateImg from '../pages/Products/MITH-PLATE/assets/mith-plate.webp';
+import muniSealImg from '../pages/Products/M-UNI-Seal/assets/hero.webp';
+import hammerUnionImg from '../pages/Products/Hammer-Union-Seal/assets/hero.webp';
+import xmasTreeImg from '../pages/Products/Seals-X-Mas-Tree/assets/hero.webp';
 
-import vsImg1 from '../pages/Products/Seals-Valve/assets/Devlon Insert Metal Seat.png';
-import vsImg2 from '../pages/Products/Seals-Valve/assets/Devlon Seat Ring (2).png';
-import vsImg3 from '../pages/Products/Seals-Valve/assets/Devlon Seat Ring.png';
-import vsImg4 from '../pages/Products/Seals-Valve/assets/Elastomer O-Ring.png';
-import vsImg5 from '../pages/Products/Seals-Valve/assets/PTFE Carbon Graphite Chevron Packing.png';
-import vsImg6 from '../pages/Products/Seals-Valve/assets/PTFE Carbon Graphite Seat.png';
-import vsImg7 from '../pages/Products/Seals-Valve/assets/PTFE Cavity Seat.png';
-import vsImg8 from '../pages/Products/Seals-Valve/assets/PTFE Chevron Packing.png';
-import vsImg9 from '../pages/Products/Seals-Valve/assets/PTFE Seat.png';
-import vsImg10 from '../pages/Products/Seals-Valve/assets/Peek Insert Metal Seat.png';
-import vsImg11 from '../pages/Products/Seals-Valve/assets/Peek Seat Ring.png';
-import vsImg12 from '../pages/Products/Seals-Valve/assets/Spring Energized Seals.png';
-import vsImg13 from '../pages/Products/Seals-Valve/assets/Stem Packing API 6A (unpacked).png';
-import vsImg14 from '../pages/Products/Seals-Valve/assets/Stem packing API 6A.png';
+import vsImg1 from '../pages/Products/Seals-Valve/assets/Devlon Insert Metal Seat.webp';
+import vsImg2 from '../pages/Products/Seals-Valve/assets/Devlon Seat Ring (2).webp';
+import vsImg3 from '../pages/Products/Seals-Valve/assets/Devlon Seat Ring.webp';
+import vsImg4 from '../pages/Products/Seals-Valve/assets/Elastomer O-Ring.webp';
+import vsImg5 from '../pages/Products/Seals-Valve/assets/PTFE Carbon Graphite Chevron Packing.webp';
+import vsImg6 from '../pages/Products/Seals-Valve/assets/PTFE Carbon Graphite Seat.webp';
+import vsImg7 from '../pages/Products/Seals-Valve/assets/PTFE Cavity Seat.webp';
+import vsImg8 from '../pages/Products/Seals-Valve/assets/PTFE Chevron Packing.webp';
+import vsImg9 from '../pages/Products/Seals-Valve/assets/PTFE Seat.webp';
+import vsImg10 from '../pages/Products/Seals-Valve/assets/Peek Insert Metal Seat.webp';
+import vsImg11 from '../pages/Products/Seals-Valve/assets/Peek Seat Ring.webp';
+import vsImg12 from '../pages/Products/Seals-Valve/assets/Spring Energized Seals.webp';
+import vsImg13 from '../pages/Products/Seals-Valve/assets/Stem Packing API 6A (unpacked).webp';
+import vsImg14 from '../pages/Products/Seals-Valve/assets/Stem packing API 6A.webp';
 
 const valveSealsImages = [
   vsImg1, vsImg2, vsImg3, vsImg4, vsImg5, vsImg6, vsImg7, 
   vsImg8, vsImg9, vsImg10, vsImg11, vsImg12, vsImg13, vsImg14
 ];
 
-import plvImg1 from '../pages/Products/Plug-Lined-Valve/assets/Image1.png';
-import plvImg2 from '../pages/Products/Plug-Lined-Valve/assets/Image2.png';
-import plvImg3 from '../pages/Products/Plug-Lined-Valve/assets/Image3.png';
+import plvImg1 from '../pages/Products/Plug-Lined-Valve/assets/Image1.webp';
+import plvImg2 from '../pages/Products/Plug-Lined-Valve/assets/Image2.webp';
+import plvImg3 from '../pages/Products/Plug-Lined-Valve/assets/Image3.webp';
 
 const plugLinedImages = [plvImg1, plvImg2, plvImg3];
 
-import uniLubeImg from '../pages/Products/UNI-LUBE-Bearing/assets/Main Image.png';
+import uniLubeImg from '../pages/Products/UNI-LUBE-Bearing/assets/Main Image.webp';
 
-import shImg1 from '../pages/Products/Seals-Hydraulic/assets/Wear Rings.png';
-import shImg2 from '../pages/Products/Seals-Hydraulic/assets/Piston Seals.png';
-import shImg3 from '../pages/Products/Seals-Hydraulic/assets/Wiper Seals.png';
-import shImg4 from '../pages/Products/Seals-Hydraulic/assets/Rod Seals.png';
+import shImg1 from '../pages/Products/Seals-Hydraulic/assets/Wear Rings.webp';
+import shImg2 from '../pages/Products/Seals-Hydraulic/assets/Piston Seals.webp';
+import shImg3 from '../pages/Products/Seals-Hydraulic/assets/Wiper Seals.webp';
+import shImg4 from '../pages/Products/Seals-Hydraulic/assets/Rod Seals.webp';
 
 const sealsHydraulicImages = [shImg1, shImg2, shImg3, shImg4];
 
-import diaImg1 from '../pages/Products/Diaphragm-AODD/assets/Diaphragm.png';
-import diaImg2 from '../pages/Products/Diaphragm-AODD/assets/PILOT Shaft.png';
-import diaImg3 from '../pages/Products/Diaphragm-AODD/assets/PTFE Ball.png';
-import diaImg4 from '../pages/Products/Diaphragm-AODD/assets/PTFE O-Ring.png';
-import diaImg5 from '../pages/Products/Diaphragm-AODD/assets/PTFE Seat.png';
+import diaImg1 from '../pages/Products/Diaphragm-AODD/assets/Diaphragm.webp';
+import diaImg2 from '../pages/Products/Diaphragm-AODD/assets/PILOT Shaft.webp';
+import diaImg3 from '../pages/Products/Diaphragm-AODD/assets/PTFE Ball.webp';
+import diaImg4 from '../pages/Products/Diaphragm-AODD/assets/PTFE O-Ring.webp';
+import diaImg5 from '../pages/Products/Diaphragm-AODD/assets/PTFE Seat.webp';
 
 const diaphragmAODDImages = [diaImg1, diaImg2, diaImg3, diaImg4, diaImg5];
 
-import wtImg1 from '../pages/Products/Washers-Transmission/assets/PEEK-Split Lock Washer.png';
-import wtImg2 from '../pages/Products/Washers-Transmission/assets/PEEK-Thrust Washer.png';
-import wtImg3 from '../pages/Products/Washers-Transmission/assets/Product 1.png';
+import wtImg1 from '../pages/Products/Washers-Transmission/assets/PEEK-Split Lock Washer.webp';
+import wtImg2 from '../pages/Products/Washers-Transmission/assets/PEEK-Thrust Washer.webp';
+import wtImg3 from '../pages/Products/Washers-Transmission/assets/Product 1.webp';
 
 const washersTransmissionImages = [wtImg1, wtImg2, wtImg3];
 
-import npImg1 from '../pages/Products/Nozzles-Power-Grid/assets/PTFE Nozzles-1.png';
-import npImg2 from '../pages/Products/Nozzles-Power-Grid/assets/PTFE Nozzles-2.png';
-import npImg3 from '../pages/Products/Nozzles-Power-Grid/assets/PTFE Nozzles-3.png';
+import npImg1 from '../pages/Products/Nozzles-Power-Grid/assets/PTFE Nozzles-1.webp';
+import npImg2 from '../pages/Products/Nozzles-Power-Grid/assets/PTFE Nozzles-2.webp';
+import npImg3 from '../pages/Products/Nozzles-Power-Grid/assets/PTFE Nozzles-3.webp';
 
 const nozzlesPowerGridImages = [npImg1, npImg2, npImg3];
 
-import eoImg1 from '../pages/Products/Encapsulated-O-Ring/assets/Encapsulated O-Ring.png';
+import eoImg1 from '../pages/Products/Encapsulated-O-Ring/assets/Encapsulated O-Ring.webp';
 
 export const products = [
   {

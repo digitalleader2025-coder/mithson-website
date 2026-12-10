@@ -42,11 +42,11 @@ import '../M-UNI-Seal/MUniSeal.css';
 import './SealsHydraulic.css';
 
 // existing product photographs - kept exactly as they are
-import imgWear from './assets/Wear Rings.png';
-import imgPiston from './assets/Piston Seals.png';
-import imgWiper from './assets/Wiper Seals.png';
-import imgRod from './assets/Rod Seals.png';
-import imgKit from './assets/Hydraulic Seal Kit.png';
+import imgWear from './assets/Wear Rings.webp';
+import imgPiston from './assets/Piston Seals.webp';
+import imgWiper from './assets/Wiper Seals.webp';
+import imgRod from './assets/Rod Seals.webp';
+import imgKit from './assets/Hydraulic Seal Kit.webp';
 // supporting photographs added for the new sections
 import refPiston from './assets/ref/piston-detail.webp';
 import refRod from './assets/ref/rod-detail.webp';
