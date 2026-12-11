@@ -1,4 +1,19 @@
 // Navigation structure — exact labels from AGENT.md / website-content.txt
+
+// A type listed under a product in the menu. `pick` names the tab(s) to open on that page ('|' = one after another).
+// `types` is separate from `children` so the footer does not list them.
+const type = (label, page, pick) => ({ label, to: `${page}${pick ? `#pick=${encodeURIComponent(pick)}` : ''}` });
+const MUNI = '/products/m-uni-seal';
+const XMAS = '/products/seals-x-mas-tree';
+const VALVE = '/products/seals-valve';
+const PLUG = '/products/plug-lined-valve';
+const LUBE = '/products/uni-lube-bearing';
+const HYD = '/products/seals-hydraulic';
+const AODD = '/products/diaphragm-aodd';
+const WASHER = '/products/washers-transmission';
+const NOZZLE = '/products/nozzles-power-grid';
+const ORING = '/products/encapsulated-o-ring';
+const API6A = '/oil-gas-seal/api-6a-wellhead-equipment-seal';
 export const navigation = [
   {
     label: 'Company',
@@ -25,17 +40,90 @@ export const navigation = [
         ],
       },
       { label: 'MITH PLATE', path: '/products/mith-plate' },
-      { label: 'M-UNI Seal', path: '/products/m-uni-seal' },
+      {
+        label: 'M-UNI Seal', path: '/products/m-uni-seal',
+        types: [
+          type('Spring Energized Seals', MUNI),
+          type('Stem Packing', XMAS, 'Gate Valve Stem Packing'),
+          type('Stem Seal', API6A, 'Stem Seal'),
+        ],
+      },
       { label: 'Hammer Union Seal', path: '/products/hammer-union-seal' },
-      { label: 'Seals - X-Mas Tree', path: '/products/seals-x-mas-tree' },
-      { label: 'Seals - Valve', path: '/products/seals-valve' },
-      { label: 'Plug & Lined - Valve', path: '/products/plug-lined-valve' },
-      { label: 'UNI-LUBE Bearing', path: '/products/uni-lube-bearing' },
-      { label: 'Seals - Hydraulic', path: '/products/seals-hydraulic' },
-      { label: 'Diaphragm - AODD', path: '/products/diaphragm-aodd' },
-      { label: 'Washers - Transmission', path: '/products/washers-transmission' },
-      { label: 'Nozzles - Power Grid', path: '/products/nozzles-power-grid' },
-      { label: 'Encapsulated O-Ring', path: '/products/encapsulated-o-ring' },
+      {
+        label: 'Seals - X-Mas Tree', path: '/products/seals-x-mas-tree',
+        types: [
+          type('Spring Energized Seals', XMAS, 'Spring-Energised Seals'),
+          type('Stem Packing', XMAS, 'Gate Valve Stem Packing'),
+          type('Seat Seals', XMAS, 'Gate Valve Seat Seals'),
+          type('Elastomer O-Rings', XMAS, 'Elastomer O-Rings'),
+        ],
+      },
+      {
+        label: 'Seals - Valve', path: '/products/seals-valve',
+        types: [
+          type('Valve Seats', VALVE, 'Seat'),
+          type('Insert Metal Seats', VALVE, 'All|PEEK Insert Metal Seat'),
+          type('Chevron & Stem Packing', VALVE, 'Packing'),
+          type('Spring Energized Seals & O-Rings', VALVE, 'All|Spring Energised Lip Seals'),
+        ],
+      },
+      {
+        label: 'Plug & Lined - Valve', path: '/products/plug-lined-valve',
+        types: [
+          type('Plugs', PLUG, 'PTFE Plug Components'),
+          type('Lined Discs', PLUG, 'PFA Lined Disc'),
+        ],
+      },
+      {
+        label: 'UNI-LUBE Bearing', path: '/products/uni-lube-bearing',
+        types: [
+          type('Self Lube', LUBE, 'MSS-MF Self Lube'),
+          type('Pre Lube', LUBE, 'MSS-MP Pre Lube'),
+          type('Bi-Metal', LUBE, 'MSS-BIM Bi-Metal'),
+          type('Solid Bush', LUBE, 'MSS-MB Solid Bush'),
+          type('MITHLON', LUBE, 'MSS-MITHLON'),
+        ],
+      },
+      {
+        label: 'Seals - Hydraulic', path: '/products/seals-hydraulic',
+        types: [
+          type('Piston Seals', HYD, 'Hydraulic Piston Seals'),
+          type('Rod Seals', HYD, 'Hydraulic Rod Seals'),
+          type('Wiper Seals', HYD, 'Hydraulic Wiper Seals'),
+          type('Wear Rings', HYD, 'Hydraulic Wear Rings'),
+        ],
+      },
+      {
+        label: 'Diaphragm - AODD', path: '/products/diaphragm-aodd',
+        types: [
+          type('Diaphragm', AODD, 'Diaphragms'),
+          type('Pilot Shaft', AODD, 'Pilot Shafts'),
+          type('PTFE Ball', AODD, 'PTFE Balls'),
+          type('PTFE Seat', AODD, 'PTFE Valve Seats'),
+          type('PTFE O-Ring', AODD, 'PTFE O-Rings'),
+        ],
+      },
+      {
+        label: 'Washers - Transmission', path: '/products/washers-transmission',
+        types: [
+          type('Thrust Washers', WASHER, 'PEEK Thrust Washer'),
+          type('Split-Lock Washers', WASHER, 'PEEK Split-Lock Washer'),
+        ],
+      },
+      {
+        label: 'Nozzles - Power Grid', path: '/products/nozzles-power-grid',
+        types: [
+          type('Arc-Quenching', NOZZLE, 'PTFE Arc-Quenching Nozzles'),
+          type('Insulating', NOZZLE, 'PTFE Insulating Nozzles'),
+        ],
+      },
+      {
+        label: 'Encapsulated O-Ring', menuLabel: 'O-Ring', path: '/products/encapsulated-o-ring',
+        types: [
+          type('O-Ring', XMAS, 'Elastomer O-Rings'),
+          type('Encapsulated O-Ring', ORING),
+        ],
+      },
       { label: 'Product Gallery', path: '/product-gallery' },
     ],
   },
@@ -92,3 +180,50 @@ export const navigation = [
     ],
   },
 ];
+
+// The menu bar's own Products list, read left to right, two to a row: the seal families (three open
+// a box of their products, API 6D goes straight to its page), then single products. The footer keeps the full list above.
+const productPages = navigation.find((item) => item.label === 'Products').children;
+const single = (path, label) => ({ label, path });
+
+const MENU_PRODUCTS = [
+  productPages.find((child) => child.children), // Custom Manufacturing
+  {
+    label: 'Oil & Gas Seals', path: '/oil-gas-seal',
+    types: [
+      type('M-UNI Seals', MUNI),
+      type('Pump Seals', '/products/pump-seals'),
+      type('Packers & Stack Seals', '/products/packers-stack-seals'),
+      type('Hammer Union Seal', '/products/hammer-union-seal'),
+    ],
+  },
+  {
+    label: 'Hydraulic Seals', path: HYD,
+    types: [
+      type('Piston Seals', HYD, 'Hydraulic Piston Seals'),
+      type('Rod Seals', HYD, 'Hydraulic Rod Seals'),
+      type('Wiper Seals', HYD, 'Hydraulic Wiper Seals'),
+      type('Wear Rings', HYD, 'Hydraulic Wear Rings'),
+      type('Back-up Rings', '/products/back-up-rings'),
+    ],
+  },
+  single('/products/api-6d-ball-valve-seals', 'API 6D Ball Valve Seals'),
+  {
+    label: 'O-Rings', path: ORING,
+    types: [
+      type('O-Rings', XMAS, 'Elastomer O-Rings'),
+      type('Encapsulated O-Rings', ORING),
+    ],
+  },
+  single('/products/mith-plate', 'MITH PLATE'),
+  single(AODD, 'AODD Diaphragm'),
+  single(LUBE, 'UNI-LUBE Bearing'),
+  single(WASHER, 'Transmission Parts'),
+  single(NOZZLE, 'Power Grid Nozzles'),
+  single('/product-gallery', 'Product Gallery'),
+];
+
+export const menuNavigation = navigation.map((item) => (item.label !== 'Products' ? item : {
+  ...item,
+  children: MENU_PRODUCTS,
+}));

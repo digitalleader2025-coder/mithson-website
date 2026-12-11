@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { navigation } from '../../content/navigation';
+import { menuNavigation as navigation } from '../../content/navigation';
 import logoImage from '../../../images/mithson-logo/Mithson-logo.webp';
 import './Navbar.css';
 
@@ -56,8 +56,52 @@ function ChevronIcon({ open }) {
   );
 }
 
+/* A product in the Products drop-down. With types, they open in a small box beside the panel,
+   so the panel itself stays the same size. Hover, keyboard and the arrow button all open it. */
+function ProductRow({ product, side, open, setOpenRow, onPick }) {
+  const label = product.menuLabel ?? product.label;
+  const link = (
+    <Link to={product.path} className="dropdown-link" role="menuitem" onClick={onPick}>{label}</Link>
+  );
+  if (!product.types) return link;
+  return (
+    <div
+      className={`dropdown-row${open ? ' is-open' : ''}`}
+      onMouseEnter={() => setOpenRow(product.path)}
+      onMouseLeave={() => setOpenRow(null)}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpenRow(null); }}
+      onKeyDown={(e) => { if (e.key === 'Escape') setOpenRow(null); }}
+    >
+      {link}
+      <button
+        type="button"
+        className="dropdown-more"
+        aria-label={`Show ${label} types`}
+        aria-expanded={open}
+        // a mouse has already opened it by hovering; a tap or the keyboard toggles it
+        onClick={(e) => setOpenRow(open && (e.detail === 0 || window.matchMedia('(hover: none)').matches) ? null : product.path)}
+      >
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+          <path d={side === 'left' ? 'M8 2L4 6l4 4' : 'M4 2l4 4-4 4'} stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+      {open && (
+        <div className={`dropdown-fly dropdown-fly--${side}`}>
+          <div className="dropdown-fly-card">
+            <span className="dropdown-group-label">{label}</span>
+            {product.types.map((t) => (
+              <Link key={t.label} to={t.to} className="dropdown-link" role="menuitem" onClick={onPick}>{t.label}</Link>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function MegaMenuItem({ item, onClose, isNavbarHidden }) {
   const [open, setOpen] = useState(false);
+  const [openRow, setOpenRow] = useState(null);
   const hasChildren = item.children && item.children.length > 0;
   const location = useLocation();
   const isActive = (item.activePaths ?? [item.path]).some((p) => location.pathname.startsWith(p));
@@ -187,16 +231,15 @@ function MegaMenuItem({ item, onClose, isNavbarHidden }) {
                   </div>
                 ))}
                 <div className="dropdown-grid-inner">
-                  {item.children.filter((child) => !child.children).map((child) => (
-                    <Link
+                  {item.children.filter((child) => !child.children).map((child, i) => (
+                    <ProductRow
                       key={child.path}
-                      to={child.path}
-                      className="dropdown-link"
-                      role="menuitem"
-                      onClick={() => { setOpen(false); onClose?.(); }}
-                    >
-                      {child.label}
-                    </Link>
+                      product={child}
+                      side={i % 2 ? 'right' : 'left'}
+                      open={openRow === child.path}
+                      setOpenRow={setOpenRow}
+                      onPick={() => { setOpenRow(null); setOpen(false); onClose?.(); }}
+                    />
                   ))}
                 </div>
               </>
@@ -243,6 +286,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState(null);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [mobileType, setMobileType] = useState(null);
   // the glass drawer, its swipe and the scroll lock belong to phones only
   const [isPhone, setIsPhone] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches
@@ -409,6 +453,30 @@ export default function Navbar() {
                                   {sub.label}
                                 </Link>
                               ))}
+                            </div>
+                          ) : child.types ? (
+                            <div key={child.path}>
+                              <div className="mobile-nav-row">
+                                <Link to={child.path} className="mobile-nav-link" onClick={closeMobile}>
+                                  {child.menuLabel ?? child.label}
+                                </Link>
+                                <button
+                                  type="button"
+                                  className="mobile-nav-more"
+                                  aria-label={`Show ${child.menuLabel ?? child.label} types`}
+                                  aria-expanded={mobileType === child.path}
+                                  onClick={() => setMobileType((v) => (v === child.path ? null : child.path))}
+                                >
+                                  <ChevronIcon open={mobileType === child.path} />
+                                </button>
+                              </div>
+                              {mobileType === child.path && (
+                                <div className="mobile-nav-types">
+                                  {child.types.map((t) => (
+                                    <Link key={t.label} to={t.to} className="mobile-nav-link" onClick={closeMobile}>{t.label}</Link>
+                                  ))}
+                                </div>
+                              )}
                             </div>
                           ) : (
                             <Link key={child.path} to={child.path} className="mobile-nav-link" onClick={closeMobile}>

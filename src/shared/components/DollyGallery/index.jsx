@@ -65,7 +65,7 @@ export default function DollyGallery({
 
   const totalItems = items.length;
 
-  // 0 to 0.85 maps to items. 0.85 to 1.0 is the final hold buffer for QIMA.
+  // 0 to 0.85 maps to items. 0.85 to 1.0 is the final hold buffer for the last item.
   const cameraPos = useTransform(
     scrollYProgress,
     [0, 0.85, 1],

@@ -6,7 +6,7 @@
 //     does not appear anywhere on this page;
 //   - API, NORSOK, BAM and ISO are described as the standards the equipment and the material
 //     qualification refer to, never as certifications Mithson holds for every product;
-//   - only ISO 9001:2015 and the QIMA audit are stated as Mithson's own certifications;
+//   - only ISO 9001:2015 is stated as Mithson's own certification;
 //   - no test facility, qualification report or sour-service approval is invented.
 
 export const ogHero = {
@@ -198,7 +198,7 @@ export const standards = [
 ];
 
 export const standardsNote =
-  'Designing a component for API-related equipment is not the same as that component being API certified. Mithson holds ISO 9001:2015 and is QIMA audited. A compound being qualified, a product being tested, and a facility holding a certification are three different things, and this page states only the ones Mithson can show the document for.';
+  'Designing a component for API-related equipment is not the same as that component being API certified. Mithson holds ISO 9001:2015. A compound being qualified, a product being tested, and a facility holding a certification are three different things, and this page states only the ones Mithson can show the document for.';
 
 // 06 - the value chain
 export const valueChain = [

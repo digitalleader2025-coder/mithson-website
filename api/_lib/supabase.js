@@ -35,6 +35,18 @@ export async function createDownloadLink(path, expiresInSeconds) {
   return data.signedUrl;
 }
 
+/** One link per PDF in the private "brochures" bucket, each good for a short time only. */
+export async function brochureLinks(expiresInSeconds) {
+  const bucket = supabase.storage.from('brochures');
+  const { data, error } = await bucket.list();
+  if (error) throw error;
+  return Promise.all(data.filter((file) => file.name.toLowerCase().endsWith('.pdf')).map(async ({ name }) => {
+    const link = await bucket.createSignedUrl(name, expiresInSeconds, { download: name });
+    if (link.error) throw link.error;
+    return { name, url: link.data.signedUrl };
+  }));
+}
+
 export async function saveApplication(application) {
   const { error } = await supabase.from('applications').insert(application);
   if (error) throw error;
@@ -47,6 +59,7 @@ export async function saveEnquiry(enquiry) {
 
 /** A small read so the free plan does not pause the project during quiet weeks. */
 export async function touchDatabase() {
-  const { error } = await supabase.from('enquiries').select('id', { head: true, count: 'exact' });
-  if (error) throw error;
+  const { error, status } = await supabase.from('enquiries').select('id', { head: true, count: 'exact' });
+  // a HEAD reply has no body, so the status number is often the only clue
+  if (error) throw new Error(`Supabase check failed: HTTP ${status} ${error.message}`);
 }

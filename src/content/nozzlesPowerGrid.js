@@ -6,7 +6,7 @@
 //     distinction depends on the breaker architecture;
 //   - PTFE ablation under arc exposure is described as a designed behaviour, not a defect;
 //   - the nozzle is always presented as part of the complete interruption system;
-//   - only ISO 9001:2015 and the QIMA audit are stated as Mithson certifications.
+//   - only ISO 9001:2015 is stated as a Mithson certification.
 
 export const nzHero = {
   label: 'High-voltage switchgear',
@@ -324,7 +324,7 @@ export const validationOptions = [
 ];
 
 export const qualityNote =
-  'Mithson holds ISO 9001:2015 and is QIMA audited. The validation options above are arranged where a customer or a qualification programme specifies them, through Mithson or a qualified testing facility; they are not claimed as in-house capabilities.';
+  'Mithson holds ISO 9001:2015. The validation options above are arranged where a customer or a qualification programme specifies them, through Mithson or a qualified testing facility; they are not claimed as in-house capabilities.';
 
 // 09 - custom work
 export const customOptions = [

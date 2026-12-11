@@ -16,7 +16,7 @@ export const heroChips = [
   { icon: 'spring', title: 'Spring loaded', text: 'Initial sealing force' },
   { icon: 'gauge', title: 'Pressure-assisted', text: 'In suitable profiles' },
   { icon: 'slide', title: 'Low friction', text: 'With suitable jackets' },
-  { icon: 'layers', title: '5 variants', text: 'Canti, Coil, Heli, ID and OD face' },
+  { icon: 'layers', title: '4 variants', text: 'Canti, Coil, ID and OD face' },
 ];
 
 export const anatomy = [
@@ -44,11 +44,10 @@ export const stages = [
 export const stagesNote =
   'The actual sealing mechanism depends on the jacket profile, pressure direction, installation orientation and seal design.';
 
-// The five variants Mithson already shows photographs for
+// The four variants Mithson already shows photographs for
 export const sealTypes = [
   { key: 'canti', name: 'Canti Seals', image: 'Canti Seals', text: 'A cantilever spring, V-shaped in cross-section, that loads the jacket like a leaf spring. It gives a progressive load, which suits many dynamic sealing arrangements.' },
   { key: 'coil', name: 'Coil Seals', image: 'Coil Seals', text: 'A slanted coil spring deflects across a wide range at a relatively steady load, which helps keep sealing contact with controlled friction.' },
-  { key: 'heli', name: 'Heli Seals', image: 'Heli Seals', text: 'A wound helical spring concentrates its contact load, commonly considered for static and selected low-speed sealing positions.' },
   { key: 'id-face', name: 'ID Face Seals', image: 'ID Face Seals', text: 'A face-sealing arrangement energised towards the inside diameter, for sealing between two opposing surfaces.' },
   { key: 'od-face', name: 'OD Face Seals', image: 'OD Face Seals', text: 'A face-sealing arrangement energised towards the outside diameter, selected for the required contact force, pressure and movement.' },
 ];

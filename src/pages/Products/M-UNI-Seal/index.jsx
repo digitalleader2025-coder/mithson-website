@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { RelatedProducts } from '../../../shared/components/ProductPage';
 import { ItemSpecList } from '../../../shared/components/ProductSpecList';
+import RangeCards from '../../../shared/components/RangeCards';
+import { wellheadSeals } from '../../../content/productRanges';
 import { productItems } from '../../../content/productItems';
 import { products, getProductBySlug } from '../../../content/products';
 import {
@@ -38,7 +40,6 @@ import './MUniSeal.css';
 
 import imgCanti from './assets/genre/Canti Seals.webp';
 import imgCoil from './assets/genre/Coil Seals.webp';
-import imgHeli from './assets/genre/Heli Seals.webp';
 import imgIdFace from './assets/genre/ID Face Seals.webp';
 import imgOdFace from './assets/genre/OD Face Seals.webp';
 import imgPtfeRod from './assets/ref/ptfe-rod.webp';
@@ -53,7 +54,6 @@ import imgSpringHelical from './assets/ref/spring-helical.webp';
 const IMAGES = {
   'Canti Seals': imgCanti,
   'Coil Seals': imgCoil,
-  'Heli Seals': imgHeli,
   'ID Face Seals': imgIdFace,
   'OD Face Seals': imgOdFace,
   'ptfe-rod': imgPtfeRod,
@@ -186,7 +186,7 @@ function Hero() {
   );
 }
 
-/** Dark band: pick one of the five variants Mithson photographs. */
+/** Dark band: pick one of the variants Mithson photographs. */
 function SealTypes() {
   const [active, setActive] = useState(0);
   const item = sealTypes[active];
@@ -355,9 +355,17 @@ export default function MUNISealPage() {
       {/* 03 Seal types */}
       <section className="mp-dark" id="mu-types">
         <div className="container">
-          <Head number="03" label="Seal configurations" title="Five seal types, one sealing principle" light
+          <Head number="03" label="Seal configurations" title="Four seal types, one sealing principle" light
             intro="Every M-UNI variant pairs a polymer jacket with a spring energiser. Pick a type to compare." />
           <SealTypes />
+        </div>
+      </section>
+
+      <section className="section mp-section mp-tint" id="mu-wellhead">
+        <div className="container">
+          <h2 className="section-title">Stem, seat and BOP seals</h2>
+          <p className="section-subtitle" style={{ marginBottom: '2rem' }}>Sealing products for wellhead gate valves and blowout preventers.</p>
+          <RangeCards items={wellheadSeals} />
         </div>
       </section>
 

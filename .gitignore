@@ -38,3 +38,14 @@ credentials*.json
 client_secret*.json
 service-account*.json
 .claude/settings.local.json
+
+# Brochures live in Supabase storage, never in GitHub
+src/assets/brochures/
+public/brochures/
+
+# Personal setup notes with account names: this computer only
+build-docs/MY-SETUP-GUIDE.md
+build-docs/Mithson-Setup-Steps.pdf
+
+# Copy of the old website for review with the customer: not for GitHub
+build-docs/old-site-review/

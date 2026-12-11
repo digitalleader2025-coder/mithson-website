@@ -7,6 +7,7 @@ import Img1996 from '../../../assets/history/FCS.webp';
 import Img2000s from '../../../assets/history/SpringEnergized.webp';
 import Img2010s from '../../../assets/history/Certifications.webp';
 import ImgToday from '../../../assets/history/Mithson.webp';
+import ImgUnit2 from '../../../assets/about/unit-2.webp';
 
 import { company } from '../../../content/company';
 
@@ -38,14 +39,19 @@ const journeyData = [
   {
     year: "2010s",
     title: "Global Standards",
-    description: "Achieved major industry certifications (API, ISO, QIMA) and successfully entered global markets.",
+    description: "ISO 9001:2015 certification, material test records for NORSOK M-710, BAM and API 6A, and entry into global markets.",
     image: Img2010s
   },
   {
     year: "Today",
     title: "Mithson Sealing Solutions",
     description: `Over ${getDecadesText()} of polymer engineering expertise serving the world's most demanding industries.`,
-    image: ImgToday
+    image: ImgToday,
+    // Today has two sites, so both are shown, each in full
+    places: [
+      { src: ImgToday, label: 'Corporate Office, Chennai (illustrative image)' },
+      { src: ImgUnit2, label: 'Unit-II, Thiruporur' },
+    ]
   }
 ];
 
@@ -86,9 +92,9 @@ export default function OurJourney() {
 
   // Preload images
   useEffect(() => {
-    journeyData.forEach((item) => {
+    journeyData.flatMap((item) => item.places?.map((p) => p.src) ?? [item.image]).forEach((src) => {
       const img = new Image();
-      img.src = item.image;
+      img.src = src;
     });
   }, []);
 
@@ -169,11 +175,22 @@ export default function OurJourney() {
                   key={index} 
                   className={`journey-image-wrapper ${isActive ? 'visible' : 'hidden'}`}
                 >
-                  <img 
-                    src={item.image} 
-                    alt={`Mithson History - ${item.title}`}
-                    className="journey-image"
-                  />
+                  {item.places ? (
+                    <div className="journey-places">
+                      {item.places.map((place) => (
+                        <figure key={place.label} className="journey-place">
+                          <img src={place.src} alt={`Mithson building: ${place.label}`} />
+                          <figcaption>{place.label}</figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  ) : (
+                    <img
+                      src={item.image}
+                      alt={`Mithson History - ${item.title}`}
+                      className="journey-image"
+                    />
+                  )}
                 </div>
               );
             })}

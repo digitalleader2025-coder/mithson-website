@@ -11,7 +11,6 @@ export const hsseIntro = [
 export const hsseFacts = [
   { icon: 'gear', title: '25+ Years', text: 'Group polymer engineering experience' },
   { icon: 'shield', title: 'ISO 9001:2015', text: 'Certified company' },
-  { icon: 'clipboard', title: 'QIMA', text: 'Audited' },
   { icon: 'layers', title: 'API 6A / NORSOK / BAM', text: 'Material-related references' },
 ];
 
@@ -27,8 +26,6 @@ export const isoText = [
   'Mithson identifies itself as an ISO 9001:2015 certified company. ISO 9001 is an international quality management system standard that provides a framework for consistent processes, customer focus, documented controls and continual improvement.',
   'For customers, a quality management system helps establish a structured approach to managing product requirements, manufacturing processes, inspection activities and customer feedback.',
 ];
-
-export const qimaText = 'Mithson identifies itself as a QIMA-audited company. An audit provides an assessment against the scope and criteria defined for that audit.';
 
 export const standards = [
   { icon: 'rig', title: 'API 6A', text: 'A specification associated with wellhead and Christmas tree equipment used in the oil and gas industry. Relevant sealing components may need to meet specific equipment, material and application requirements.' },

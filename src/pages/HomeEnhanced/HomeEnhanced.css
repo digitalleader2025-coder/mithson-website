@@ -1,0 +1,113 @@
+/* Enhanced home page: everything here is scoped to .home-enhanced, which only the
+   /enhanced-home address uses, so the current home page cannot be affected. */
+
+/* a reading line across the top and a back-to-top button */
+.he-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 250;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--color-blue-accent), var(--color-navy-base));
+  pointer-events: none;
+}
+
+.he-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--color-navy-base);
+  box-shadow: 0 12px 28px -8px rgba(3, 54, 163, 0.55);
+  opacity: 0;
+  transform: translateY(14px) scale(0.9);
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.4s var(--ease-out), background 0.2s;
+}
+
+.he-top--on { opacity: 1; transform: none; pointer-events: auto; }
+.he-top:hover { background: var(--color-blue-accent); transform: translateY(-3px); }
+.he-top:active { transform: scale(0.94); }
+
+/* mouse only: the main button leans, the hero panel turns */
+.he-magnet { transition: transform 0.25s var(--ease-out), box-shadow 0.25s, background 0.25s; will-change: transform; }
+.home-enhanced .hero-media { transition: transform 0.35s var(--ease-out), box-shadow 0.4s; }
+.home-enhanced .hero-media:hover {
+  box-shadow:
+    0 0 0 1px rgba(66, 164, 255, 0.4),
+    0 0 36px rgba(66, 164, 255, 0.6),
+    0 0 90px rgba(66, 164, 255, 0.3),
+    0 34px 70px -24px rgba(3, 54, 163, 0.5);
+}
+
+/* certifications: navy text you can read, a tick, a lift, a glint */
+.home-enhanced .cert-badge-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 76px;
+  padding: 14px 16px;
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s, border-color 0.3s;
+}
+
+.home-enhanced .cert-badge-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.85) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.9s var(--ease-out);
+  pointer-events: none;
+}
+
+.home-enhanced .cert-badge-card:hover { transform: translateY(-4px); border-color: var(--color-blue-accent); box-shadow: 0 18px 34px -20px rgba(3, 54, 163, 0.5); }
+.home-enhanced .cert-badge-card:hover::after { transform: translateX(120%); }
+.home-enhanced .cert-badge-name { color: var(--color-navy-base); font-size: 0.82rem; line-height: 1.3; }
+.he-tick { flex: none; color: var(--color-blue-accent); }
+
+/* cards: a light press on touch, a slow zoom on the picture */
+.home-enhanced .custom-home-card:active { transform: scale(0.985); }
+.home-enhanced .custom-home-image img { transition: transform 0.9s var(--ease-out); }
+.home-enhanced .custom-home-card:hover .custom-home-image img { transform: scale(1.05); }
+
+/* touch screens: every button is a comfortable target, links read clearly */
+@media (pointer: coarse) {
+  .home-enhanced .btn { min-height: 48px; }
+  /* the small dots keep their look and gain a bigger tap area that does not move the layout */
+  .home-enhanced .hpx-dss-dot { position: relative; }
+  .home-enhanced .hpx-dss-dot::before { content: ''; position: absolute; inset: -14px -6px; }
+}
+
+@media (max-width: 640px) {
+  .he-top { right: 14px; bottom: 14px; }
+  .home-enhanced .cert-inner { padding: 28px 18px; }
+  .home-enhanced .cert-badges { gap: 10px; }
+  .home-enhanced .cert-badge-card { min-height: 68px; padding: 12px; }
+  .home-enhanced .cert-badge-name { font-size: 0.78rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .he-magnet, .home-enhanced .hero-media, .home-enhanced .cert-badge-card, .home-enhanced .custom-home-image img, .he-top { transition: none; }
+  .home-enhanced .cert-badge-card::after { display: none; }
+}
+
+/* the industries row must be allowed to shrink inside its grid, or the carousel pushes the page sideways */
+.home-enhanced .industries-layout { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1025px) { .home-enhanced .industries-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.home-enhanced .industries-text,
+.home-enhanced .sectors-carousel-wrapper { min-width: 0; max-width: 100%; }

@@ -1,0 +1,22 @@
+.a6d-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+.a6d-intro p { color: var(--color-text-2); line-height: 1.7; margin-top: var(--space-4); }
+.a6d-intro figure {
+  margin: 0;
+  padding: var(--space-6);
+  border-radius: 20px;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f7ff 100%);
+  box-shadow: 0 14px 40px rgba(3, 54, 163, 0.09);
+}
+.a6d-intro img { display: block; width: 100%; max-height: 380px; object-fit: contain; }
+.a6d-jump { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+.a6d-group { padding-top: var(--space-16); scroll-margin-top: 90px; }
+.a6d-group > .section-subtitle { margin-bottom: var(--space-6); }
+
+@media (max-width: 768px) {
+  .a6d-intro { grid-template-columns: 1fr; }
+}

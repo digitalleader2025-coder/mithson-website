@@ -269,7 +269,7 @@ export const inspection = [
 ];
 
 export const qualityNote =
-  'Mithson holds ISO 9001:2015 and is QIMA audited. Any other certificate, test standard or laboratory capability is stated only where Mithson can show the document for it.';
+  'Mithson holds ISO 9001:2015. Any other certificate, test standard or laboratory capability is stated only where Mithson can show the document for it.';
 
 // 09 - custom work
 export const customOptions = [

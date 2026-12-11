@@ -18,7 +18,6 @@ import imgSeals from '../../../assets/about/journey-expansion.webp';
 import imgUnit2 from '../../../assets/about/unit-2.webp';
 import imgRecords from '../../../assets/about/journey-today.webp';
 import imgIso from '../../../assets/certificates/ISO.webp';
-import imgQima from '../../../assets/certificates/QIMA.webp';
 import imgOilGas from '../../../assets/industries/Oil & Gas.webp';
 import imgAutomotive from '../../../assets/industries/Automotive.webp';
 import imgLifeScience from '../../../assets/industries/Life Science.webp';
@@ -199,10 +198,10 @@ function Hero() {
   );
 }
 
-function LocationCard({ loc, image, illustrative, delay }) {
+function LocationCard({ loc, image, illustrative, delay, whole }) {
   return (
     <Reveal delay={delay}>
-      <TiltCard className="fac-loc">
+      <TiltCard className={whole ? 'fac-loc fac-loc--whole' : 'fac-loc'}>
         <div className="fac-loc-photo">
           <img src={image} alt={loc.name} loading="lazy" />
           {illustrative && <em>Illustrative image</em>}
@@ -311,7 +310,7 @@ export default function FacilitiesPage() {
           <Head label="Our Locations" title="Two Locations. One Engineering Commitment." />
           <div className="fac-locs">
             <LocationCard loc={locations[0]} image={imgBuilding} delay={0} />
-            <LocationCard loc={locations[1]} image={imgUnit2} delay={0.1} />
+            <LocationCard loc={locations[1]} image={imgUnit2} delay={0.1} whole />
           </div>
         </div>
       </section>
@@ -400,10 +399,6 @@ export default function FacilitiesPage() {
             <Reveal className="fac-qcard">
               <motion.img src={imgIso} alt="ISO 9001:2015 certified" whileHover={{ rotate: -8, scale: 1.06 }} />
               <div><strong>ISO 9001:2015</strong><span>Certified company</span><p>A structured quality management system for consistent processes and continual improvement.</p></div>
-            </Reveal>
-            <Reveal className="fac-qcard" delay={0.1}>
-              <motion.img src={imgQima} alt="QIMA audited" whileHover={{ rotate: 8, scale: 1.06 }} />
-              <div><strong>QIMA Audited</strong><span>Assessment against the defined audit scope</span><p>Audit scope and date are available on request.</p></div>
             </Reveal>
             <Reveal className="fac-qrecords" delay={0.2}>
               <img src={imgRecords} alt="ISO 9001:2015 certificate with material test records" loading="lazy" />

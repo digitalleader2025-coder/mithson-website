@@ -9,7 +9,6 @@ import imgNorsok1 from '../assets/certificates/NORSOK E1001.webp';
 import imgNorsok4 from '../assets/certificates/NORSOK E1004.webp';
 import imgBam2B from '../assets/certificates/BAM FC002B.webp';
 import imgBam5C from '../assets/certificates/BAM FC005C.webp';
-import imgQima from '../assets/certificates/QIMA.webp';
 
 const pending = 'pending-validation';
 const API = 'API 6A / ISO 10423 sour fluid (FF/HH) resistance';
@@ -18,7 +17,6 @@ const BAM = 'BAM oxygen compatibility';
 
 export const companyCertificates = [
   { name: 'ISO 9001:2015', scope: 'Certified quality management system', image: imgIso },
-  { name: 'QIMA', scope: 'QIMA audited', image: imgQima },
 ];
 
 export const materialRecords = [

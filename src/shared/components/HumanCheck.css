@@ -1,0 +1,44 @@
+.human-check {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  overflow-y: auto;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f7ff 100%);
+}
+
+.human-check-card {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.human-check-brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-blue-accent);
+}
+
+.human-check-card h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 4vw, 1.9rem);
+  line-height: 1.25;
+  color: var(--color-navy-base);
+}
+
+.human-check-widget {
+  min-height: 65px;
+}
+
+.human-check-help {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.human-check-help a {
+  color: var(--color-navy-base);
+  font-weight: 600;
+}

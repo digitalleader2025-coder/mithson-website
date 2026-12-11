@@ -15,13 +15,6 @@ export const whoWeAre = [
   'We serve industries where equipment performance, sealing integrity, and operational reliability are essential, including Oil & Gas, Automotive, Life Sciences, Semiconductor, Mining, Aerospace, and other industrial sectors.',
 ];
 
-export const journey = [
-  { key: '1996', tag: 'Group heritage', title: 'Fluoro Carbon Seals established', text: 'Our story is connected to the legacy of Fluoro Carbon Seals, established in Chennai in 1996 with a focus on manufacturing PTFE components.' },
-  { key: 'Expansion', tag: 'Group heritage', title: 'Broader material expertise', text: 'Over the years, the group developed its expertise in advanced polymer materials and precision sealing components, expanding its product knowledge across valve, pump, hydraulic, and pneumatic applications.' },
-  { key: 'Mithson', tag: 'Mithson Sealing Solutions', title: 'Continuing the heritage', text: 'Mithson Sealing Solutions continues this engineering heritage by focusing on high-performance sealing products and polymer components for modern industrial requirements.' },
-  { key: 'Today', tag: 'Mithson Sealing Solutions', title: 'Application-driven development', text: 'Today, our focus remains on combining established material knowledge with application-driven product development to support customers across diverse industries.' },
-];
-
 // Short feature cards under Who We Are; each line is drawn from the approved copy above
 export const highlights = [
   { title: 'Material Expertise', text: 'Fluoropolymers, high-performance thermoplastics and elastomers.' },
@@ -120,7 +113,6 @@ export const qualityFocus = [
 
 export const qualityCredentials = [
   { title: 'ISO 9001:2015', text: 'Certified quality management system' },
-  { title: 'QIMA', text: 'Audited' },
   { title: 'NORSOK M-710', text: 'Materials compliant with NORSOK M-710' },
   { title: 'BAM', text: 'Materials tested to BAM requirements' },
   { title: 'API 6A equipment', text: 'Products manufactured to customer requirements for API 6A equipment and Oil & Gas applications' },

@@ -52,7 +52,7 @@ const ICONS = {
   alert: <><path d="M12 3 2 20h20L12 3Z" /><path d="M12 10v4M12 17h.01" /></>,
 };
 
-function Icon({ name, size = 24 }) {
+export function Icon({ name, size = 24 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {ICONS[name]}
@@ -60,13 +60,13 @@ function Icon({ name, size = 24 }) {
   );
 }
 
-const Arrow = () => (
+export const Arrow = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M5 12h14M13 6l6 6-6 6" />
   </svg>
 );
 
-function Reveal({ as = 'div', delay = 0, className, children, ...rest }) {
+export function Reveal({ as = 'div', delay = 0, className, children, ...rest }) {
   const reduceMotion = useReducedMotion();
   const Tag = motion[as];
   return (
@@ -83,7 +83,7 @@ function Reveal({ as = 'div', delay = 0, className, children, ...rest }) {
   );
 }
 
-function Head({ number, label, title, intro, light }) {
+export function Head({ number, label, title, intro, light }) {
   return (
     <Reveal className={`mp-head${light ? ' mp-head--light' : ''}`}>
       <span className="mp-label">{number && <b>{number}</b>}{label}</span>
@@ -93,7 +93,7 @@ function Head({ number, label, title, intro, light }) {
   );
 }
 
-function Hero() {
+export function Hero({ visual }) {
   const ref = useRef(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
@@ -125,7 +125,7 @@ function Hero() {
           transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
         >
           <span className="mp-hero-mark" aria-hidden="true">MITH</span>
-          <PlateModel />
+          {visual ?? <img src={mithPlateImage} alt={product.name} />}
         </motion.div>
 
         <motion.aside
@@ -172,14 +172,14 @@ function Hero() {
   );
 }
 
-function MaterialPicker() {
+export function MaterialPicker({ items = materials, side }) {
   const [active, setActive] = useState(1);
-  const item = materials[active];
+  const item = items[active];
 
   return (
     <div className="mp-materials">
       <div className="mp-material-list" role="tablist" aria-label="Material options">
-        {materials.map((m, i) => (
+        {items.map((m, i) => (
           <button
             key={m.key}
             type="button"
@@ -221,6 +221,7 @@ function MaterialPicker() {
       </AnimatePresence>
 
       <div className="mp-material-side">
+        {side ?? (<>
         <AnimatePresence mode="wait">
           <motion.div
             key={item.key}
@@ -244,6 +245,7 @@ function MaterialPicker() {
           </span>
           <i aria-hidden="true"><Arrow /></i>
         </Link>
+        </>)}
       </div>
     </div>
   );
@@ -305,7 +307,7 @@ export default function MITHPLATEPage() {
 
   return (
     <div className="page-wrapper mp-page">
-      <Hero />
+      <Hero visual={<PlateModel />} />
 
       {/* 01 Overview */}
       <section className="section mp-section" id="mp-overview">

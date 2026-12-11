@@ -1194,3 +1194,14 @@
     max-width: none;
   }
 }
+
+/* A photo that must be seen in full: it gets a column of its own shape, or the full width on narrower screens */
+/* each card takes its own height, so the taller one does not stretch (and crop) the other */
+.fac-locs { grid-auto-rows: auto; }
+.fac-loc--whole .fac-loc-photo { flex-basis: 56%; background: #eef6ff; }
+.fac-loc--whole .fac-loc-photo img { object-fit: contain; }
+.fac-loc--whole:hover .fac-loc-photo img { transform: none; }
+@media (max-width: 1279px) {
+  .fac-loc.fac-loc--whole { flex-direction: column; }
+  .fac-loc--whole .fac-loc-photo { flex: none; aspect-ratio: 1600 / 898; }
+}

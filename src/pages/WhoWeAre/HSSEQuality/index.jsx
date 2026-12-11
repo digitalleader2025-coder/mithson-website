@@ -15,7 +15,6 @@ import {
   improvementLoop,
   isoText,
   lifecycleSteps,
-  qimaText,
   qualityApproach,
   safety,
   standards,
@@ -28,7 +27,6 @@ import imgBuilding from '../../../assets/about/mithson-building.webp';
 import imgHeroBg from '../../../assets/industries/Life Science.webp';
 import imgCommitBg from '../../../assets/industries/Automotive.webp';
 import imgIso from '../../../assets/certificates/ISO.webp';
-import imgQima from '../../../assets/certificates/QIMA.webp';
 import './HSSEQuality.css';
 
 const REQUEST_DOCS = '/connect-with-us?subject=Quality%20documents';
@@ -587,15 +585,6 @@ export default function HSSEQualityPage() {
                 <Link to={REQUEST_DOCS} className="hsse-link">Request the certificate <Arrow /></Link>
               </div>
             </Reveal>
-            <Reveal className="hsse-cert" delay={0.1}>
-              <motion.img src={imgQima} alt="QIMA audited" whileHover={{ rotate: 6, scale: 1.05 }} />
-              <div>
-                <h3>QIMA Audited</h3>
-                <p>{qimaText}</p>
-                <p className="hsse-muted">Audit scope and date are available on request.</p>
-                <Link to={REQUEST_DOCS} className="hsse-link">Request audit details <Arrow /></Link>
-              </div>
-            </Reveal>
           </div>
 
           <Reveal as="h3" className="hsse-subhead">Industry Standards and Material-Related References</Reveal>
@@ -607,7 +596,7 @@ export default function HSSEQualityPage() {
           <Reveal as="p" className="hsse-important"><strong>Important:</strong> {standardsNote}</Reveal>
 
           <Reveal as="h3" className="hsse-subhead">Certificates and material test records</Reveal>
-          <Reveal as="p" className="hsse-sublead">ISO 9001:2015 and QIMA apply to Mithson. The other records cover the named materials and compounds.</Reveal>
+          <Reveal as="p" className="hsse-sublead">ISO 9001:2015 applies to Mithson. The other records cover the named materials and compounds.</Reveal>
           <div className="hsse-carousel">
             <CircularCarousel items={certImages} cardWidth={200} aspectRatio={1.45} speed={14} tilt={-5} perspective={2500} direction="left" gap={25} />
           </div>
