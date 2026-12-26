@@ -95,7 +95,7 @@ export const showcase = [
     icon: 'layers',
     title: 'Advanced Engineering Materials',
     text: 'An overview of PTFE, modified PTFE, PEEK, engineering thermoplastics and specialised elastomers.',
-    path: '/capabilities/materials',
+    path: '/capabilities',
   },
 ];
 

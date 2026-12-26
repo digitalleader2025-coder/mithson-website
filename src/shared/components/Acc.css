@@ -1,0 +1,24 @@
+/* rows that open on hover: picture, name, tags, then a short note */
+.acc { overflow: hidden; border-left: 4px solid #42a4ff; }
+.acc-head { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 14px; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; color: inherit; }
+.acc-head:focus-visible { outline: 2px solid #0336a3; outline-offset: -2px; border-radius: 10px; }
+.acc-head img { flex: none; width: 78px; height: 54px; object-fit: contain; transition: width 0.35s ease, height 0.35s ease; }
+.is-open .acc-head img { width: 128px; height: 90px; }
+.acc-title { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.acc-title strong { font-size: 1rem; color: var(--color-navy-base); }
+.acc-title em { font-style: normal; font-size: 0.82rem; }
+.acc-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.acc-tags i { padding: 2px 9px; border-radius: 99px; background: #e3f1ff; font-style: normal; font-size: 0.72rem; font-weight: 600; color: var(--color-navy-base); }
+.acc-arrow { flex: none; color: #42a4ff; transition: transform 0.3s; }
+.is-open .acc-arrow { transform: rotate(180deg); }
+.acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s ease; }
+.is-open .acc-body { grid-template-rows: 1fr; }
+.acc-body p { min-height: 0; overflow: hidden; margin: 0; padding: 0 16px 0 18px; font-size: 0.84rem; }
+.is-open .acc-body p { padding-bottom: 12px; }
+@media (min-width: 900px) and (max-width: 1100px) {
+  .acc-tags i { font-size: 0.68rem; padding: 1px 8px; }
+  .acc-head { padding: 6px 10px; gap: 10px; }
+}
+@media (max-width: 1100px) { .is-open .acc-head img { width: 100px; height: 70px; } }
+@media (max-width: 600px) { .acc-head img { width: 64px; height: 46px; } .is-open .acc-head img { width: 104px; height: 74px; } }
+@media (prefers-reduced-motion: reduce) { .acc-body, .acc-arrow, .acc-head img { transition: none; } }

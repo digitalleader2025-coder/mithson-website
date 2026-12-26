@@ -3,30 +3,19 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import usePageMeta from '../../../shared/hooks/usePageMeta';
 import CircularCarousel from '../../../shared/components/CircularCarousel';
-import { companyCertificates, materialRecords } from '../../../content/hsse';
+import { certificateGroups, companyCertificates, materialRecords } from '../../../content/hsse';
 import {
-  applicationFactors,
   documents,
-  emissionScopes,
-  environment,
+  environmentShort,
+  safetyShort,
   hsseFacts,
-  hsseIntro,
-  improvementActivities,
-  improvementLoop,
-  isoText,
-  lifecycleSteps,
   qualityApproach,
-  safety,
-  standards,
   standardsNote,
 } from '../../../content/hssePage';
 import { siteImages } from '../../../content/siteImages';
 import imgProducts from '../../../assets/about/hero-products.webp';
-import imgBuilding from '../../../assets/about/mithson-building.webp';
 // Backgrounds differ from the About page so each page has its own look
 import imgHeroBg from '../../../assets/industries/Life Science.webp';
-import imgCommitBg from '../../../assets/industries/Automotive.webp';
-import imgIso from '../../../assets/certificates/ISO.webp';
 import './HSSEQuality.css';
 
 const REQUEST_DOCS = '/connect-with-us?subject=Quality%20documents';
@@ -34,8 +23,6 @@ const SEND_APPLICATION = '/connect-with-us/application-data';
 
 // Optional photos: drop a file with this name into src/assets/site-images and it appears here
 const heroPhoto = siteImages['hsse-hero'] ?? imgProducts;
-const environmentPhoto = siteImages['hsse-environment'];
-const safetyPhoto = siteImages['hsse-safety'];
 
 const certImages = [...companyCertificates, ...materialRecords].map(({ name, scope, image }, index) => ({
   id: index + 1,
@@ -119,18 +106,6 @@ function Head({ label, title, intro, light }) {
   );
 }
 
-/** Small "phone" check, so some sections can switch to a simpler layout. */
-function useMatch(query) {
-  const [match, setMatch] = useState(() => window.matchMedia(query).matches);
-  useEffect(() => {
-    const list = window.matchMedia(query);
-    const update = () => setMatch(list.matches);
-    list.addEventListener('change', update);
-    return () => list.removeEventListener('change', update);
-  }, [query]);
-  return match;
-}
-
 /** Steps through items on its own until the visitor picks one; pauses while hovered or off screen. */
 function useAutoStep(count, ref, delay = 4500) {
   const [active, setActive] = useState(0);
@@ -163,9 +138,9 @@ function Hero() {
       <motion.div className="hsse-hero-bg" style={{ y: bgY, backgroundImage: `url("${imgHeroBg}")` }} aria-hidden="true" />
       <div className="container hsse-hero-grid">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE }}>
-          <span className="hsse-label hsse-label--dark">HSSE & Quality</span>
+          <span className="hsse-label">HSSE & Quality</span>
           <h1>Quality, Safety and Environmental Responsibility <span>in Every Component</span></h1>
-          <p>{hsseIntro[0]}</p>
+          <p>Reliable sealing starts with quality: the right material, controlled manufacturing and support throughout the life of the product.</p>
           <div className="hsse-actions">
             <Link to={REQUEST_DOCS} className="btn btn-primary">Request Quality Documents <Arrow /></Link>
             <Link to={SEND_APPLICATION} className="btn hsse-btn-ghost">Send Your Application Details</Link>
@@ -179,7 +154,7 @@ function Hero() {
           transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
         >
           <span className="hsse-hero-glow" aria-hidden="true" />
-          <img src={heroPhoto} alt="Polymer seals and components" />
+          <img src={heroPhoto} alt="ISO 9001:2015" />
           <span className="hsse-caption">Illustrative image</span>
         </motion.div>
       </div>
@@ -270,6 +245,11 @@ function ApproachWheel() {
           <span className="hsse-count">{String(active + 1).padStart(2, '0')} / {String(qualityApproach.length).padStart(2, '0')}</span>
           <h3>{item.title}</h3>
           <p>{item.text}</p>
+          <ul className="hsse-wheel-points">
+            {item.points.map((point) => (
+              <li key={point}><Icon name="shield" size={20} />{point}</li>
+            ))}
+          </ul>
         </motion.div>
       </AnimatePresence>
     </div>
@@ -277,220 +257,38 @@ function ApproachWheel() {
 }
 
 /* ---------- 03 Certifications ---------- */
-function Standards() {
-  const [open, setOpen] = useState(null);
-  return (
-    <div className="hsse-standards">
-      {standards.map((s, index) => (
-        <Reveal key={s.title} delay={index * 0.08} className={`hsse-standard${open === index ? ' is-open' : ''}`}>
-          <button type="button" aria-expanded={open === index} onClick={() => setOpen(open === index ? null : index)}>
-            <span className="hsse-fact-icon"><Icon name={s.icon} /></span>
-            <strong>{s.title}</strong>
-            <span className="hsse-plus" aria-hidden="true"><Icon name="plus" size={18} /></span>
-          </button>
-          <AnimatePresence initial={false}>
-            {open === index && (
-              <motion.p initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }}>
-                {s.text}
-              </motion.p>
-            )}
-          </AnimatePresence>
-        </Reveal>
-      ))}
-    </div>
-  );
-}
-
-/* ---------- 04 Lifecycle ---------- */
-function Lifecycle() {
-  const ref = useRef(null);
-  const { active, pick, hold, running } = useAutoStep(lifecycleSteps.length, ref, 6000);
-  const step = lifecycleSteps[active];
-  const reduceMotion = useReducedMotion();
-  const inView = useInView(ref, { once: true, margin: '-100px' });
+function Certificates() {
+  const [key, setKey] = useState(certificateGroups[0].key);
+  const group = certificateGroups.find((g) => g.key === key);
 
   return (
-    <div ref={ref} className="hsse-life" {...hold}>
-      <div className="hsse-life-track" role="tablist" aria-label="Quality through the product lifecycle">
-        <svg className="hsse-life-wave" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
-          <path className="hsse-life-wave-bg" d="M0 60 C100 10 200 10 300 60 S500 110 600 60 S800 10 900 60 S1100 110 1200 60" />
-          <motion.path
-            d="M0 60 C100 10 200 10 300 60 S500 110 600 60 S800 10 900 60 S1100 110 1200 60"
-            initial={{ pathLength: reduceMotion ? 1 : 0 }}
-            animate={inView ? { pathLength: (active + 1) / lifecycleSteps.length } : undefined}
-            transition={{ duration: 0.8, ease: EASE }}
-          />
-        </svg>
-        {lifecycleSteps.map((s, index) => (
-          <button
-            key={s.title}
-            type="button"
-            role="tab"
-            aria-selected={index === active}
-            className={`hsse-life-node${index < active ? ' is-done' : ''}`}
-            onClick={() => pick(index)}
-          >
-            <span className="hsse-life-num">{String(index + 1).padStart(2, '0')}</span>
-            <em>{s.title}</em>
-          </button>
+    <>
+      <div className="hsse-carousel">
+        <CircularCarousel items={certImages} cardWidth={170} aspectRatio={1.45} speed={14} tilt={-5} perspective={2500} direction="left" gap={20} />
+      </div>
+
+      <div className="hsse-certtabs" role="tablist" aria-label="Certificates">
+        {certificateGroups.map((g) => (
+          <button key={g.key} type="button" role="tab" aria-selected={g.key === key} onClick={() => setKey(g.key)}>{g.name}</button>
         ))}
       </div>
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={step.title}
-          className="hsse-life-card"
-          role="tabpanel"
-          initial={{ opacity: 0, x: 30 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -30 }}
-          transition={{ duration: 0.4, ease: EASE }}
-        >
-          <div>
-            <span className="hsse-count">Step {String(active + 1).padStart(2, '0')}</span>
-            <h3>{step.title}</h3>
-            <p>{step.text}</p>
-            <div className="hsse-life-nav">
-              <button type="button" className="hsse-arrow" aria-label="Previous step" disabled={active === 0} onClick={() => pick(active - 1)}><Arrow back /></button>
-              <button type="button" className="hsse-arrow" aria-label="Next step" disabled={active === lifecycleSteps.length - 1} onClick={() => pick(active + 1)}><Arrow /></button>
-              {running && <span className="hsse-life-timer" aria-hidden="true"><motion.span key={active} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 6, ease: 'linear' }} /></span>}
-            </div>
-          </div>
-          {step.list && (
-            <div className="hsse-life-list">
-              <strong>{step.listTitle}</strong>
-              <motion.ul initial="hidden" animate="shown" variants={{ shown: { transition: { staggerChildren: 0.06 } } }}>
-                {step.list.map((line) => (
-                  <motion.li key={line} variants={{ hidden: { opacity: 0, x: 12 }, shown: { opacity: 1, x: 0 } }}>
-                    <span><Icon name="check" size={14} /></span>{line}
-                  </motion.li>
-                ))}
-              </motion.ul>
-            </div>
-          )}
-        </motion.div>
-      </AnimatePresence>
-    </div>
-  );
-}
 
-/* ---------- 05 Environment and safety ---------- */
-function Accordion({ items, tone }) {
-  const [open, setOpen] = useState(0);
-  return (
-    <ul className={`hsse-acc hsse-acc--${tone}`}>
-      {items.map((item, index) => (
-        <li key={item.title} className={open === index ? 'is-open' : ''}>
-          <button type="button" aria-expanded={open === index} onClick={() => setOpen(open === index ? -1 : index)}>
-            <span className="hsse-acc-icon"><Icon name={item.icon} size={20} /></span>
-            <strong>{item.title}</strong>
-            <span className="hsse-plus" aria-hidden="true"><Icon name="plus" size={16} /></span>
-          </button>
-          <AnimatePresence initial={false}>
-            {open === index && (
-              <motion.p initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }}>
-                {item.text}
-              </motion.p>
-            )}
-          </AnimatePresence>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function Scopes() {
-  const [tab, setTab] = useState(0);
-  return (
-    <div className="hsse-scopes">
-      <div className="hsse-scopes-head">
-        <span className="hsse-acc-icon"><Icon name="cloud" size={20} /></span>
+      <div className="hsse-certpanel" role="tabpanel">
         <div>
-          <strong>Scope 1, Scope 2 and Scope 3 Emissions</strong>
-          <p>Mithson&apos;s published sustainability information refers to reducing its carbon footprint across Scope 1, 2 and 3 emissions.</p>
+          <p>{group.about}</p>
+          <Link to={REQUEST_DOCS} className="btn btn-primary btn--sm">Request a Certificate <Arrow /></Link>
         </div>
+        <ul className="hsse-certgrid">
+          {group.items.map((item) => (
+            <li key={item.name + item.scope}>
+              <img src={item.image} alt={`${item.name}: ${item.scope}`} />
+              <strong>{item.name}</strong>
+            </li>
+          ))}
+        </ul>
       </div>
-      <div className="hsse-tabs" role="tablist" aria-label="Emission scopes">
-        {emissionScopes.map((s, index) => (
-          <button key={s.title} type="button" role="tab" aria-selected={tab === index} onClick={() => setTab(index)}>{s.title}</button>
-        ))}
-      </div>
-      <AnimatePresence mode="wait">
-        <motion.p key={tab} role="tabpanel" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
-          {emissionScopes[tab].text}
-        </motion.p>
-      </AnimatePresence>
-    </div>
-  );
-}
-
-/* ---------- 06 Application factors ---------- */
-function Factors() {
-  const ref = useRef(null);
-  const { active, pick, hold } = useAutoStep(applicationFactors.length, ref, 4000);
-  const phone = useMatch('(max-width: 900px)');
-  const factor = applicationFactors[active];
-  const left = applicationFactors.slice(0, 3);
-  const right = applicationFactors.slice(3);
-
-  const button = (f, index) => (
-    <button key={f.title} type="button" role="tab" aria-selected={index === active} className="hsse-factor" onClick={() => pick(index)}>
-      <span className="hsse-acc-icon"><Icon name={f.icon} size={20} /></span>
-      <strong>{f.title}</strong>
-    </button>
-  );
-
-  return (
-    <div ref={ref} className="hsse-factors" {...hold}>
-      {!phone && <div className="hsse-factor-col" role="tablist" aria-label="Application factors">{left.map((f, i) => button(f, i))}</div>}
-      <div className="hsse-factor-centre">
-        <div className="hsse-factor-visual">
-          <span className="hsse-factor-pulse" aria-hidden="true" />
-          <img src={imgProducts} alt="" loading="lazy" />
-        </div>
-        <AnimatePresence mode="wait">
-          <motion.div key={factor.title} className="hsse-factor-card" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-            <h3><Icon name={factor.icon} size={20} /> {factor.title}</h3>
-            <p>{factor.text}</p>
-          </motion.div>
-        </AnimatePresence>
-      </div>
-      {phone
-        ? <div className="hsse-factor-grid" role="tablist" aria-label="Application factors">{applicationFactors.map((f, i) => button(f, i))}</div>
-        : <div className="hsse-factor-col" role="tablist" aria-label="Application factors">{right.map((f, i) => button(f, i + 3))}</div>}
-    </div>
-  );
-}
-
-/* ---------- 07 Continual improvement loop ---------- */
-const LOOP_PATH = 'M200 100 C 260 20, 360 20, 360 100 C 360 180, 260 180, 200 100 C 140 20, 40 20, 40 100 C 40 180, 140 180, 200 100 Z';
-
-function ImprovementLoop() {
-  const reduceMotion = useReducedMotion();
-  // Labels sit on the four outer points of the loop
-  const spots = [{ x: 40, y: 100 }, { x: 200, y: 32 }, { x: 360, y: 100 }, { x: 200, y: 176 }];
-  return (
-    <div className="hsse-loop">
-      <svg viewBox="0 0 400 200" role="img" aria-label="Review, analyze, improve and implement, in a continuous loop">
-        <defs>
-          <linearGradient id="hsse-loop-grad" x1="0" x2="1">
-            <stop offset="0" stopColor="#42a4ff" />
-            <stop offset="1" stopColor="#0a6cff" />
-          </linearGradient>
-        </defs>
-        <path d={LOOP_PATH} className="hsse-loop-glow" />
-        <path d={LOOP_PATH} className="hsse-loop-line" />
-        {!reduceMotion && (
-          <circle r="7" className="hsse-loop-dot">
-            <animateMotion dur="7s" repeatCount="indefinite" path={LOOP_PATH} />
-          </circle>
-        )}
-      </svg>
-      {improvementLoop.map((label, index) => (
-        <span key={label} className={`hsse-loop-label hsse-loop-label--${index}`} style={{ left: `${(spots[index].x / 400) * 100}%`, top: `${(spots[index].y / 200) * 100}%` }}>
-          {label}
-        </span>
-      ))}
-    </div>
+      <p className="hsse-certnote">{standardsNote}</p>
+    </>
   );
 }
 
@@ -499,10 +297,7 @@ const SECTIONS = [
   ['hsse-top', 'Overview'],
   ['hsse-approach', 'Our Approach'],
   ['hsse-certifications', 'Certifications'],
-  ['hsse-lifecycle', 'Lifecycle'],
   ['hsse-responsibility', 'Environment & Safety'],
-  ['hsse-application', 'Product Safety'],
-  ['hsse-improvement', 'Improvement'],
   ['hsse-documents', 'Documents'],
 ];
 
@@ -540,142 +335,53 @@ export default function HSSEQualityPage() {
       <SideNav />
       <Hero />
 
-      {/* Group background */}
-      <section className="hsse-intro">
-        <div className="container hsse-intro-grid">
-          {hsseIntro.slice(1).map((p, i) => <Reveal key={p} as="p" delay={i * 0.1}>{p}</Reveal>)}
-        </div>
-      </section>
-
       {/* 1. Approach */}
       <section className="section hsse-section" id="hsse-approach">
         <div className="container hsse-approach">
-          <div>
-            <Head label="Our Approach to Quality" title="A Structured Approach to Reliable Sealing Solutions" />
-            <Reveal as="p" className="hsse-text">
-              Quality begins before manufacturing and continues beyond product delivery. Every sealing application has its own
-              operating conditions, material requirements and dimensional considerations. Understanding these requirements is
-              essential to developing a suitable sealing solution.
-            </Reveal>
-            <Reveal as="p" className="hsse-text hsse-text--strong">Our quality approach is built around five important areas. Select one to read more.</Reveal>
-            <Reveal className="hsse-building">
-              <img src={imgBuilding} alt="Mithson Sealing Solutions building" loading="lazy" />
-              <span className="hsse-caption">Illustrative image</span>
-            </Reveal>
-          </div>
+          <h2 className="hsse-approach-title">A Structured Approach to Reliable Sealing Solutions</h2>
           <ApproachWheel />
         </div>
       </section>
 
       {/* 2. Certifications */}
-      <section className="section hsse-dark" id="hsse-certifications">
+      <section className="section hsse-section hsse-tint" id="hsse-certifications">
         <div className="container">
           <Head
-            light
-            label="Quality Management & Certifications"
-            title="A Structured Commitment to Consistent Quality"
-            intro="Mithson Sealing Solutions identifies quality as a core part of its manufacturing and product development approach. Our quality management focus covers the journey from material selection and prototype development to production and post-delivery support."
+            label="Certificates"
+            title="Certificates and Material Test Records"
           />
-          <div className="hsse-certs">
-            <Reveal className="hsse-cert">
-              <motion.img src={imgIso} alt="ISO 9001:2015 certified" whileHover={{ rotate: -6, scale: 1.05 }} />
-              <div>
-                <h3>ISO 9001:2015</h3>
-                {isoText.map((p) => <p key={p}>{p}</p>)}
-                <Link to={REQUEST_DOCS} className="hsse-link">Request the certificate <Arrow /></Link>
-              </div>
-            </Reveal>
-          </div>
-
-          <Reveal as="h3" className="hsse-subhead">Industry Standards and Material-Related References</Reveal>
-          <Reveal as="p" className="hsse-sublead">
-            Mithson&apos;s official quality information references API 6A, NORSOK and BAM in connection with industry-recognised
-            materials. Their applicability depends on the specific material grade, product design, test method and customer specification.
-          </Reveal>
-          <Standards />
-          <Reveal as="p" className="hsse-important"><strong>Important:</strong> {standardsNote}</Reveal>
-
-          <Reveal as="h3" className="hsse-subhead">Certificates and material test records</Reveal>
-          <Reveal as="p" className="hsse-sublead">ISO 9001:2015 applies to Mithson. The other records cover the named materials and compounds.</Reveal>
-          <div className="hsse-carousel">
-            <CircularCarousel items={certImages} cardWidth={200} aspectRatio={1.45} speed={14} tilt={-5} perspective={2500} direction="left" gap={25} />
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Lifecycle */}
-      <section className="section hsse-section hsse-tint" id="hsse-lifecycle">
-        <div className="container">
-          <Head
-            label="Quality Through the Product Lifecycle"
-            title="From Material Selection to Post-Delivery Support"
-            intro="A sealing component must be suitable for its intended application, not simply manufactured to a particular shape. Material behaviour, dimensions, operating conditions and installation requirements all influence performance."
-          />
-          <Lifecycle />
+          <Certificates />
         </div>
       </section>
 
       {/* 4 + 5. Environment and safety */}
       <section className="section hsse-section" id="hsse-responsibility">
-        <div className="container hsse-duo">
-          <Reveal className="hsse-panel hsse-panel--green">
-            {environmentPhoto && <img className="hsse-panel-photo" src={environmentPhoto} alt="" loading="lazy" />}
+        <div className="container hsse-halves">
+          <Reveal className="hsse-half">
             <span className="hsse-label">Environmental Responsibility</span>
-            <h2>Responsible Practices for a More Sustainable Future</h2>
-            <p className="hsse-text">
-              Responsible manufacturing includes considering how energy, materials, transport and production resources are used.
-              These initiatives form part of the company&apos;s stated focus on reducing its environmental footprint.
-            </p>
-            <Accordion items={environment} tone="green" />
-            <Scopes />
-            <Link to="/who-we-are/sustainability" className="hsse-link">More on sustainability <Arrow /></Link>
-          </Reveal>
-          <Reveal className="hsse-panel hsse-panel--blue" delay={0.1}>
-            {safetyPhoto && <img className="hsse-panel-photo" src={safetyPhoto} alt="" loading="lazy" />}
-            <span className="hsse-label">Health, Safety & Workplace Responsibility</span>
-            <h2>Building Awareness Around Safe Operations</h2>
-            <p className="hsse-text">
-              Health and safety are important considerations in industrial manufacturing environments. Responsible operations
-              require attention to workplace conditions, equipment, employee awareness and the risks associated with production activities.
-            </p>
-            <Accordion items={safety} tone="blue" />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 6. Product safety */}
-      <section className="section hsse-section hsse-tint" id="hsse-application">
-        <div className="container">
-          <Head
-            label="Product Safety & Application Suitability"
-            title="The Right Material and Design for the Right Application"
-            intro="A sealing component's performance depends on more than its material name or physical dimensions. The correct solution must be evaluated against the operating environment and the equipment in which it will be installed."
-          />
-          <Factors />
-          <Reveal as="p" className="hsse-important hsse-important--light">
-            <strong>Remember:</strong> a sealing component should not be selected solely on the basis of material type. Its suitability
-            must be evaluated against the complete application.
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 7. Continual improvement */}
-      <section className="section hsse-section" id="hsse-improvement">
-        <div className="container hsse-improve">
-          <div>
-            <Head
-              label="Continual Improvement"
-              title="Learning, Reviewing and Improving"
-              intro="Quality management is an ongoing process. Customer feedback, inspection findings, production observations and changes in application requirements can all provide opportunities to improve products and processes."
-            />
-            <ul className="hsse-checks">
-              {improvementActivities.map((a, i) => (
-                <Reveal as="li" key={a} delay={i * 0.06}><span><Icon name="check" size={14} /></span>{a}</Reveal>
+            <h2>Responsible Practices</h2>
+            <ul className="hsse-points">
+              {environmentShort.map((item) => (
+                <li key={item.title}>
+                  <span className="hsse-fact-icon"><Icon name={item.icon} size={22} /></span>
+                  <div><strong>{item.title}</strong><span>{item.text}</span></div>
+                </li>
               ))}
             </ul>
-            <Reveal as="p" className="hsse-text">These activities support the objective of delivering products that consistently meet agreed customer requirements.</Reveal>
-          </div>
-          <Reveal><ImprovementLoop /></Reveal>
+            <Link to="/who-we-are/sustainability" className="hsse-link">More on sustainability <Arrow /></Link>
+          </Reveal>
+          <Reveal className="hsse-half" delay={0.1}>
+            <span className="hsse-label">Health & Safety</span>
+            <h2>Safe Operations</h2>
+            <ul className="hsse-points hsse-points--two">
+              {safetyShort.map((item) => (
+                <li key={item.title}>
+                  <span className="hsse-fact-icon"><Icon name={item.icon} size={22} /></span>
+                  <div><strong>{item.title}</strong><span>{item.text}</span></div>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
       </section>
 
@@ -705,35 +411,6 @@ export default function HSSEQualityPage() {
         </div>
       </section>
 
-      {/* 9. Commitment */}
-      <section className="hsse-commit">
-        <div className="hsse-commit-bg" style={{ backgroundImage: `url("${imgCommitBg}")` }} aria-hidden="true" />
-        <div className="container hsse-commit-grid">
-          <div>
-            <span className="hsse-label hsse-label--dark">Our Commitment</span>
-            <h2>
-              {['Quality in every process.', 'Responsibility in every operation.', 'Confidence in every solution.'].map((line, i) => (
-                <Reveal as="span" key={line} delay={i * 0.15}>{line}</Reveal>
-              ))}
-            </h2>
-          </div>
-          <div>
-            <Reveal as="p">
-              At Mithson Sealing Solutions, we recognise that reliable sealing performance depends on the right combination of material
-              knowledge, engineering, manufacturing control and customer understanding. Through our focus on quality management, product
-              development, environmental responsibility and safe working practices, we aim to support customers across demanding industrial applications.
-            </Reveal>
-            <Reveal as="p" delay={0.1} className="hsse-commit-ask">
-              <strong>Need technical or quality information?</strong> Contact our team to discuss your application requirements,
-              product specifications or available quality documentation.
-            </Reveal>
-            <Reveal className="hsse-actions" delay={0.2}>
-              <Link to={REQUEST_DOCS} className="btn btn-primary">Request Quality Documents <Arrow /></Link>
-              <Link to={SEND_APPLICATION} className="btn hsse-btn-ghost">Send Your Application Details</Link>
-            </Reveal>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

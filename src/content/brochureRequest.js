@@ -7,6 +7,8 @@ export const TEST_SECRET_KEY = '6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+export const brochureLink = (product) => (product ? `/request-brochure?product=${encodeURIComponent(product)}` : '/request-brochure');
+
 export const phoneDigits = (value) => String(value ?? '').replace(/\D/g, '');
 
 /** Basic field checks. The server adds the temporary email and phone block lists. */

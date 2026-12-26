@@ -35,7 +35,7 @@ export const heroChips = [
   { icon: 'rig', title: '12 oil & gas products', text: 'Wellhead, well service and pipeline valve' },
   { icon: 'flask', title: '8 material families', text: 'PTFE through FFKM' },
   { icon: 'book', title: 'API 6A & API 6D', text: 'The equipment these parts go into' },
-  { icon: 'snow', title: 'LNG at ~−162°C', text: 'Cryogenic valve sealing' },
+  { icon: 'snow', title: 'LNG service', text: 'Cryogenic valve sealing' },
 ];
 
 // 01 - the three oil & gas product families, each linking to its existing page.
@@ -84,17 +84,15 @@ export const families = [
     path: '/oil-gas-seal/api-6d-ball-valve-lng-seal',
     text: 'Ball valves in gas transmission, pipelines and LNG facilities need reliable sealing at several interfaces at once: body, bonnet, seat retainer and the ball-seat contact, through pressure, temperature swings and repeated cycles.',
     products: [
-      { name: 'Body-Bonnet Seal', image: 'bodyBonnet', job: 'Seals the pressure-containing joint between body and bonnet', materials: 'Carbon-filled PTFE, Elgiloy spring', where: 'Trunnion ball valve', pressure: 'Up to 10,000 psi, published for this configuration' },
-      { name: 'Seat Retainer', image: 'seatRetainer', job: 'Stops fluid leaking behind the valve seat', materials: 'PTFE, Elgiloy spring, PEEK', where: 'Trunnion ball valve', pressure: 'Up to 10,000 psi, published for this configuration' },
+      { name: 'Body-Bonnet Seal', image: 'bodyBonnet', job: 'Seals the pressure-containing joint between body and bonnet', materials: 'Carbon-filled PTFE, Elgiloy spring', where: 'Trunnion ball valve' },
+      { name: 'Seat Retainer', image: 'seatRetainer', job: 'Stops fluid leaking behind the valve seat', materials: 'PTFE, Elgiloy spring, PEEK', where: 'Trunnion ball valve' },
       { name: 'PEEK Seat Ring', image: 'seatRing', job: 'Forms the sealing interface between ball and seat', materials: 'PEEK', where: 'Trunnion and floating ball valve' },
-      { name: 'LNG Seal', image: 'lngSeal', job: 'Holds sealing contact through cryogenic thermal cycling', materials: 'PTFE, Elgiloy spring', where: 'LNG ball valve', pressure: 'Around −162°C service' },
+      { name: 'LNG Seal', image: 'lngSeal', job: 'Holds sealing contact through cryogenic thermal cycling', materials: 'PTFE, Elgiloy spring', where: 'LNG ball valve' },
     ],
     uses: 'Trunnion-mounted and floating ball valves, gas transmission systems, LNG ball valves and cryogenic gas-handling equipment.',
   },
 ];
 
-export const pressureNote =
-  'The 10,000 psi figures above are published references for those specific API 6D configurations, not ratings for the whole portfolio. Final limits depend on the design, the material grade, the operating temperature, the installation and the qualification.';
 
 // 02 - the six sealing types, with a drawn cross-section each
 export const sealingIntro =
@@ -273,7 +271,6 @@ export const faqs = [
   { q: 'What is a BOP seal?', a: 'A specialised sealing component used in blowout preventer equipment to support well-control sealing functions.' },
   { q: 'What does a ball valve seat ring do?', a: 'It creates the sealing interface between the ball and the valve seat assembly, controlling the flow of process media.' },
   { q: 'What is a cryogenic seal?', a: 'A seal designed for very low temperatures, where material flexibility, thermal contraction and sealing contact all have to be considered together.' },
-  { q: 'What temperature is required for LNG sealing?', a: 'LNG is commonly stored and transported at approximately −162°C. The actual valve and seal requirements depend on the equipment design and operating conditions.' },
   { q: 'Can PTFE be used in high-pressure valves?', a: 'It is widely used, but creep, extrusion and deformation have to be designed around. Filled PTFE, modified PTFE, PEEK support components and suitable seal geometry are the usual answers.' },
   { q: 'What causes seal failure in oilfield equipment?', a: 'Incorrect material selection, excessive pressure, temperature exposure, chemical incompatibility, extrusion, wear, installation damage and rapid gas decompression.' },
   { q: 'What is sour-gas service?', a: 'Applications involving hydrogen sulphide. Material selection and qualification have to account for the specific H₂S environment and the applicable requirements.' },

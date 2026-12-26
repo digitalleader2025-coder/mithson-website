@@ -1,0 +1,41 @@
+/* UNI-LUBE Bearing: screen 2 */
+.ur-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.ur-card { display: grid; grid-template-rows: subgrid; grid-row: span 3; gap: 12px; padding: 20px 18px; background: #fff; transition: translate 0.3s, box-shadow 0.3s; }
+.ur-card > img { display: block; width: 100%; height: clamp(120px, 100svh - 560px, 210px); object-fit: contain; }
+.mu2 .mu2-screen .ur-card h3 { margin: 0 0 6px; font-size: 1.08rem; }
+.mu2 .mu2-screen .ur-card p { margin: 0; font-size: 0.86rem; line-height: 1.55; }
+.ur-card dl { display: grid; gap: 8px; align-content: start; margin: 0; padding-top: 10px; border-top: 1px solid #dcebfc; }
+.ur-card dt { font-size: 0.76rem; font-weight: 700; color: #1b76d6; }
+.ur-card dd { margin: 0; font-size: 0.84rem; line-height: 1.45; }
+
+/* rotate and scale are separate from the transform framer-motion sets */
+.ur-card > img { transition: rotate 0.5s ease, scale 0.5s ease; }
+@media (hover: hover) {
+  .ur-card:hover { translate: 0 -5px; box-shadow: 0 14px 30px rgba(3, 54, 163, 0.14); }
+  .ur-card:hover > img { rotate: 12deg; scale: 1.06; }
+}
+
+/* tablet: one row per bearing, picture | text | facts */
+@media (max-width: 1100px) {
+  .ur-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .ur-card { grid-row: auto; grid-template-rows: none; grid-template-columns: 120px minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px; align-items: center; padding: 10px 18px; }
+  .ur-card > img { height: 96px; }
+  .ur-card dl { gap: 8px; padding: 0 0 0 18px; border-top: 0; border-left: 1px solid #dcebfc; }
+  .ur-card dt, .ur-card dd { font-size: 0.84rem; line-height: 1.4; }
+  .mu2 .mu2-screen .ur-card p { font-size: 0.88rem; line-height: 1.5; }
+}
+/* phone: picture on top, then text, then facts */
+@media (max-width: 600px) {
+  .ur-card { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 16px; }
+  .ur-card > img { height: 120px; }
+  .ur-card dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 10px 0 0; border-left: 0; border-top: 1px solid #dcebfc; }
+  .mu2 .mu2-screen .ur-card p { font-size: 0.9rem; line-height: 1.55; }
+  .ur-card dt, .ur-card dd { font-size: 0.86rem; }
+}
+/* tablet held sideways: all five on one screen */
+@media (min-width: 900px) and (max-width: 1100px) and (max-height: 820px) {
+  .ur-grid { gap: 8px; }
+  .ur-card { padding: 6px 18px; }
+  .ur-card > img { height: 82px; }
+}
+@media (prefers-reduced-motion: reduce) { .ur-card, .ur-card > img { transition: none; } .ur-card:hover, .ur-card:hover > img { translate: none; rotate: none; scale: none; } }

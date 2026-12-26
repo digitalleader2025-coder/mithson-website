@@ -185,6 +185,13 @@
   color: var(--color-blue-accent);
 }
 
+button.nav-link {
+  background: none;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
 /* --- Dropdown (Glassmorphism theme) --- */
 .dropdown {
   position: absolute;
@@ -299,6 +306,7 @@
 
 .dropdown-row > .dropdown-link {
   flex: 1;
+  text-align: left;
 }
 
 .dropdown-more {
@@ -348,6 +356,7 @@
 
 .mobile-nav-row .mobile-nav-link {
   flex: 1;
+  text-align: left;
 }
 
 .mobile-nav-more {
@@ -454,7 +463,8 @@
   text-align: left;
 }
 
-.mobile-nav-trigger a {
+.mobile-nav-trigger a,
+.mobile-nav-label {
   flex: 1;
 }
 

@@ -469,7 +469,7 @@
   .careers-hero-grid,
   .careers-areas,
   .careers-apply-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .careers-areas {
     gap: var(--space-6);

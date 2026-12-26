@@ -111,7 +111,6 @@ export default function CustomManufacturingPage({ slug }) {
                 <tr>
                   <th scope="col">Material</th>
                   <th scope="col">Why choose it</th>
-                  <th scope="col">Typical temperature</th>
                 </tr>
               </thead>
               <tbody>
@@ -119,16 +118,11 @@ export default function CustomManufacturingPage({ slug }) {
                   <tr key={row.material}>
                     <th scope="row">{row.material}</th>
                     <td>{row.why}</td>
-                    <td>{row.temperature ?? <span className="custom-muted">Ask our engineers</span>}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="custom-note">
-            Temperatures are common industry values for each material, not guaranteed Mithson ratings. The limit
-            for your part also depends on its grade, design and working conditions.
-          </p>
         </div>
       </section>
 

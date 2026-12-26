@@ -1,19 +1,16 @@
 import { useRef, useEffect, useState, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useMotionValue, useInView } from 'framer-motion';
+import { useMotionValue, useInView } from 'framer-motion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import HeroBackdrop from './HeroBackdrop';
-import heroVideo from '../../assets/video/plug-valve.mp4';
-import heroPoster from '../../assets/video/plug-valve-poster.webp';
 import ScrollReveal from '../../shared/components/ScrollReveal';
 import ProductCarousel from '../../shared/components/ProductCarousel';
-import OurJourney from '../../shared/components/OurJourney';
 
 import { products } from '../../content/products';
 import { company } from '../../content/company';
-import { customProducts } from '../../content/customManufacturing';
+import imgCustom from '../../assets/site-images/custom-manufacturing.webp';
 
 import HyperiuxDimensionalSwitch from '../../shared/components/HyperiuxDimensionalSwitch';
 import imgOil from '../../assets/industries/Oil & Gas.webp';
@@ -23,11 +20,6 @@ import imgMining from '../../assets/industries/Mining.webp';
 import imgSemi from '../../assets/industries/Semiconductor.webp';
 import imgRobo from '../../assets/industries/Robotics.webp';
 import imgAero from '../../assets/industries/Aerospace.webp';
-import imgSusAgri from '../../assets/site-images/sustainability-agriculture.webp';
-import imgSusEv from '../../assets/site-images/sustainability-ev.webp';
-import imgSusSolar from '../../assets/site-images/sustainability-solar.webp';
-import imgSusScrap from '../../assets/site-images/manufacturing.webp';
-import imgSusCarbon from '../../assets/industries/EnvironmentalSustainablility.webp';
 
 const industryItems = [
   { src: imgOil, alt: 'Oil & Gas', title: 'Oil & Gas' },
@@ -59,12 +51,9 @@ export default function HomePage() {
   return (
     <div className="home-page page-wrapper">
       <HeroSection />
+      <IndustriesSection />
       <ProductCarousel />
       <CustomManufacturingSection />
-      <OurJourney />
-      <IndustriesSection />
-      <CertificationSection />
-      <SustainabilitySection />
       <HomeCTA />
     </div>
   );
@@ -94,19 +83,10 @@ function HeroSection() {
   }, [reduceMotion]);
 
   return (
-    <section className="hero-section" aria-labelledby="hero-title">
+    <section className="hero-section hero-section--center" aria-labelledby="hero-title">
       <HeroBackdrop />
       <div className="hero-content container" ref={textRef}>
         <div className="hero-text">
-          <motion.div
-            className="hero-badge hero-line"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-          >
-            <span className="badge badge-blue">Engineering the future of sealing technology</span>
-          </motion.div>
-
           <h1 className="hero-title" id="hero-title">
             <span className="hero-line hero-title-line">Engineering the</span>
             <span className="hero-line hero-title-line text-gradient">Future of</span>
@@ -131,20 +111,6 @@ function HeroSection() {
             ))}
           </div>
         </div>
-
-        {/* Plug valve cutaway: plays once and holds its last frame; a new visit to this page starts it again */}
-        <div className="hero-media" aria-hidden="true">
-          <video
-            className="hero-video"
-            src={heroVideo}
-            poster={heroPoster}
-            autoPlay={!reduceMotion}
-            muted
-            playsInline
-            preload="metadata"
-            tabIndex={-1}
-          />
-        </div>
       </div>
     </section>
   );
@@ -161,31 +127,31 @@ function CustomManufacturingSection() {
           <div className="custom-home-intro">
             <span className="section-label">Custom Manufacturing</span>
             <h2 className="section-title" id="custom-home-title">
-              Need something made to your drawing?
+              Custom Components Manufactured to Drawing
             </h2>
             <p className="section-subtitle">
-              When a standard part is not the right fit, we can help you choose the material and the
+              For non-standard requirements, Mithson supports selection of the material and the
               manufacturing route for your application.
             </p>
           </div>
         </ScrollReveal>
 
-        <div className="custom-home-grid">
-          {customProducts.map((item) => (
-            <ScrollReveal key={item.slug}>
-              <Link to={item.path} className="custom-home-card">
-                <div className="custom-home-image">
-                  <img src={item.image} alt={item.name} loading="lazy" />
-                </div>
-                <div className="custom-home-body">
-                  <h3>{item.name}</h3>
-                  <p>{item.homeText}</p>
-                  <span className="custom-home-link">View details</span>
-                </div>
-              </Link>
-            </ScrollReveal>
-          ))}
-        </div>
+        <ScrollReveal>
+          <Link to="/products/custom-manufacturing" className="custom-home-card">
+            <div className="custom-home-image">
+              <img src={imgCustom} alt="Vernier caliper measuring a white polymer seal ring, with a seat ring, diaphragm and O-ring beside it" loading="lazy" />
+            </div>
+            <div className="custom-home-body">
+              <h3>Custom Manufacturing</h3>
+              <p>
+                O-rings, diaphragms, packers, seat rings, back-up rings and thrust washers, molded or
+                machined to equipment geometry in elastomers, PTFE, PEEK and other engineering polymers.
+                Finished components are dimensionally inspected to drawing.
+              </p>
+              <span className="custom-home-link">View details</span>
+            </div>
+          </Link>
+        </ScrollReveal>
 
         <div className="custom-home-actions">
           <Link
@@ -217,9 +183,6 @@ function IndustriesSection() {
                 From extreme-pressure Oil & Gas environments to precision Life Science applications —
                 Mithson polymer expertise spans the most demanding sectors.
               </p>
-              <Link to="/industries" className="btn btn-outline" style={{ marginTop: '2rem' }} id="home-industries-link">
-                Explore Industries
-              </Link>
             </ScrollReveal>
           </div>
 
@@ -229,134 +192,6 @@ function IndustriesSection() {
           </div>
         </div>
       </div>
-    </section>
-  );
-}
-
-/* ----- Certification section ----- */
-function CertificationSection() {
-  return (
-    <section className="cert-section" aria-labelledby="cert-title">
-      <div className="container">
-        <ScrollReveal>
-          <div className="cert-inner glass-card">
-            <div className="cert-text">
-              <span className="section-label">Quality</span>
-              <h2 className="section-title" id="cert-title">
-                Certified to the Highest Standards
-              </h2>
-              <p className="section-subtitle" style={{ marginTop: '1rem' }}>
-                Every product is manufactured under ISO 9001:2015 quality management, with
-                materials compliant with NORSOK M-710, materials tested to BAM requirements and
-                material compliance to API 6A as per customer requirement.
-              </p>
-              <Link to="/who-we-are/hsse-and-quality" className="btn btn-primary" style={{ marginTop: '1.5rem' }} id="home-cert-link">
-                Our Certifications
-              </Link>
-            </div>
-            <div className="cert-badges">
-              {company.certifications.map((c) => (
-                <div key={c} className="cert-badge-card glass">
-                  <span className="cert-badge-name">{c}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </ScrollReveal>
-      </div>
-    </section>
-  );
-}
-
-// One photo per published initiative, keyed by its wording in company.js
-const SUSTAIN_IMAGES = {
-  'Sustainable agriculture': imgSusAgri,
-  'EV goods movement': imgSusEv,
-  'Solar energy adoption': imgSusSolar,
-  'Scrap reduction': imgSusScrap,
-  'Targeting Scope 1, 2 & 3 carbon reduction': imgSusCarbon,
-};
-
-/* ----- Sustainability section ----- */
-// Hovering a line floats its photo alongside the cursor. Spring values match the
-// Framer PortfolioCursorList the user asked for. Touch screens get an inline photo instead.
-const PREVIEW_W = 320;
-const PREVIEW_H = 220;
-
-function SustainabilitySection() {
-  const items = company.sustainability;
-  const [active, setActive] = useState(null);
-  const [canHover, setCanHover] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const update = () => setCanHover(mq.matches);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, []);
-
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-
-  const follow = (event) => {
-    if (!canHover || event.pointerType === 'touch') return;
-    const pad = 16;
-    // flip to the left of the cursor when there is no room on the right
-    const flip = event.clientX + 24 + PREVIEW_W > window.innerWidth - pad;
-    const nx = flip ? event.clientX - 24 - PREVIEW_W : event.clientX + 24;
-    const ny = Math.min(Math.max(event.clientY - PREVIEW_H / 2, pad), window.innerHeight - PREVIEW_H - pad);
-    x.set(nx);
-    y.set(ny);
-  };
-
-  return (
-    <section className="sustain-section section" aria-labelledby="sustain-title">
-      <div className="container">
-        <div className="sustain-layout">
-          <ScrollReveal>
-            <span className="section-label">Sustainability</span>
-            <h2 className="section-title" id="sustain-title">
-              Committed to a <span className="text-gradient-blue">Greener Future</span>
-            </h2>
-          </ScrollReveal>
-
-          <ul
-            className={`sustain-list${active !== null ? ' is-hovering' : ''}`}
-            onPointerMove={follow}
-            onPointerLeave={() => setActive(null)}
-          >
-            {items.map((item, i) => (
-              <ScrollReveal key={item} delay={i * 0.07}>
-                <li
-                  className={`sustain-row${active === i ? ' is-active' : ''}`}
-                  onPointerEnter={(e) => { if (e.pointerType !== 'touch') { setActive(i); follow(e); } }}
-                  onFocus={() => setActive(i)}
-                  onBlur={() => setActive(null)}
-                  tabIndex={0}
-                >
-                  <img className="sustain-row-img" src={SUSTAIN_IMAGES[item]} alt="" loading="lazy" />
-                  <span className="sustain-row-text">{item}</span>
-                </li>
-              </ScrollReveal>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      {canHover && active !== null && (
-        <motion.div
-          className="sustain-preview"
-          aria-hidden="true"
-          style={{ x, y }}
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <img src={SUSTAIN_IMAGES[items[active]]} alt="" />
-        </motion.div>
-      )}
     </section>
   );
 }
@@ -387,9 +222,6 @@ function HomeCTA() {
           <div className="home-cta-actions">
             <Link to="/connect-with-us" className="btn btn-primary" id="home-cta-contact">
               Contact Us
-            </Link>
-            <Link to="/oil-gas-seal" className="btn btn-ghost" id="home-cta-oil-gas">
-              Oil & Gas Seals
             </Link>
           </div>
         </ScrollReveal>

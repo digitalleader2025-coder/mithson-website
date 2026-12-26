@@ -171,7 +171,7 @@ export const productSummaries = {
     pressure: null,
   },
   'encapsulated-o-ring': {
-    temperature: { value: '-60°C to +205°C', origin: 'mithson', scope: 'Silicone core' },
+    temperature: null,
     pressure: { value: 'Up to 1,500 psi', origin: 'typical' },
   },
 };

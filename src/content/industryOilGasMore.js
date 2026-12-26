@@ -49,15 +49,11 @@ export const productBrief = {
     function: 'The body-bonnet seal is installed between the valve body and bonnet or closure assembly to help prevent leakage through the pressure-containing joint.',
     benefits: ['Supports pressure containment', 'Provides application-specific sealing contact', 'Uses suitable polymer and spring materials', 'Designed around the valve geometry'],
     materialOptions: 'Carbon-filled PTFE and Elgiloy spring components, according to the published Mithson product configuration.',
-    tag: 'Up to 10,000 psi · this configuration',
-    note: 'Mithson publishes a pressure capability of up to 10,000 psi for this specified body-bonnet seal configuration. It is not a general API 6D rating.',
   },
   'Seat Retainer': {
     function: 'The seat retainer seal is positioned between the seat retainer or seat insert and the valve body to prevent fluid leakage behind the valve seat.',
     benefits: ['Supports the seat-retainer sealing interface', 'Helps maintain fluid containment', 'PEEK support elements can help resist deformation', 'Designed for application-specific pressure conditions'],
     materialOptions: 'PTFE, PEEK and Elgiloy spring components.',
-    tag: 'Up to 10,000 psi · this configuration',
-    note: 'A specific Mithson product configuration is published with a pressure capability of up to 10,000 psi; the actual valve configuration and design are confirmed for each application.',
   },
   'Peek Seat Ring': {
     function: 'The seat ring forms the sealing interface between the ball and valve seat assembly.',
@@ -69,8 +65,6 @@ export const productBrief = {
     benefits: ['Designed for low-temperature sealing applications', 'Helps maintain sealing contact during thermal cycling', 'Offers low-friction characteristics', 'Supports specialised cryogenic valve designs'],
     materialOptions: 'PTFE and corrosion-resistant Elgiloy spring components, according to the Mithson product configuration.',
     apps: ['LNG ball valves', 'Cryogenic gas-handling equipment'],
-    tag: 'LNG at about −162°C',
-    note: 'LNG is commonly stored and transported at approximately −162°C at atmospheric pressure. This is a general LNG reference, not a guaranteed minimum rating for every seal.',
   },
 };
 
@@ -101,30 +95,6 @@ export const materialDetails = {
 };
 
 // Brief section 7: pressure and temperature reference.
-export const tempReference = {
-  pressureRefs: [
-    ['Body-Bonnet Seal', 'Up to 10,000 psi', 'Published for this specific configuration'],
-    ['Seat Retainer Seal', 'Up to 10,000 psi', 'Published for this specific configuration'],
-  ],
-  confirm: [
-    ['Minimum service temperature', 'Confirm by material grade'],
-    ['Continuous service temperature', 'Confirm by material grade'],
-    ['Intermittent temperature', 'Confirm by material grade'],
-    ['Pressure-temperature relationship', 'Confirm by product design'],
-    ['Cryogenic suitability', 'Confirm by qualified seal construction'],
-  ],
-  lng: 'Typical LNG temperature is approximately −162°C. This is a general LNG process reference, not a guaranteed minimum temperature rating for every Mithson seal.',
-  thermal: [
-    ['NBR', 'Moderate-temperature oilfield elastomer', 'Check exact compound limits and low-temperature flexibility'],
-    ['HNBR', 'Improved thermal capability over conventional NBR in suitable compounds', 'Verify sour-service and RGD requirements'],
-    ['FKM', 'Available in standard and high-temperature formulations', 'Verify low-temperature flexibility and chemical compatibility'],
-    ['FEPM', 'Specialised chemical- and heat-resistant elastomer', 'Confirm process-fluid compatibility'],
-    ['FFKM', 'Specialised high-performance elastomer with grade-dependent high-temperature capability', 'Confirm compound specifications'],
-    ['PTFE', 'High-temperature fluoropolymer with excellent chemical resistance', 'Account for creep and pressure-related deformation'],
-    ['PEEK', 'High-performance thermoplastic with high mechanical strength and thermal capability', 'Confirm grade and mechanical loading'],
-  ],
-  disclaimer: 'All values and performance descriptions must be verified against the actual material datasheet, product drawing, qualification test report and operating conditions. General material limits are not certified product ratings.',
-};
 
 // Brief section 11: engineering design and customisation.
 export const customParams = ['Internal diameter', 'External diameter', 'Cross-sectional dimensions', 'Groove dimensions', 'Seal lip geometry', 'Spring configuration', 'Material formulation', 'Hardness requirements', 'Surface finish', 'Extrusion gap', 'Pressure direction', 'Static or dynamic operation', 'Installation arrangement'];

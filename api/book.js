@@ -19,6 +19,7 @@ import { createTeamsMeeting, isTeamsConfigured } from './_lib/teams.js';
 import { createGoogleMeeting, isGoogleMeetConfigured } from './_lib/googleMeet.js';
 import { companyInbox, isMailConfigured, sendBookingEmails } from './_lib/mailer.js';
 import { getJsonBody, isProduction, sendJson } from './_lib/http.js';
+import { spamCheck } from './_lib/spamCheck.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const clean = (value, max) => (typeof value === 'string' ? value.trim().slice(0, max) : '');
@@ -94,6 +95,9 @@ export default async function handler(req, res) {
     const error = `${data.platformLabel} is not available right now. Choose the other platform or contact sales@mithson.com.`;
     return sendJson(res, 503, { error, fields: { platform: error } });
   }
+
+  const refused = await spamCheck(req, body, data);
+  if (refused) return sendJson(res, refused.status, refused.body);
 
   const id = randomUUID();
   const blocks = blocksFor(data.start, data.duration);

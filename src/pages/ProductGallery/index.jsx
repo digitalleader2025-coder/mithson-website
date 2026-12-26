@@ -39,7 +39,7 @@ export default function ProductGalleryPage() {
             <span className="section-label">Gallery</span>
             <h1 className="section-title">Product Gallery</h1>
             <p className="section-subtitle">
-              {galleryItems.length}+ precision polymer products — seals, bearings, nozzles and more.
+              Precision polymer products: seals, bearings, nozzles and more.
             </p>
           </motion.div>
         </div>
@@ -73,7 +73,7 @@ export default function ProductGalleryPage() {
             <AnimatePresence mode="popLayout">
               {filtered.map((item) => (
                 <motion.button
-                  key={item.id}
+                  key={item.label}
                   className="gallery-card glass-card"
                   layout
                   initial={{ opacity: 0, scale: 0.92 }}
@@ -81,23 +81,17 @@ export default function ProductGalleryPage() {
                   exit={{ opacity: 0, scale: 0.88 }}
                   transition={{ duration: 0.3 }}
                   onClick={() => setLightbox(item)}
-                  aria-label={`View ${item.label}`}
-                  id={`gallery-item-${item.id}`}
+                  aria-label={`Enlarge ${item.label}`}
                   whileHover={{ scale: 1.03, transition: { duration: 0.2 } }}
                 >
-                  {/* Placeholder or Image visual */}
-                  <div className="gallery-card-visual" aria-hidden="true" style={{ overflow: 'hidden' }}>
-                    {item.image ? (
-                      <img loading="lazy" src={item.image} alt={item.label} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
-                    ) : (
-                      <>
-                        <div className="gallery-card-shape" />
-                        <div className="gallery-card-shape gallery-card-shape--2" />
-                      </>
-                    )}
-                  </div>
-                  <div className="gallery-card-label">{item.label}</div>
-                  <div className="gallery-card-cat">{item.category}</div>
+                  <span className="gallery-card-visual">
+                    <img loading="lazy" src={item.image} alt="" />
+                  </span>
+                  <span className="gallery-card-zoom" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m20 20-4.8-4.8M10.5 8v5M8 10.5h5" /></svg>
+                  </span>
+                  <span className="gallery-card-label">{item.label}</span>
+                  <span className="gallery-card-cat">{item.category}</span>
                 </motion.button>
               ))}
             </AnimatePresence>
@@ -136,19 +130,13 @@ export default function ProductGalleryPage() {
                 className="lightbox-close"
                 onClick={() => setLightbox(null)}
                 aria-label="Close"
+                autoFocus
                 id="gallery-lightbox-close"
               >
                 ✕
               </button>
-              <div className="lightbox-visual" aria-hidden="true" style={{ overflow: 'hidden' }}>
-                {lightbox.image ? (
-                  <img loading="lazy" src={lightbox.image} alt={lightbox.label} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
-                ) : (
-                  <>
-                    <div className="gallery-card-shape lightbox-shape" />
-                    <div className="gallery-card-shape gallery-card-shape--2 lightbox-shape" />
-                  </>
-                )}
+              <div className="lightbox-visual">
+                <img src={lightbox.image} alt={lightbox.label} />
               </div>
               <div className="lightbox-info">
                 <span className="badge badge-blue" style={{ marginBottom: '0.5rem', display: 'inline-flex' }}>

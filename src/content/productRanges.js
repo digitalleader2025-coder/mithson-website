@@ -1,104 +1,30 @@
-// The combined pages behind the Products menu. Every name, photo and sentence here already
-// exists elsewhere on the site; this file only groups them.
-import { api6aItems, wellServiceItems, api6dItems, downholeItems } from './oilGasProducts';
-import { catalogue as valveCatalogue } from './sealsValve';
-import { components as xmasParts } from './xmasTree';
-import { products as plugProducts } from './plugLinedValve';
+// The Valve Seals page: plug sleeves and valve seats together (December 2026).
+// No sizes, pressures or temperatures: Mithson has not supplied them.
+import seatRing from '../pages/Products/Range/assets/seat-ring.webp';
+import imgSleeve from '../pages/Products/Range/assets/sleeve/sleeve-ptfe.webp';
 
-import imgLipSeal from '../pages/Products/Seals-Valve/assets/Spring Energized Seals.webp';
-import imgSleeve from '../pages/Products/Plug-Lined-Valve/assets/Image1.webp';
-import imgPlug from '../pages/Products/Plug-Lined-Valve/assets/Image2.webp';
-import imgLiner from '../pages/Products/Plug-Lined-Valve/assets/Image3.webp';
-import imgDisc from '../pages/Products/Plug-Lined-Valve/assets/PFA Lined Disc.webp';
-
-import imgCgChevron from '../pages/Products/Seals-Valve/assets/PTFE Carbon Graphite Chevron Packing.webp';
-import imgChevron from '../pages/Products/Seals-Valve/assets/PTFE Chevron Packing.webp';
-import imgCgSeat from '../pages/Products/Seals-Valve/assets/PTFE Carbon Graphite Seat.webp';
-import imgCavity from '../pages/Products/Seals-Valve/assets/PTFE Cavity Seat.webp';
-import imgPtfeSeat from '../pages/Products/Seals-Valve/assets/PTFE Seat.webp';
-import imgPeekRing from '../pages/Products/Seals-Valve/assets/Peek Seat Ring.webp';
-import imgPeekInsert from '../pages/Products/Seals-Valve/assets/Peek Insert Metal Seat.webp';
-import imgDevlonRing from '../pages/Products/Seals-Valve/assets/Devlon Seat Ring.webp';
-import imgDevlonInsert from '../pages/Products/Seals-Valve/assets/Devlon Insert Metal Seat.webp';
-import imgSeatSeal from '../pages/Products/Seals-X-Mas-Tree/assets/genre/SEAT Seal.webp';
-
-const VALVE_IMAGES = {
-  chevron: imgChevron,
-  cgchevron: imgCgChevron,
-  cgseat: imgCgSeat,
-  cavity: imgCavity,
-  ptfeseat: imgPtfeSeat,
-  peekring: imgPeekRing,
-  peekinsert: imgPeekInsert,
-  devlonring: imgDevlonRing,
-  devloninsert: imgDevlonInsert,
-  spring: imgLipSeal,
+export const valveSeals = {
+  title: 'Valve Seals',
+  label: 'Oil & Gas Seals',
+  subtitle: 'PTFE sleeves for plug valves, and seats for ball and gate valves.',
+  items: [
+    {
+      name: 'Plug Valve Sleeve',
+      short: 'Plug Sleeve',
+      text: 'A PTFE sleeve installed between the metal plug and the valve body, providing a full circumferential seal.',
+      image: imgSleeve,
+      size: 'min(100%, 320px)',
+      points: ['Full circumferential sealing around the plug', 'Low coefficient of friction for reduced operating torque', 'Prevents metal-to-metal contact between plug and body', 'Machined to the valve geometry'],
+      specs: [['Material', 'Virgin PTFE, carbon graphite filled PTFE, glass filled PTFE']],
+    },
+    {
+      name: 'Gate Valve Seat Seal',
+      short: 'Valve Seat',
+      text: 'Seal for the gate and seat interface of a gate valve.',
+      image: seatRing,
+      size: 'min(100%, 400px)',
+      points: ['Seals between the gate and seat assembly', 'Precision-machined sealing profiles', 'Low-friction PTFE options with broad chemical resistance', 'PEEK option for mechanical strength and wear resistance'],
+      specs: [['Material', 'PTFE, carbon graphite filled PTFE, PEEK, Devlon']],
+    },
+  ],
 };
-const PLUG_IMAGES = { sleeve: imgSleeve, plug: imgPlug, liner: imgLiner, disc: imgDisc };
-
-const pick = (list, label) => list.find((item) => item.label === label);
-const fromValve = (key) => {
-  const item = valveCatalogue.find((c) => c.key === key);
-  return { label: item.name, image: VALVE_IMAGES[key], desc: item.text, application: item.uses };
-};
-const seatSeal = xmasParts.find((t) => t.key === 'seat');
-
-// Shown on the M-UNI Seals page, under its spring-energised types
-export const wellheadSeals = [
-  pick(api6aItems, 'Stem Seal'),
-  pick(api6aItems, 'Stem Packing Set'),
-  { label: seatSeal.name, image: imgSeatSeal, desc: seatSeal.text },
-  pick(api6aItems, 'BOP Seal'),
-];
-
-export const productRanges = {
-  'pump-seals': {
-    title: 'Pump Seals',
-    label: 'Oil & Gas Seals',
-    subtitle: 'Packing sets, liner seals and valve seat inserts for mud pumps, frac pumps and plunger pumps.',
-    items: wellServiceItems,
-    back: { to: '/oil-gas-seal', text: 'All Oil & Gas Seals' },
-  },
-  'packers-stack-seals': {
-    title: 'Packers & Stack Seals',
-    label: 'Oil & Gas Seals',
-    subtitle: 'Packer elements and unified stack seals for downhole well tools.',
-    items: [pick(downholeItems, 'Packer'), pick(downholeItems, 'Unified Stack Seal')],
-    back: { to: '/oil-gas-seal', text: 'All Oil & Gas Seals' },
-  },
-  'back-up-rings': {
-    title: 'Back-up Rings',
-    label: 'Hydraulic Seals',
-    subtitle: 'Secondary rings that stop a softer seal being pushed out of place under high pressure.',
-    items: [pick(downholeItems, 'PEEK Back-up Ring')],
-    back: { to: '/products/seals-hydraulic', text: 'All Hydraulic Seals' },
-  },
-};
-
-// The four categories on the API 6D Ball Valve Seals page, in the order shown
-export const api6dGroups = [
-  {
-    id: 'lip-seals',
-    title: 'Lip Seals',
-    intro: 'Spring-energised seals for the stem, the seat and the body joint.',
-    items: [fromValve('spring'), pick(api6aItems, 'Stem Seal'), pick(api6dItems, 'Body-Bonnet Seal'), pick(api6dItems, 'Seat Retainer')],
-  },
-  {
-    id: 'seats',
-    title: 'Seats',
-    intro: 'The rings the ball presses against to shut off the flow.',
-    items: ['ptfeseat', 'cgseat', 'peekring', 'devlonring', 'cavity', 'peekinsert', 'devloninsert'].map(fromValve),
-  },
-  {
-    id: 'seals-packing',
-    title: 'Seals & Packing',
-    intro: 'V-shaped packing rings that seal around the valve stem.',
-    items: [fromValve('chevron'), fromValve('cgchevron')],
-  },
-  {
-    id: 'plugs-lined-discs',
-    title: 'Plugs & Lined Discs',
-    intro: 'Polymer parts for plug valves and butterfly valves.',
-    items: plugProducts.map((item) => ({ label: item.name, image: PLUG_IMAGES[item.key], desc: item.text, application: item.uses })),
-  },
-];

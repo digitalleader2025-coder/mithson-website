@@ -1,0 +1,31 @@
+/* Six-stage flowchart: Capabilities overview and Custom Manufacturing */
+/* six stages in two rows that read 1 2 3, then back 6 5 4 */
+.flow.flow { --pic: clamp(128px, 21svh, 178px); --gap: 90px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px var(--gap); max-width: 1120px; margin: 6px auto 0; padding: 0; list-style: none; }
+.flow li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.flow li:nth-child(4) { grid-area: 2 / 3; }
+.flow li:nth-child(5) { grid-area: 2 / 2; }
+.flow li:nth-child(6) { grid-area: 2 / 1; }
+.flow-pic { flex: none; display: grid; place-items: center; width: var(--pic); height: var(--pic); border-radius: 50%; background: radial-gradient(circle at 50% 35%, #fff, #e3f1ff); box-shadow: inset 0 0 0 1px #cfe4fb, 0 10px 26px rgba(3, 54, 163, 0.1); }
+.flow-pic img { display: block; width: 80%; height: auto; }
+.flow.flow h3 { margin: 0; font-size: 1.12rem; color: var(--color-navy-base); }
+.flow.flow p { margin: 2px 0 0; font-size: 0.92rem; line-height: 1.45; }
+.flow-arrow { position: absolute; top: calc(var(--pic) / 2 - 11px); left: calc(100% + var(--gap) / 2 - 50px); width: 100px; fill: none; stroke: #42a4ff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.flow-arrow path { vector-effect: non-scaling-stroke; }
+.flow li:nth-child(3) .flow-arrow { top: calc(100% + 18px); left: calc(50% - 23px); width: 46px; height: 20px; rotate: 90deg; }
+.flow li:nth-child(n + 4) .flow-arrow { left: auto; right: calc(100% + var(--gap) / 2 - 50px); rotate: 180deg; }
+/* a longer flow (Custom Manufacturing): wider columns, smaller pictures, one extra line per step */
+.flow.flow.flow--long { --pic: clamp(104px, 17svh, 140px); --gap: 70px; gap: 46px var(--gap); max-width: 1230px; }
+.flow.flow.flow--long p { font-size: 0.88rem; line-height: 1.42; }
+.flow--long li:nth-child(3) .flow-arrow { top: calc(100% + 13px); left: calc(50% - 16px); width: 32px; }
+.flow.flow .flow-you { margin-top: 3px; font-weight: 600; color: #1668d8; }
+@media (max-width: 999px) {
+  .flow.flow, .flow.flow.flow--long { --pic: clamp(120px, 20vw, 170px); --gap: 44px; }
+  .flow-arrow { width: 56px; left: calc(100% + var(--gap) / 2 - 28px); }
+  .flow li:nth-child(n + 4) .flow-arrow { right: calc(100% + var(--gap) / 2 - 28px); }
+}
+@media (max-width: 699px) {
+  /* phone: one column, picture beside the words, arrows pointing down */
+  .flow.flow, .flow.flow.flow--long { --pic: 104px; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .flow li:nth-child(n) { grid-area: auto; flex-direction: row; gap: 18px; text-align: left; }
+  .flow li:nth-child(n) .flow-arrow { top: calc(100% + 10px); left: 36px; right: auto; width: 32px; height: 20px; rotate: 90deg; }
+}

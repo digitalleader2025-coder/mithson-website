@@ -4,6 +4,7 @@ import { APPLICATION_FIELDS, ENQUIRY, fileProblem } from '../src/content/enquiry
 import { createDownloadLink, isSupabaseConfigured, listFiles, saveEnquiry } from './_lib/supabase.js';
 import { isMailConfigured, sendEnquiryEmail } from './_lib/mailer.js';
 import { isOverLimit } from './_lib/store.js';
+import { spamCheck } from './_lib/spamCheck.js';
 import { clientAddress, getJsonBody, isProduction, sendJson } from './_lib/http.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -85,6 +86,9 @@ export default async function handler(req, res) {
   } catch (err) {
     console.error('[enquiry] limit check failed', err);
   }
+
+  const refused = await spamCheck(req, body, { email: data.email, phone: clean(body.application?.phone, 30) });
+  if (refused) return sendJson(res, refused.status, refused.body);
 
   let files;
   try {

@@ -60,35 +60,6 @@
   flex-shrink: 0;
 }
 
-.os-view-all {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--color-navy-base, #0336a3);
-  text-decoration: none;
-  padding: 8px 14px;
-  border-radius: 8px;
-  background: rgba(3, 54, 163, 0.05);
-  border: 1px solid rgba(3, 54, 163, 0.1);
-  transition: all 0.25s ease;
-}
-
-.os-view-all:hover {
-  background: var(--color-navy-base, #0336a3);
-  color: #ffffff;
-  border-color: var(--color-navy-base, #0336a3);
-}
-
-.os-view-all svg {
-  transition: transform 0.25s ease;
-}
-
-.os-view-all:hover svg {
-  transform: translateX(3px);
-}
-
 /* Arrow Navigation Buttons (Placed on Top Right) */
 .os-navigation {
   display: flex;
@@ -234,7 +205,7 @@
 .os-image-layer {
   position: absolute;
   inset: 0;
-  padding: 16px;
+  padding: 48px 22px 20px; /* clear of the badge */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -373,17 +344,19 @@
   letter-spacing: -0.01em;
 }
 
-/* 1-Line Overview Description */
+.os-card-link { color: inherit; text-decoration: none; }
+.os-card-link::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; }
+/* Product explanation */
 .os-detail {
   font-size: 0.8rem;
   line-height: 1.4;
   color: var(--color-muted, #64748b);
   margin: 5px 0 0;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 5;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  min-height: 2.8em;
+  min-height: 7em;
 }
 
 /* Card Meta (Bottom Row) */
@@ -484,9 +457,22 @@
   }
 
   .os-detail {
-    -webkit-line-clamp: 2;
-    min-height: 2.8em;
+    -webkit-line-clamp: 4;
+    min-height: 5.6em;
     font-size: 0.78rem;
+  }
+}
+
+/* Tablet and phone: the 500px placeholder of off-screen cards stretched the whole row */
+@media (max-width: 1024px) {
+  .os-card {
+    content-visibility: visible;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .os-detail {
+    min-height: 0;
   }
 }
 
@@ -512,10 +498,6 @@
     justify-content: space-between;
     gap: 10px;
     margin-bottom: 10px;
-  }
-
-  .os-view-all {
-    display: none; /* Keep header clean on phone */
   }
 
   .os-eyebrow {
@@ -565,7 +547,7 @@
   }
 
   .os-image-layer {
-    padding: 10px;
+    padding: 44px 14px 12px;
   }
 
   .os-action {
@@ -590,8 +572,8 @@
     font-size: 0.74rem;
     line-height: 1.35;
     margin: 2px 0 0;
-    -webkit-line-clamp: 1;
-    min-height: 1.35em;
+    -webkit-line-clamp: 3;
+    min-height: 4.05em;
   }
 
   .os-meta {
@@ -617,7 +599,6 @@
 @media (prefers-reduced-motion: reduce) {
   .os-image-layer img,
   .os-nav-button,
-  .os-view-all,
   .os-progress-fill,
   .os-card,
   .os-action {

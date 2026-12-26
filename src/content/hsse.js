@@ -30,6 +30,36 @@ export const materialRecords = [
   { name: 'FC005C Carbon/Graphite Filled PTFE', scope: BAM, image: imgBam5C },
 ];
 
+const withScope = (scope) => materialRecords.filter((record) => record.scope === scope);
+
+// The choices on the HSSE & Quality page: pick one to read what it means and see its certificates
+export const certificateGroups = [
+  {
+    key: 'iso',
+    name: 'ISO 9001:2015',
+    about: 'A certificate for Mithson as a company. It confirms a quality management system with consistent processes, documented controls and continual improvement.',
+    items: companyCertificates,
+  },
+  {
+    key: 'api',
+    name: 'API 6A',
+    about: 'API 6A is the standard for wellhead and Christmas tree equipment. These test records show that the named materials resist sour fluid, the corrosive mix found in some oil and gas wells.',
+    items: withScope(API),
+  },
+  {
+    key: 'norsok',
+    name: 'NORSOK M-710',
+    about: 'A Norwegian oil industry standard. These test records show that the named rubber compounds resist rapid gas decompression, the damage caused when gas pressure drops suddenly.',
+    items: withScope(NORSOK),
+  },
+  {
+    key: 'bam',
+    name: 'BAM',
+    about: 'BAM is the German federal institute for materials research and testing. These records show that the named materials were tested for use with oxygen.',
+    items: withScope(BAM),
+  },
+];
+
 export const qualityProcess = [
   { step: '01', title: 'Material Selection', desc: 'Rigorous incoming inspection of raw polymers and metals against approved material specifications.' },
   { step: '02', title: 'Prototype & Testing', desc: 'Dimensional, mechanical and chemical testing of prototypes before production approval.' },

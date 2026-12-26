@@ -38,7 +38,7 @@ export default function PlateViewer({ onReady, onFail }) {
         {/* offsetSize measures the box, not its size during the entrance zoom */}
         <Canvas camera={{ position: [0, 1.4, 1.8], fov: 30 }} dpr={[1, 2]} gl={{ alpha: true }} resize={{ offsetSize: true }} onCreated={studioLight}>
           <Suspense fallback={null}>
-            <Bounds fit clip observe margin={1.12}>
+            <Bounds fit clip observe margin={1.15}>
               <Center><Plate onReady={onReady} /></Center>
             </Bounds>
           </Suspense>

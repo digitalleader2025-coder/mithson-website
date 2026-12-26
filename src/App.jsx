@@ -3,11 +3,15 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import HumanCheck from './shared/components/HumanCheck';
 import Navbar from './shared/components/Navbar';
 import Footer from './shared/components/Footer';
+import RelatedBand from './shared/components/RelatedBand';
 import PageTransition from './shared/components/PageTransition';
 import Lenis from 'lenis';
-import { capabilityPages, companyPages } from './content/capabilities';
 
 // Lazy loaded pages
+const CapOverview = lazy(() => import('./pages/Capabilities/Redesign/Overview'));
+const CapEngineering = lazy(() => import('./pages/Capabilities/Redesign/Engineering'));
+const CapTesting = lazy(() => import('./pages/Capabilities/Redesign/Testing'));
+const CapSupport = lazy(() => import('./pages/Capabilities/Redesign/Support'));
 const Home = lazy(() => import('./pages/Home'));
 // a sample, seen on localhost only
 const HomeEnhanced = import.meta.env.DEV ? lazy(() => import('./pages/HomeEnhanced')) : null;
@@ -17,21 +21,15 @@ const Facilities = lazy(() => import('./pages/WhoWeAre/Facilities'));
 const Sustainability = lazy(() => import('./pages/WhoWeAre/Sustainability'));
 
 // Capabilities & resources
-const CapabilityPage = lazy(() => import('./pages/Capabilities/CapabilityPage'));
-const CapabilitiesOverview = lazy(() => import('./pages/Capabilities').then(module => ({ default: module.CapabilitiesOverview })));
-const MaterialsPage = lazy(() => import('./pages/Capabilities').then(module => ({ default: module.MaterialsPage })));
 const Resources = lazy(() => import('./pages/Resources'));
 const ApplicationData = lazy(() => import('./pages/More/ApplicationData'));
 
 // Products
 const Products = lazy(() => import('./pages/Products'));
-const CustomMolded = lazy(() => import('./pages/Products/CustomMolded'));
-const MachinedProducts = lazy(() => import('./pages/Products/MachinedProducts'));
-const MithPlate = lazy(() => import('./pages/Preview/MithPlateShort'));
+const CustomManufacturingHub = lazy(() => import('./pages/Products/CustomManufacturingHub'));
+const MithPlate = lazy(() => import('./pages/Products/MITH-PLATE'));
 const BrochureRequest = lazy(() => import('./pages/Preview/BrochureRequest'));
 const MUniSeal = lazy(() => import('./pages/Products/M-UNI-Seal'));
-const HammerUnionSeal = lazy(() => import('./pages/Products/Hammer-Union-Seal'));
-const SealsXMasTree = lazy(() => import('./pages/Products/Seals-X-Mas-Tree'));
 const SealsValve = lazy(() => import('./pages/Products/Seals-Valve'));
 const PlugLinedValve = lazy(() => import('./pages/Products/Plug-Lined-Valve'));
 const UniLubeBearing = lazy(() => import('./pages/Products/UNI-LUBE-Bearing'));
@@ -40,18 +38,7 @@ const DiaphragmAODD = lazy(() => import('./pages/Products/Diaphragm-AODD'));
 const WashersTransmission = lazy(() => import('./pages/Products/Washers-Transmission'));
 const NozzlesPowerGrid = lazy(() => import('./pages/Products/Nozzles-Power-Grid'));
 const EncapsulatedORing = lazy(() => import('./pages/Products/Encapsulated-O-Ring'));
-const ProductRange = lazy(() => import('./pages/Products/Range'));
-const API6DSeals = lazy(() => import('./pages/Products/API6D-Ball-Valve-Seals'));
-
-// Industries
-const Industries = lazy(() => import('./pages/Industries'));
-const EnergyOilGas = lazy(() => import('./pages/Industries/EnergyOilGas'));
-const IndustryPage = lazy(() => import('./pages/Industries/IndustryPage'));
-
-// Oil & Gas Seals
-const API6A = lazy(() => import('./pages/OilGasSeal/API6A'));
-const WellService = lazy(() => import('./pages/OilGasSeal/WellService'));
-const API6D = lazy(() => import('./pages/OilGasSeal/API6D'));
+const ValveSeals = lazy(() => import('./pages/Products/Range'));
 
 // Career & booking
 const Careers = lazy(() => import('./pages/Careers'));
@@ -107,6 +94,8 @@ function ScrollToTop() {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
+    // the home page journey scrolls itself into view
+    if (window.location.hash === '#journey') return;
     if (window.lenis) {
       window.lenis.scrollTo(0, { immediate: true });
     }
@@ -184,28 +173,31 @@ export default function App() {
               <Route path="/who-we-are/sustainability" element={<Sustainability />} />
 
               {/* Capabilities */}
-              <Route path="/capabilities" element={<CapabilitiesOverview />} />
-              <Route path="/capabilities/materials" element={<MaterialsPage />} />
-              {Object.entries(capabilityPages).map(([slug, page]) => (
-                <Route key={slug} path={`/capabilities/${slug}`} element={<CapabilityPage page={page} />} />
-              ))}
+              {/* the four Capabilities pages */}
+              <Route path="/capabilities" element={<CapOverview />} />
+              <Route path="/capabilities/engineering-simulation" element={<CapEngineering />} />
+              <Route path="/capabilities/in-house-testing" element={<CapTesting />} />
+              <Route path="/capabilities/customer-support" element={<CapSupport />} />
+              {/* Manufacturing, Materials and Prototyping are kept in future-products/capabilities; old links open the overview */}
+              <Route path="/capabilities/*" element={<Navigate to="/capabilities" replace />} />
 
               {/* Resources */}
               <Route path="/resources" element={<Resources />} />
-              <Route path="/resources/guides" element={<Resources view="guides" />} />
-              <Route path="/resources/technical-support" element={<Resources view="support" />} />
-              <Route path="/resources/faqs" element={<Resources view="faqs" />} />
               <Route path="/resources/glossary" element={<Resources view="glossary" />} />
+              {/* Guides, Technical Support and FAQs are kept in future-products/resources; old links open the Document Center */}
+              <Route path="/resources/*" element={<Navigate to="/resources" replace />} />
 
               {/* Products */}
               <Route path="/products" element={<Products />} />
-              <Route path="/products/custom-molded-products" element={<CustomMolded />} />
-              <Route path="/products/machined-products" element={<MachinedProducts />} />
+              <Route path="/products/custom-manufacturing" element={<CustomManufacturingHub />} />
+              <Route path="/products/custom-molded-products" element={<Navigate to="/products/custom-manufacturing" replace />} />
+              <Route path="/products/machined-products" element={<Navigate to="/products/custom-manufacturing" replace />} />
               <Route path="/products/mith-plate" element={<MithPlate />} />
               <Route path="/request-brochure" element={<BrochureRequest />} />
               <Route path="/products/m-uni-seal" element={<MUniSeal />} />
-              <Route path="/products/hammer-union-seal" element={<HammerUnionSeal />} />
-              <Route path="/products/seals-x-mas-tree" element={<SealsXMasTree />} />
+              <Route path="/products/pump-seals" element={<Navigate to="/products" replace />} />
+              <Route path="/products/hammer-union-seal" element={<Navigate to="/products" replace />} />
+              <Route path="/products/seals-x-mas-tree" element={<Navigate to="/products/m-uni-seal" replace />} />
               <Route path="/products/seals-valve" element={<SealsValve />} />
               <Route path="/products/plug-lined-valve" element={<PlugLinedValve />} />
               <Route path="/products/uni-lube-bearing" element={<UniLubeBearing />} />
@@ -214,28 +206,16 @@ export default function App() {
               <Route path="/products/washers-transmission" element={<WashersTransmission />} />
               <Route path="/products/nozzles-power-grid" element={<NozzlesPowerGrid />} />
               <Route path="/products/encapsulated-o-ring" element={<EncapsulatedORing />} />
-              <Route path="/products/api-6d-ball-valve-seals" element={<API6DSeals />} />
-              {['pump-seals', 'packers-stack-seals', 'back-up-rings'].map((slug) => (
-                <Route key={slug} path={`/products/${slug}`} element={<ProductRange key={slug} slug={slug} />} />
-              ))}
+              <Route path="/products/api-6d-ball-valve-seals" element={<Navigate to="/products" replace />} />
+              <Route path="/products/packers-stack-seals" element={<Navigate to="/products" replace />} />
+              <Route path="/products/valve-seals" element={<ValveSeals />} />
+              <Route path="/products/valve-seats" element={<Navigate to="/products/valve-seals" replace />} />
+              <Route path="/products/plug-sleeve" element={<Navigate to="/products/valve-seals" replace />} />
+              <Route path="/products/back-up-rings" element={<Navigate to="/products/seals-hydraulic" replace />} />
 
-              {/* Industries */}
-              <Route path="/industries" element={<Industries />} />
-              <Route path="/industries/energy-oil-gas" element={<Navigate to="/oil-gas-seal" replace />} />
-              <Route path="/industries/downhole-tools" element={<IndustryPage key="downhole-tools" slug="downhole-tools" />} />
-              <Route path="/industries/life-science" element={<IndustryPage slug="life-science" />} />
-              <Route path="/industries/semiconductor" element={<IndustryPage slug="semiconductor" />} />
-              <Route path="/industries/aerospace" element={<IndustryPage slug="aerospace" />} />
-              <Route path="/industries/automotive" element={<IndustryPage slug="automotive" />} />
-              <Route path="/industries/mining" element={<IndustryPage slug="mining" />} />
-              <Route path="/industries/robotics" element={<IndustryPage slug="robotics" />} />
-
-              {/* Oil & Gas Seal */}
-              <Route path="/oil-gas-seal" element={<EnergyOilGas />} />
-              <Route path="/oil-gas-seal/api-6a-wellhead-equipment-seal" element={<API6A />} />
-              <Route path="/oil-gas-seal/well-service-equipment-seal" element={<WellService />} />
-              <Route path="/oil-gas-seal/downhole-tool-seal" element={<Navigate to="/industries/downhole-tools" replace />} />
-              <Route path="/oil-gas-seal/api-6d-ball-valve-lng-seal" element={<API6D />} />
+              {/* Industries is parked in future-products/industries; its old addresses still land somewhere useful */}
+              <Route path="/industries/*" element={<Navigate to="/products" replace />} />
+              <Route path="/oil-gas-seal/*" element={<Navigate to="/products" replace />} />
 
               {/* Product Gallery */}
               <Route path="/product-gallery" element={<ProductGallery />} />
@@ -258,6 +238,7 @@ export default function App() {
             </Routes>
           </PageTransition>
         </Suspense>
+        <RelatedBand />
       </main>
       <Footer />
     </>

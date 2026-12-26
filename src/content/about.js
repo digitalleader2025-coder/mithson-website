@@ -8,6 +8,10 @@ export const aboutStats = [
   { value: 2, label: 'Sites in Tamil Nadu' },
 ];
 
+// The shorter wording shown on the About Us page, cut down from the paragraphs below
+export const whoWeAreShort =
+  'Mithson Sealing Solutions, a member of the Fluoro Carbon Seals Group, designs and manufactures high-performance polymer seals and precision components. With over 25 years of group heritage, we build sealing solutions for valves, pumps, compressors and hydraulic systems, serving Oil & Gas, Automotive, Life Sciences, Semiconductor, Mining and Aerospace.';
+
 export const whoWeAre = [
   'Mithson Sealing Solutions is a member of the Fluoro Carbon Seals Group, specializing in the design and manufacture of high-performance polymer seals and precision-engineered components for critical industrial applications.',
   'With over 25 years of polymer engineering heritage through the group, we bring extensive material knowledge and application-focused engineering experience to the development of sealing solutions for valves, pumps, compressors, hydraulic systems, and other demanding equipment.',
@@ -35,7 +39,7 @@ export const philosophy = [
 export const manufactureGroups = [
   { title: 'Valve Sealing Solutions', product: 'seals-valve', path: '/products/seals-valve', text: 'Sealing components for gate, ball, globe, plug, butterfly, and diaphragm valve applications, including spring-energized seals, seat seals, stem packing, and polymer components.' },
   { title: 'Hydraulic Seals and Components', product: 'seals-hydraulic', path: '/products/seals-hydraulic', text: 'Piston seals, rod seals, wiper seals, and wear rings designed to support sealing, guidance, and contamination control in hydraulic cylinder systems.' },
-  { title: 'Oil & Gas Sealing Components', product: 'hammer-union-seal', path: '/oil-gas-seal', text: 'Specialized sealing solutions for wellhead equipment, Christmas tree valves, hammer union connections, and downhole applications.' },
+  { title: 'Oil & Gas Sealing Components', product: 'hammer-union-seal', text: 'Specialized sealing solutions for wellhead equipment, Christmas tree valves, hammer union connections, and downhole applications.' },
   { title: 'Compressor Components', product: 'mith-plate', path: '/products/mith-plate', text: 'MITH PLATE compressor valve plates developed for reciprocating compressor applications, using selected thermoplastic materials.' },
   { title: 'Pump and Diaphragm Components', product: 'diaphragm-aodd', path: '/products/diaphragm-aodd', text: 'Polymer components for air-operated double diaphragm pumps, including diaphragms, PTFE balls, seats, and O-rings.' },
   { title: 'Bearings, Washers and Other Polymer Components', product: 'uni-lube-bearing', path: '/products', text: 'Engineered components for applications requiring wear resistance, reduced friction, dimensional stability, and material compatibility.' },
@@ -94,13 +98,13 @@ export const lifecycle = [
 ];
 
 export const aboutIndustries = [
-  { title: 'Oil & Gas', image: 'Oil & Gas', path: '/oil-gas-seal', text: 'Sealing components for wellhead equipment, valves, downhole tools, and high-pressure applications.' },
-  { title: 'Automotive', image: 'Automotive', path: '/industries/automotive', text: 'Polymer sealing and wear-related components for demanding automotive systems.' },
-  { title: 'Life Sciences', image: 'Life Science', path: '/industries/life-science', text: 'Material-specific components for applications where chemical compatibility and product requirements are important.' },
-  { title: 'Semiconductor', image: 'Semiconductor', path: '/industries/semiconductor', text: 'Precision polymer components for specialized equipment and demanding process environments.' },
-  { title: 'Aerospace', image: 'Aerospace', path: '/industries/aerospace', text: 'Engineered polymer components for applications requiring carefully selected materials and dimensional precision.' },
-  { title: 'Mining', image: 'Mining', path: '/industries/mining', text: 'Wear-resistant polymer components for equipment operating in demanding industrial environments.' },
-  { title: 'Downhole Tools', image: 'Downhole Tools', path: '/industries/downhole-tools', text: 'Sealing solutions for fluid handling, pumps, compressors, and process equipment.' },
+  { title: 'Oil & Gas', image: 'Oil & Gas', text: 'Sealing components for wellhead equipment, valves, downhole tools, and high-pressure applications.' },
+  { title: 'Automotive', image: 'Automotive', text: 'Polymer sealing and wear-related components for demanding automotive systems.' },
+  { title: 'Life Sciences', image: 'Life Science', text: 'Material-specific components for applications where chemical compatibility and product requirements are important.' },
+  { title: 'Semiconductor', image: 'Semiconductor', text: 'Precision polymer components for specialized equipment and demanding process environments.' },
+  { title: 'Aerospace', image: 'Aerospace', text: 'Engineered polymer components for applications requiring carefully selected materials and dimensional precision.' },
+  { title: 'Mining', image: 'Mining', text: 'Wear-resistant polymer components for equipment operating in demanding industrial environments.' },
+  { title: 'Downhole Tools', image: 'Downhole Tools', text: 'Sealing solutions for fluid handling, pumps, compressors, and process equipment.' },
 ];
 
 export const qualityFocus = [

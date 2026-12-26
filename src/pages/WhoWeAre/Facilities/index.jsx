@@ -1,48 +1,30 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import usePageMeta from '../../../shared/hooks/usePageMeta';
-import { siteImages } from '../../../content/siteImages';
-import {
-  capabilityCards,
-  developmentSteps,
-  facilitiesIntro,
-  facilityFacts,
-  facilityIndustries,
-  facilityMaterials,
-  locations,
-  qualityCommitment,
-} from '../../../content/facilitiesPage';
+import { capabilityCards, facilitiesIntro, facilityFacts, locations } from '../../../content/facilitiesPage';
 import imgBuilding from '../../../assets/about/mithson-building.webp';
-import imgSeals from '../../../assets/about/journey-expansion.webp';
 import imgUnit2 from '../../../assets/about/unit-2.webp';
-import imgRecords from '../../../assets/about/journey-today.webp';
-import imgIso from '../../../assets/certificates/ISO.webp';
-import imgOilGas from '../../../assets/industries/Oil & Gas.webp';
-import imgAutomotive from '../../../assets/industries/Automotive.webp';
-import imgLifeScience from '../../../assets/industries/Life Science.webp';
-import imgMining from '../../../assets/industries/Mining.webp';
+// the capability cards use the same pictures as the pages they open
+import imgSimulation from '../../Capabilities/Redesign/assets/sim-pressure.webp';
+import imgTesting from '../../Capabilities/Redesign/assets/testing-samples.webp';
+import imgSupport from '../../Capabilities/Redesign/assets/support.webp';
 import imgSemiconductor from '../../../assets/industries/Semiconductor.webp';
-import imgAerospace from '../../../assets/industries/Aerospace.webp';
-import imgRobotics from '../../../assets/industries/Robotics.webp';
-import imgDownhole from '../../../assets/industries/Downhole Tools.webp';
 import './Facilities.css';
-const INDUSTRY_IMAGES = {
-  'Oil & Gas': imgOilGas,
-  Automotive: imgAutomotive,
-  'Life Science': imgLifeScience,
-  Mining: imgMining,
-  Semiconductor: imgSemiconductor,
-  Aerospace: imgAerospace,
-};
 
-// Pictures named in facilitiesPage.js. The site-images ones are AI images, so they carry a label.
-const PICTURES = {
-  seals: { src: imgSeals },
-  records: { src: imgRecords },
-  building: { src: imgBuilding, illustrative: true },
-  ...Object.fromEntries(Object.entries(siteImages).map(([name, src]) => [name, { src, illustrative: true }])),
-};
+// Card pictures, by the `image` name in facilitiesPage.js.
+const PICTURES = { simulation: imgSimulation, testing: imgTesting, support: imgSupport };
+
+// The two buildings at the top. ratio is the photo's own width / height, so neither gets cropped.
+const SITES = [
+  { name: 'Mithson Corporate Office, OMR', image: imgBuilding, ratio: 1381 / 941, ...pick(0) },
+  { name: 'Mithson Unit-II, Thiruporur', image: imgUnit2, ratio: 1400 / 786, ...pick(1) },
+];
+
+function pick(i) {
+  const { address, directions } = locations[i];
+  return { address: address.join(' '), directions };
+}
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -98,9 +80,9 @@ function Reveal({ as = 'div', delay = 0, className, children, ...rest }) {
   );
 }
 
-function Head({ label, title, intro, light }) {
+function Head({ label, title, intro }) {
   return (
-    <Reveal className={`fac-head${light ? ' fac-head--light' : ''}`}>
+    <Reveal className="fac-head">
       <span className="fac-label">{label}</span>
       <h2>{title}</h2>
       {intro && <p>{intro}</p>}
@@ -108,40 +90,12 @@ function Head({ label, title, intro, light }) {
   );
 }
 
-/** A picture shown whole (never cropped), with an "Illustrative image" tag where needed. */
+/** A picture shown whole (never cropped). */
 function Picture({ name, className = '' }) {
-  const pic = PICTURES[name];
-  if (!pic) return null;
   return (
     <span className={`fac-pic ${className}`}>
-      <img src={pic.src} alt="" loading="lazy" />
-      {pic.illustrative && <em>Illustrative image</em>}
+      <img src={PICTURES[name]} alt="" loading="lazy" />
     </span>
-  );
-}
-
-/** Card that leans slightly towards the pointer. */
-function TiltCard({ className, children }) {
-  const ref = useRef(null);
-  const reduceMotion = useReducedMotion();
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const move = (e) => {
-    if (reduceMotion) return;
-    const r = ref.current.getBoundingClientRect();
-    setTilt({ x: ((e.clientY - r.top) / r.height - 0.5) * -6, y: ((e.clientX - r.left) / r.width - 0.5) * 6 });
-  };
-  return (
-    <motion.article
-      ref={ref}
-      className={className}
-      onMouseMove={move}
-      onMouseLeave={() => setTilt({ x: 0, y: 0 })}
-      animate={{ rotateX: tilt.x, rotateY: tilt.y }}
-      transition={{ type: 'spring', stiffness: 200, damping: 20 }}
-      style={{ transformPerspective: 1200 }}
-    >
-      {children}
-    </motion.article>
   );
 }
 
@@ -150,14 +104,13 @@ function Hero() {
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const bgY = useTransform(scrollYProgress, [0, 1], ['0%', reduceMotion ? '0%' : '20%']);
-  const imgY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : -60]);
 
   return (
     <section ref={ref} className="fac-hero">
       <motion.div className="fac-hero-bg" style={{ y: bgY, backgroundImage: `url("${imgSemiconductor}")` }} aria-hidden="true" />
       <div className="container fac-hero-grid">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE }}>
-          <span className="fac-label fac-label--dark">Facilities</span>
+          <span className="fac-label">Facilities</span>
           <h1>Engineering, Manufacturing and Customer Support — Connected <span>Across Our Locations</span></h1>
           <p>{facilitiesIntro[0]}</p>
           <div className="fac-actions">
@@ -165,128 +118,39 @@ function Hero() {
             <Link to="/book-a-meeting" className="btn fac-btn-ghost"><Icon name="calendar" size={18} /> Book a Meeting</Link>
           </div>
         </motion.div>
-        <motion.div
-          className="fac-hero-visual"
-          style={{ y: imgY }}
-          initial={{ opacity: 0, scale: 0.92, x: 40 }}
-          animate={{ opacity: 1, scale: 1, x: 0 }}
-          transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
-        >
-          <div className="fac-hero-frame">
-            <img src={imgBuilding} alt="Mithson Sealing Solutions building" />
-            <em>Illustrative image</em>
-          </div>
-          <motion.span className="fac-hero-badge fac-hero-badge--a" animate={reduceMotion ? undefined : { y: [0, -8, 0] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}>
-            <Icon name="pin" size={18} /> Chennai
-          </motion.span>
-          <motion.span className="fac-hero-badge fac-hero-badge--b" animate={reduceMotion ? undefined : { y: [0, 8, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}>
-            <Icon name="pin" size={18} /> Thiruporur
-          </motion.span>
-        </motion.div>
+        <ul className="fac-sites">
+          {SITES.map((site, i) => (
+            <motion.li
+              key={site.name}
+              className="fac-site"
+              style={{ '--ratio': site.ratio }}
+              initial={reduceMotion ? false : { opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.2 + i * 0.15, ease: EASE }}
+            >
+              <div className="fac-site-photo">
+                <img src={site.image} alt={site.name} />
+              </div>
+              <h2>{site.name}</h2>
+              <p>{site.address}</p>
+              <a href={site.directions} target="_blank" rel="noopener noreferrer" className="btn btn-navy btn--sm" aria-label={`Get directions to ${site.name}`}>
+                <Icon name="pin" size={16} /> Get Directions
+              </a>
+            </motion.li>
+          ))}
+        </ul>
       </div>
       <div className="container">
         <motion.ul className="fac-facts" initial="hidden" animate="shown" variants={{ shown: { transition: { staggerChildren: 0.1, delayChildren: 0.5 } } }}>
           {facilityFacts.map((f) => (
             <motion.li key={f.title} variants={{ hidden: { opacity: 0, y: 20 }, shown: { opacity: 1, y: 0 } }}>
-              <span className="fac-icon fac-icon--dark"><Icon name={f.icon} /></span>
+              <span className="fac-icon"><Icon name={f.icon} /></span>
               <div><strong>{f.title}</strong><span>{f.text}</span></div>
             </motion.li>
           ))}
         </motion.ul>
       </div>
     </section>
-  );
-}
-
-function LocationCard({ loc, image, illustrative, delay, whole }) {
-  return (
-    <Reveal delay={delay}>
-      <TiltCard className={whole ? 'fac-loc fac-loc--whole' : 'fac-loc'}>
-        <div className="fac-loc-photo">
-          <img src={image} alt={loc.name} loading="lazy" />
-          {illustrative && <em>Illustrative image</em>}
-          <span className="fac-loc-num">{loc.id}</span>
-          <span className="fac-loc-tag">{loc.tag}</span>
-        </div>
-        <div className="fac-loc-body">
-          <h3>{loc.name}</h3>
-          <address><Icon name="pin" size={18} /><span>{loc.address.map((line) => <span key={line}>{line}</span>)}</span></address>
-          {loc.text.map((p) => <p key={p}>{p}</p>)}
-          <div className="fac-loc-actions">
-            <a href={loc.directions} target="_blank" rel="noopener noreferrer" className="btn btn-navy"><Icon name="pin" size={18} /> Get Directions</a>
-            <Link to={loc.action.to} className="btn btn-outline">{loc.action.label} <Arrow /></Link>
-          </div>
-        </div>
-      </TiltCard>
-    </Reveal>
-  );
-}
-
-function IndustryStrip() {
-  const [active, setActive] = useState(0);
-  return (
-    <div className="fac-strip" onMouseLeave={() => setActive(0)}>
-      {facilityIndustries.map((ind, index) => (
-        <Link
-          key={ind.title}
-          to={ind.path}
-          className={`fac-strip-item${index === active ? ' is-active' : ''}`}
-          onMouseEnter={() => setActive(index)}
-          onFocus={() => setActive(index)}
-        >
-          <img src={INDUSTRY_IMAGES[ind.image]} alt="" loading="lazy" />
-          <span className="fac-strip-shade" aria-hidden="true" />
-          <span className="fac-strip-content">
-            <span className="fac-icon fac-icon--glass"><Icon name={ind.icon} size={22} /></span>
-            <strong>{ind.title}</strong>
-            <span className="fac-strip-text">{ind.text}</span>
-          </span>
-        </Link>
-      ))}
-    </div>
-  );
-}
-
-function MaterialChips() {
-  const [active, setActive] = useState(0);
-  const m = facilityMaterials[active];
-  return (
-    <div className="fac-mat">
-      <div className="fac-mat-chips" role="tablist" aria-label="Materials we work with">
-        {facilityMaterials.map((mat, index) => (
-          <button key={mat.name} type="button" role="tab" aria-selected={index === active} onClick={() => setActive(index)} onMouseEnter={() => setActive(index)}>
-            {mat.name}
-          </button>
-        ))}
-      </div>
-      <AnimatePresence mode="wait">
-        <motion.p key={m.name} role="tabpanel" className="fac-mat-text" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
-          <strong>{m.name}:</strong> {m.text}
-        </motion.p>
-      </AnimatePresence>
-    </div>
-  );
-}
-
-function Development() {
-  const ref = useRef(null);
-  const reduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 80%', 'end 60%'] });
-  const line = useTransform(scrollYProgress, [0, 1], [reduceMotion ? 1 : 0, 1]);
-  return (
-    <div ref={ref} className="fac-dev">
-      <span className="fac-dev-line" aria-hidden="true"><motion.span style={{ scaleX: line }} /></span>
-      <ol>
-        {developmentSteps.map((step, index) => (
-          <Reveal as="li" key={step.title} delay={index * 0.08} className="fac-dev-step">
-            <Picture name={step.image} className="fac-dev-pic" />
-            <span className="fac-dev-num">{String(index + 1).padStart(2, '0')}</span>
-            <h3>{step.title}</h3>
-            <p>{step.text}</p>
-          </Reveal>
-        ))}
-      </ol>
-    </div>
   );
 }
 
@@ -301,17 +165,6 @@ export default function FacilitiesPage() {
       <section className="fac-intro">
         <div className="container fac-intro-grid">
           {facilitiesIntro.slice(1).map((p, i) => <Reveal key={p} as="p" delay={i * 0.1}>{p}</Reveal>)}
-        </div>
-      </section>
-
-      {/* Locations */}
-      <section className="section fac-section">
-        <div className="container">
-          <Head label="Our Locations" title="Two Locations. One Engineering Commitment." />
-          <div className="fac-locs">
-            <LocationCard loc={locations[0]} image={imgBuilding} delay={0} />
-            <LocationCard loc={locations[1]} image={imgUnit2} delay={0.1} whole />
-          </div>
         </div>
       </section>
 
@@ -332,7 +185,6 @@ export default function FacilitiesPage() {
                     <span className="fac-icon"><Icon name={cap.icon} /></span>
                     <h3>{cap.title}</h3>
                     <p>{cap.text}</p>
-                    {cap.chips && <span className="fac-cap-chips">{cap.chips.map((c) => <span key={c}>{c}</span>)}</span>}
                     <span className="fac-more">Learn more <Arrow /></span>
                   </div>
                 </Link>
@@ -342,79 +194,13 @@ export default function FacilitiesPage() {
         </div>
       </section>
 
-      {/* Industries */}
-      <section className="section fac-section">
-        <div className="container">
-          <Head
-            label="Supporting Different Industrial Applications"
-            title="Facilities Supporting Demanding Sealing Requirements"
-            intro="Our polymer engineering and manufacturing activities support components used across a range of industries."
-          />
-          <IndustryStrip />
-          <Reveal as="p" className="fac-note">The suitability of any product depends on its design, material specification and intended operating conditions.</Reveal>
-        </div>
-      </section>
-
-      {/* Materials */}
-      <section className="fac-materials">
-        <div className="container fac-materials-grid">
-          <Reveal className="fac-materials-visual">
-            <img src={imgSeals} alt="Spring-energized and polymer seals" loading="lazy" />
-          </Reveal>
-          <div>
-            <Head
-              light
-              label="Materials We Work With"
-              title="Advanced Materials for Application-Specific Solutions"
-              intro="Material selection is an important part of the engineering process. Different polymers and elastomers offer different combinations of chemical resistance, mechanical strength, thermal behaviour, friction and wear characteristics."
-            />
-            <MaterialChips />
-            <p className="fac-materials-note">The final material selection should always be based on the complete application requirements and verified material specifications.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Development approach */}
-      <section className="section fac-section fac-tint">
-        <div className="container">
-          <Head
-            label="From Engineering Requirement to Finished Component"
-            title="A Connected Product Development Approach"
-            intro="Our product development approach connects engineering, material selection, prototyping, manufacturing and customer support."
-          />
-          <Development />
-        </div>
-      </section>
-
-      {/* Quality */}
-      <section className="fac-quality">
-        <div className="fac-quality-bg" style={{ backgroundImage: `url("${imgRobotics}")` }} aria-hidden="true" />
-        <div className="container fac-quality-grid">
-          <div>
-            <Head light label="Quality and Operational Commitment" title="Consistency Across Every Stage" />
-            {qualityCommitment.map((p, i) => <Reveal as="p" key={p} delay={i * 0.1} className="fac-quality-text">{p}</Reveal>)}
-            <Link to="/who-we-are/hsse-and-quality" className="fac-link fac-link--light">HSSE & Quality <Arrow /></Link>
-          </div>
-          <div className="fac-quality-cards">
-            <Reveal className="fac-qcard">
-              <motion.img src={imgIso} alt="ISO 9001:2015 certified" whileHover={{ rotate: -8, scale: 1.06 }} />
-              <div><strong>ISO 9001:2015</strong><span>Certified company</span><p>A structured quality management system for consistent processes and continual improvement.</p></div>
-            </Reveal>
-            <Reveal className="fac-qrecords" delay={0.2}>
-              <img src={imgRecords} alt="ISO 9001:2015 certificate with material test records" loading="lazy" />
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
       {/* Call to action */}
       <section className="fac-cta">
-        <div className="fac-cta-bg" style={{ backgroundImage: `url("${imgDownhole}")` }} aria-hidden="true" />
         <div className="container fac-cta-grid">
           <Reveal className="fac-cta-text">
             <span className="fac-cta-icon"><Icon name="building" size={40} /></span>
             <div>
-              <span className="fac-label fac-label--dark">Plan a Visit or Discuss Your Requirements</span>
+              <span className="fac-label">Plan a Visit or Discuss Your Requirements</span>
               <h2>Connect with the Right Team</h2>
               <p>
                 Whether you are looking for a custom polymer component, an application-specific sealing solution or information about
@@ -424,7 +210,7 @@ export default function FacilitiesPage() {
             </div>
           </Reveal>
           <Reveal className="fac-cta-actions" delay={0.15}>
-            <Link to="/connect-with-us/application-data" className="btn btn-white"><Icon name="layers" size={18} /> Send Your Application Data <Arrow /></Link>
+            <Link to="/connect-with-us/application-data" className="btn btn-primary"><Icon name="layers" size={18} /> Send Your Application Data <Arrow /></Link>
             <Link to="/book-a-meeting" className="btn fac-btn-ghost"><Icon name="calendar" size={18} /> Book a Meeting <Arrow /></Link>
             <Link to="/connect-with-us" className="btn fac-btn-ghost"><Icon name="phone" size={18} /> Contact Our Team <Arrow /></Link>
           </Reveal>

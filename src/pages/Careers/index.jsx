@@ -15,6 +15,7 @@ import {
   resumeProblem,
   whyJoin,
 } from '../../content/careers';
+import Captcha, { CAPTCHA_PROMPT } from '../../shared/components/Captcha';
 import './Careers.css';
 
 const EMPTY_FORM = {
@@ -194,6 +195,8 @@ export default function CareersPage() {
     setErrors((errs) => ({ ...errs, resume: problem ?? undefined }));
   };
 
+  const captchaRef = useRef(null);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     const found = validate(form, resume);
@@ -203,6 +206,9 @@ export default function CareersPage() {
       document.getElementById(`career-${firstInvalid}`)?.focus();
       return;
     }
+
+    const captcha = captchaRef.current?.token();
+    if (!captcha) { setSubmitError(CAPTCHA_PROMPT); return; }
 
     setSubmitError('');
     try {
@@ -224,6 +230,7 @@ export default function CareersPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...form,
+          captcha,
           applicationId: link.applicationId,
           resume: { path: link.path, name: resume.name },
         }),
@@ -240,6 +247,7 @@ export default function CareersPage() {
     } catch (err) {
       setSubmitError(err.message || 'Your application could not be sent. Please try again.');
     } finally {
+      captchaRef.current?.reset(); // each tick works once
       setStatus('');
     }
   };
@@ -433,6 +441,8 @@ export default function CareersPage() {
                   <label htmlFor="career-website">Website</label>
                   <input id="career-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={updateField} />
                 </div>
+
+                <Captcha ref={captchaRef} />
 
                 {submitError && <p className="careers-alert" role="alert">{submitError}</p>}
 

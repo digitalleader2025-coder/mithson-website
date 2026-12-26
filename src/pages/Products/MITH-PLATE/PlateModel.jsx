@@ -26,7 +26,7 @@ export default function PlateModel() {
       </div>
       <p className="plate-model-note">
         {!wanted && <button type="button" onClick={() => setWanted(true)}>View in 3D</button>}
-        {show3D && (ready ? 'Drag to rotate · Illustrative 3D model' : 'Loading 3D view…')}
+        {show3D && !ready && 'Loading 3D view…'}
       </p>
     </div>
   );

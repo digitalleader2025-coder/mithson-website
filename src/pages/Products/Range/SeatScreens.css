@@ -1,0 +1,26 @@
+/* Valve Seals, screen 3: valve seats (the strip is shared with screen 2) */
+.vs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.vs-tight { align-self: stretch; padding: 14px 18px; }
+.vs-tight img { display: block; width: min(100%, calc(clamp(170px, 100svh - 520px, 320px) * 1.7)); height: auto; margin: 0 auto 8px; }
+.mu2 .mu2-screen .vs-tight h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.mu2 .mu2-screen .vs-tight p { margin: 0 0 4px; font-size: 0.84rem; line-height: 1.45; }
+.mu2 .mu2-screen .vs-tight ul { margin: 0 0 4px; padding-left: 18px; font-size: 0.82rem; line-height: 1.5; }
+.mu2 .mu2-screen .vs-tight .vs-fit { margin: 0; font-weight: 700; color: var(--color-navy-base); }
+.mu2 .mu2-screen ul.vs-mats { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.vs-mats .acc-head img { width: 76px; height: 66px; }
+.vs-mats .is-open .acc-head img { width: 110px; height: 100px; }
+
+.vs-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 10px; padding: 10px 20px; border: 1px solid #cfe4fb; border-radius: 16px; background: #fff; }
+.vs-strip > div { flex: 1 1 360px; }
+.mu2 .mu2-screen .vs-strip h3, .mu2 .mu2-screen .vs-strip p { margin: 0; }
+.mu2 .mu2-screen .vs-strip p { font-size: 0.82rem; }
+.mu2 .mu2-screen .vs-note { margin-top: 3px; font-size: 0.7rem; color: #6b7a93; }
+
+@media (max-width: 899px) {
+  .vs-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .vs-mats .acc-head img { width: 56px; height: 52px; }
+  .vs-mats .is-open .acc-head img { width: 76px; height: 76px; }
+  .vs-strip .btn { flex: 1 1 100%; justify-content: center; }
+}

@@ -4,8 +4,6 @@
 import React from 'react';
 import mithPlateImg from '../pages/Products/MITH-PLATE/assets/mith-plate.webp';
 import muniSealImg from '../pages/Products/M-UNI-Seal/assets/hero.webp';
-import hammerUnionImg from '../pages/Products/Hammer-Union-Seal/assets/hero.webp';
-import xmasTreeImg from '../pages/Products/Seals-X-Mas-Tree/assets/hero.webp';
 
 import vsImg1 from '../pages/Products/Seals-Valve/assets/Devlon Insert Metal Seat.webp';
 import vsImg2 from '../pages/Products/Seals-Valve/assets/Devlon Seat Ring (2).webp';
@@ -45,10 +43,8 @@ const sealsHydraulicImages = [shImg1, shImg2, shImg3, shImg4];
 import diaImg1 from '../pages/Products/Diaphragm-AODD/assets/Diaphragm.webp';
 import diaImg2 from '../pages/Products/Diaphragm-AODD/assets/PILOT Shaft.webp';
 import diaImg3 from '../pages/Products/Diaphragm-AODD/assets/PTFE Ball.webp';
-import diaImg4 from '../pages/Products/Diaphragm-AODD/assets/PTFE O-Ring.webp';
-import diaImg5 from '../pages/Products/Diaphragm-AODD/assets/PTFE Seat.webp';
 
-const diaphragmAODDImages = [diaImg1, diaImg2, diaImg3, diaImg4, diaImg5];
+const diaphragmAODDImages = [diaImg1, diaImg2, diaImg3];
 
 import wtImg1 from '../pages/Products/Washers-Transmission/assets/PEEK-Split Lock Washer.webp';
 import wtImg2 from '../pages/Products/Washers-Transmission/assets/PEEK-Thrust Washer.webp';
@@ -109,57 +105,6 @@ export const products = [
     folder: 'M-UNI-Seal',
     accent: '#3b7bd4',
     image: muniSealImg,
-  },
-  {
-    id: 'hammer-union-seal',
-    slug: 'hammer-union-seal',
-    category: 'oilfield',
-    name: 'Hammer Union Seal',
-    tagline: 'High-Performance Connection Seal',
-    shortDescription:
-      'Hammer union seals are sealing components made from elastomeric or PTFE materials, positioned between the male and female subs to ensure a leak-proof connection. They are designed to withstand high pressures, extreme temperatures, and aggressive fluids, effectively preventing fluid or gas leakage at the joint.',
-    summary: 'High-performance elastomeric or PTFE sealing components designed to withstand extreme pressures and temperatures, ensuring leak-proof hammer union connections.',
-    highlights: [
-      'High pressure rated',
-      'Extreme temperature capable',
-      'Aggressive fluid resistant',
-      'Elastomeric or PTFE construction',
-      'Typical ID range 1–6 inch',
-    ],
-    materials: ['NBR', 'HNBR', 'FKM/VITON', 'BRASS/STAINLESS STEEL REINFORCED ELASTOMER', 'PTFE'],
-    applications: ['Hammer Union Connections', 'High-Pressure Fluid Lines'],
-    path: '/products/hammer-union-seal',
-    folder: 'Hammer-Union-Seal',
-    accent: '#42A4FF',
-    image: hammerUnionImg,
-  },
-  {
-    id: 'seals-x-mas-tree',
-    slug: 'seals-x-mas-tree',
-    category: 'oilfield',
-    name: 'Seals - X-Mas Tree',
-    tagline: 'Christmas Tree Wellhead Gate-Valve Sealing',
-    shortDescription: 'High-performance API 6A compliant sealing solutions for Christmas Tree valve applications. Includes Spring-Energized Lip Seals, Stem Packing, Seat Seals, and O-Rings engineered from advanced polymer materials.',
-    heroDescription: (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-        <p>We provide <strong>high-performance sealing solutions</strong> for <strong>Christmas Tree valve applications</strong>, including <strong>Spring-Energized Lip Seals, Stem Packing, Seat Seals, and O-Rings</strong>. Manufactured from advanced <strong>polymer materials</strong>, our components deliver reliable performance and meet <strong>API 6A (Appendix F)</strong> requirements. <strong>Spring-Energized Seals</strong> combine a <strong>PTFE jacket</strong> with a <strong>corrosion-resistant metal energizer spring</strong>, providing consistent sealing under demanding conditions.</p>
-        <p><strong>Gate Valve Stem Packing</strong> prevents leakage around the valve stem, ensuring reliable operation and sealing integrity. <strong>PTFE materials</strong> offer <strong>low friction, excellent temperature resistance, chemical resistance, and corrosion resistance</strong>. <strong>PTFE Spring-Energized Seals</strong> also provide <strong>unlimited shelf life</strong>, supporting long-term storage without compromising performance.</p>
-      </div>
-    ),
-    summary: 'High-performance sealing solutions for Christmas Tree valve applications, meeting API 6A (Appendix F) requirements. Features PTFE jackets and corrosion-resistant springs for extreme conditions.',
-    highlights: [
-      'API 6A Appendix F reference',
-      'Low friction PTFE jacket',
-      'Unlimited shelf life (PTFE spring seals)',
-      'Wide temperature range',
-      'Chemical resistant',
-    ],
-    materials: ['PTFE jacket', 'Corrosion-resistant metal spring'],
-    applications: ['Christmas Tree Wellheads', 'Gate Valve Stem Sealing', 'Seat Seals'],
-    path: '/products/seals-x-mas-tree',
-    folder: 'Seals-X-Mas-Tree',
-    accent: '#3b7bd4',
-    image: xmasTreeImg,
   },
   {
     id: 'seals-valve',
@@ -268,13 +213,12 @@ export const products = [
       'High load / low speed options',
       'Heavy-load bi-metal',
       'Thermoplastic for wet/marine use',
-      'Temperature range -40°C to +300°C (MSS-MB)',
     ],
     variants: [
       { name: 'MSS-MF Self Lube (MSS-DU Bush)', notes: 'Dry lubrication, maintenance-free, low vibration/noise, abrasion resistance' },
       { name: 'MSS-MP Pre Lube', notes: 'Intermittent/boundary operation, high load/low speed, lubricant-retaining pockets, shock-load resistance' },
       { name: 'MSS-BIM Bi-Metal', notes: 'Heavy-load, high mechanical/fatigue/wear resistance' },
-      { name: 'MSS-MB Solid Bush', notes: 'Thick-wall single-metal; turbines, pumps/compressors, foundries, steel/aluminium, packaging, food/beverage, agriculture, construction; -40°C to +300°C' },
+      { name: 'MSS-MB Solid Bush', notes: 'Thick-wall single-metal; turbines, pumps/compressors, foundries, steel/aluminium, packaging, food/beverage, agriculture, construction' },
       { name: 'MSS-MITHLON', notes: 'Thermoplastic bushing for moist/underwater pump and marine applications' },
     ],
     materials: ['Various bearing-grade alloys', 'Thermoplastics'],
@@ -292,8 +236,8 @@ export const products = [
     name: 'Seals - Hydraulic',
     tagline: 'Hydraulic Cylinder Seals for Extreme Environments',
     shortDescription:
-      'Hydraulic cylinder systems are sealed to withstand extreme operating environments which necessitate high-performance hydraulic seals. We at Mithson designs with high-performance design polymer materials that provide outstanding mechanical properties and excellent chemical compatibility with various hydraulic fluids.',
-    summary: 'High-performance polymer hydraulic seals designed for extreme operating environments, offering outstanding mechanical properties and excellent chemical compatibility.',
+      'Hydraulic cylinder systems are sealed to withstand extreme operating environments which necessitate high-performance hydraulic seals. Mithson hydraulic seals are manufactured in polyurethane (PU) for high abrasion resistance, mechanical strength and elastic recovery.',
+    summary: 'Polyurethane (PU) hydraulic seals for demanding operating environments, with high abrasion resistance, mechanical strength and elastic recovery.',
     highlights: [
       'Wear rings prevent metal-to-metal contact',
       'Piston seals — dynamic pressure barrier',
@@ -307,8 +251,7 @@ export const products = [
       { name: 'Rod Seals', notes: 'Pressure barrier preventing internal fluid leakage' },
       { name: 'Hydraulic Seal Kits', notes: 'Matched seal set for resealing a cylinder' },
     ],
-    // Elastomer sits beside the polymers here: hydraulic O-rings use it for different pressure/temperature duty
-    materials: ['High-performance polymers', 'Elastomers'],
+    materials: ['Polyurethane (PU)'],
     applications: ['Hydraulic Cylinders', 'Heavy Machinery', 'Industrial Equipment'],
     path: '/products/seals-hydraulic',
     folder: 'Seals-Hydraulic',
@@ -350,15 +293,14 @@ export const products = [
     category: 'pump',
     name: 'Washers - Transmission',
     tagline: 'Carbon-Filled PEEK Thrust & Split-Lock Washers',
-    shortDescription: 'Heavy-duty Carbon-Filled PEEK Thrust Washers engineered for high-torque automatic transmissions. Features exceptional durability, low friction, and extreme load resistance at continuous temperatures up to 250°C.',
+    shortDescription: 'Heavy-duty Carbon-Filled PEEK Thrust Washers engineered for high-torque automatic transmissions. Features exceptional durability, low friction, and extreme load resistance.',
     heroDescription: (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-        <p><strong>Mithson Carbon-Filled PEEK (Polyether Ether Ketone) Thrust Washers</strong> are engineered for <strong>heavy-duty, high-torque automatic transmissions</strong>, offering exceptional durability, low friction, and reliable performance under demanding conditions. Reinforced with <strong>high-modulus carbon fibers</strong>, they withstand extreme axial loads while improving thermal conductivity and maintaining structural integrity at continuous temperatures up to <strong>250°C (482°F)</strong>.</p>
+        <p><strong>Mithson Carbon-Filled PEEK (Polyether Ether Ketone) Thrust Washers</strong> are engineered for <strong>heavy-duty, high-torque automatic transmissions</strong>, offering exceptional durability, low friction, and reliable performance under demanding conditions. Reinforced with <strong>high-modulus carbon fibers</strong>, they withstand extreme axial loads while improving thermal conductivity and maintaining structural integrity.</p>
         <p>With excellent <strong>Pressure-Velocity (PV) performance</strong>, these washers are ideal for <strong>planetary gear carriers, output shaft thrust positions, and high-pressure pump wear plates</strong>. Their <strong>self-lubricating properties</strong> reduce friction, prevent metal-to-metal galling, minimize power loss, and ensure reliable performance during <strong>cold starts and high-torque shifts</strong>, even under demanding lubrication conditions.</p>
       </div>
     ),
     highlights: [
-      'Continuous temperature to 250°C / 482°F',
       'Thermal management',
       'PV performance',
       'Self-lubrication',
@@ -412,26 +354,21 @@ export const products = [
     category: 'seals',
     name: 'Encapsulated O-Ring',
     tagline: 'FEP Encapsulated O-Rings',
-    shortDescription: 'Two-part construction: silicone or FKM/Viton elastomer core enclosed in a seamless FEP jacket.',
+    shortDescription: 'Two-part construction: FKM/Viton elastomer core enclosed in a seamless FEP jacket.',
     heroDescription: (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-        <p>Our <strong>Encapsulated O-Rings</strong> feature a dual-component construction combining a high-performance <strong>Silicone or FKM (Viton) core</strong> with a seamless <strong>FEP jacket</strong>. The elastomeric core maintains sealing pressure, while the FEP jacket provides exceptional <strong>chemical resistance, low friction, and non-stick performance</strong>.</p>
-        <p>Designed for demanding environments, these seals offer excellent <strong>temperature resistance</strong>, with Silicone cores operating from <strong>–60°C to +205°C</strong> and FKM cores from <strong>–20°C to +204°C</strong>. Their high-purity properties make them suitable for <strong>Pharmaceutical, Chemical Processing, Oil & Gas, Food & Beverage, and Biotech applications</strong>, including <strong>CIP and SIP systems</strong>.</p>
+        <p>Our <strong>Encapsulated O-Rings</strong> feature a dual-component construction combining a high-performance <strong>FKM (Viton) core</strong> with a seamless <strong>FEP jacket</strong>. The elastomeric core maintains sealing pressure, while the FEP jacket provides exceptional <strong>chemical resistance, low friction, and non-stick performance</strong>.</p>
+        <p>Designed for demanding environments, these seals offer excellent <strong>temperature resistance</strong>, with an FKM core. Their high-purity properties make them suitable for <strong>Pharmaceutical, Chemical Processing, Oil & Gas, Food & Beverage, and Biotech applications</strong>, including <strong>CIP and SIP systems</strong>.</p>
       </div>
     ),
     highlights: [
       'Seamless FEP jacket',
-      'Silicone core: -60°C to +205°C (-75°F to +400°F)',
-      'FKM/Viton core: -20°C to +204°C (-4°F to +400°F)',
+      'FKM/Viton core',
       'Chemical compatibility',
       'Low friction / non-stick',
       'Sanitary / high-purity rated',
     ],
-    materials: ['FEP jacket', 'Silicone core', 'FKM/Viton core'],
-    temperatureRanges: {
-      silicone: '-60°C to +205°C (-75°F to +400°F)',
-      fkm: '-20°C to +204°C (-4°F to +400°F)',
-    },
+    materials: ['FEP jacket', 'FKM/Viton core'],
     applications: [
       'Chemical Processing',
       'Pharmaceutical & Biotech',

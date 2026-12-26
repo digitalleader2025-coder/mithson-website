@@ -2,9 +2,7 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Arrow, Head, Hero, Icon, MaterialPicker, Reveal } from '../Products/MITH-PLATE';
-import { RelatedProducts } from '../../shared/components/ProductPage';
-import { products } from '../../content/products';
-import { applications, applicationsNote, conditions, fittingCare, materials, performance } from '../../content/mithPlate';
+import { applications, conditions, fittingCare, materials, performance } from '../../content/mithPlate';
 import PlateModel from '../Products/MITH-PLATE/PlateModel';
 import plateImage from '../Products/MITH-PLATE/assets/mith-plate.webp';
 import './Preview.css';
@@ -127,7 +125,6 @@ export default function MithPlateShort() {
                 </Reveal>
               ))}
             </div>
-            <Reveal as="p" className="mp-note">{applicationsNote}</Reveal>
           </div>
           <Reveal className="mp-aside" delay={0.1}>
             <h3>At every valve overhaul</h3>
@@ -151,7 +148,6 @@ export default function MithPlateShort() {
         </div>
       </section>
 
-      <RelatedProducts currentSlug="mith-plate" products={products} />
     </div>
   );
 }

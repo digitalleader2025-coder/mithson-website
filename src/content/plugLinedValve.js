@@ -262,11 +262,6 @@ export const dataFields = [
   ['Available drawings', 'Supplied on request after technical review'],
 ];
 
-export const temperatureNote =
-  'Some PTFE sealing compounds are used from cryogenic conditions up to around 300°C, but that is an independent material reference, not a Mithson plug valve sleeve rating. The usable temperature of a complete valve assembly is often lower, because the body, plug, geometry, loading and sealing design all limit it. The minimum temperature shown on the older page was not physically possible and has been removed pending confirmation from Mithson.';
-
-export const pressureNote =
-  'The operating pressure of a plug valve is determined by the complete assembly, not by the PTFE sleeve alone: valve body pressure class, plug geometry, sleeve material and retention, pressure differential, temperature, media, extrusion gaps, mechanical loading and the applicable design and testing standards. No portfolio-wide pressure figure is published here.';
 
 export const selectionSteps = [
   { title: 'Operating temperature', text: 'Identify minimum, normal and maximum operating temperatures. Consider thermal expansion, dimensional stability and material behaviour.' },

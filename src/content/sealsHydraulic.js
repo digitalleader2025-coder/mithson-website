@@ -13,7 +13,7 @@ export const shHero = {
   titleAccent: 'Pressure in.',
   titleRest: 'Contamination out.',
   lead:
-    'Hydraulic sealing systems play a critical role in maintaining the performance, reliability and operational efficiency of hydraulic equipment. Mithson develops high-performance hydraulic sealing solutions using specialised engineering polymers and elastomeric materials designed to withstand demanding operating environments.',
+    'Hydraulic sealing systems play a critical role in maintaining the performance, reliability and operational efficiency of hydraulic equipment. Mithson develops high-performance hydraulic sealing solutions in polyurethane (PU), designed to withstand demanding operating environments.',
   lead2:
     'The range includes piston seals, rod seals, wiper seals and wear rings, each performing a specific function within the hydraulic cylinder assembly.',
 };
@@ -59,7 +59,7 @@ export const families = [
     spec: 'PISTON SEALS',
     photo: 'piston',
     detail: 'piston-detail',
-    job: 'Stops fluid crossing the piston',
+    job: 'Limits fluid bypass across the piston',
     text: 'Dynamic sealing components installed around the piston inside the cylinder. They prevent hydraulic fluid from bypassing the piston as it moves through the barrel, so the pressure difference across the piston can generate the force that extends and retracts the cylinder.',
     note: 'Single-acting profiles seal pressure primarily from one direction. Double-acting profiles maintain sealing when pressure acts from either side. The correct profile must be selected for the cylinder.',
     points: [
@@ -82,7 +82,7 @@ export const families = [
     spec: 'Rod Seals',
     photo: 'rod',
     detail: 'rod-detail',
-    job: 'Stops fluid escaping to the outside',
+    job: 'Prevents external fluid leakage',
     text: 'Installed within the cylinder head or gland around the moving piston rod. They prevent hydraulic fluid from leaking out of the cylinder as the rod moves, maintaining the external pressure boundary of the system. The sealing lip stays in contact with the rod while allowing reciprocating movement.',
     note: 'A rod seal is not a piston seal. The piston seal works inside the cylinder between the two chambers; the rod seal works at the opening where the rod leaves the cylinder.',
     points: [
@@ -105,7 +105,7 @@ export const families = [
     spec: 'WIPER SEALS',
     photo: 'wiper',
     detail: 'wiper-detail',
-    job: 'Scrapes dirt off the returning rod',
+    job: 'Excludes contamination during rod retraction',
     text: 'Also called scraper or dust seals, these sit at the external end of the cylinder gland. They remove dirt, dust, mud and moisture from the piston rod as it retracts, so contamination does not reach the internal sealing arrangement, where it would damage sealing surfaces and increase wear.',
     note: 'Some double-lip designs also help control the lubrication film on the rod. The geometry and material must exclude contamination without creating excessive friction.',
     points: [
@@ -128,7 +128,7 @@ export const families = [
     spec: 'Wear Rings',
     photo: 'wear',
     detail: 'wear-detail',
-    job: 'Guides the piston and rod, carries side load',
+    job: 'Guides the piston and rod and supports radial load',
     text: 'Also called guide rings or wear bands, these guide the piston and piston rod during movement. They support radial side loads and keep the moving parts aligned, preventing direct metal-to-metal contact between piston and barrel, or between rod and cylinder head.',
     note: 'A wear ring is not a pressure seal. Its job is guidance and side-load support; by controlling lateral movement it protects the primary sealing elements.',
     points: [

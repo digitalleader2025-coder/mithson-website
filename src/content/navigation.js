@@ -4,7 +4,6 @@
 // `types` is separate from `children` so the footer does not list them.
 const type = (label, page, pick) => ({ label, to: `${page}${pick ? `#pick=${encodeURIComponent(pick)}` : ''}` });
 const MUNI = '/products/m-uni-seal';
-const XMAS = '/products/seals-x-mas-tree';
 const VALVE = '/products/seals-valve';
 const PLUG = '/products/plug-lined-valve';
 const LUBE = '/products/uni-lube-bearing';
@@ -13,7 +12,6 @@ const AODD = '/products/diaphragm-aodd';
 const WASHER = '/products/washers-transmission';
 const NOZZLE = '/products/nozzles-power-grid';
 const ORING = '/products/encapsulated-o-ring';
-const API6A = '/oil-gas-seal/api-6a-wellhead-equipment-seal';
 export const navigation = [
   {
     label: 'Company',
@@ -31,31 +29,13 @@ export const navigation = [
     path: '/products',
     activePaths: ['/products', '/product-gallery'],
     children: [
-      {
-        label: 'Custom Manufacturing',
-        path: '/products/custom-manufacturing',
-        children: [
-          { label: 'Custom Molded Products', path: '/products/custom-molded-products' },
-          { label: 'Machined Products', path: '/products/machined-products' },
-        ],
-      },
+      { label: 'Custom Manufacturing', path: '/products/custom-manufacturing' },
       { label: 'MITH PLATE', path: '/products/mith-plate' },
       {
         label: 'M-UNI Seal', path: '/products/m-uni-seal',
         types: [
           type('Spring Energized Seals', MUNI),
-          type('Stem Packing', XMAS, 'Gate Valve Stem Packing'),
-          type('Stem Seal', API6A, 'Stem Seal'),
-        ],
-      },
-      { label: 'Hammer Union Seal', path: '/products/hammer-union-seal' },
-      {
-        label: 'Seals - X-Mas Tree', path: '/products/seals-x-mas-tree',
-        types: [
-          type('Spring Energized Seals', XMAS, 'Spring-Energised Seals'),
-          type('Stem Packing', XMAS, 'Gate Valve Stem Packing'),
-          type('Seat Seals', XMAS, 'Gate Valve Seat Seals'),
-          type('Elastomer O-Rings', XMAS, 'Elastomer O-Rings'),
+          type('Stem Packing', MUNI),
         ],
       },
       {
@@ -99,8 +79,6 @@ export const navigation = [
           type('Diaphragm', AODD, 'Diaphragms'),
           type('Pilot Shaft', AODD, 'Pilot Shafts'),
           type('PTFE Ball', AODD, 'PTFE Balls'),
-          type('PTFE Seat', AODD, 'PTFE Valve Seats'),
-          type('PTFE O-Ring', AODD, 'PTFE O-Rings'),
         ],
       },
       {
@@ -120,26 +98,11 @@ export const navigation = [
       {
         label: 'Encapsulated O-Ring', menuLabel: 'O-Ring', path: '/products/encapsulated-o-ring',
         types: [
-          type('O-Ring', XMAS, 'Elastomer O-Rings'),
-          type('Encapsulated O-Ring', ORING),
+          type('O-Ring', ORING, 'Black O-Ring'),
+          type('Encapsulated O-Ring', ORING, 'FKM core'),
         ],
       },
       { label: 'Product Gallery', path: '/product-gallery' },
-    ],
-  },
-  {
-    label: 'Industries',
-    path: '/industries',
-    activePaths: ['/industries', '/oil-gas-seal'],
-    children: [
-      { label: 'Oil & Gas Seal', path: '/oil-gas-seal' },
-      { label: 'Downhole Tools', path: '/industries/downhole-tools' },
-      { label: 'Life Science', path: '/industries/life-science' },
-      { label: 'Semiconductor', path: '/industries/semiconductor' },
-      { label: 'Aerospace', path: '/industries/aerospace' },
-      { label: 'Automotive', path: '/industries/automotive' },
-      { label: 'Mining', path: '/industries/mining' },
-      { label: 'Robotics', path: '/industries/robotics' },
     ],
   },
   {
@@ -147,11 +110,8 @@ export const navigation = [
     path: '/capabilities',
     children: [
       { label: 'Overview', path: '/capabilities' },
-      { label: 'Manufacturing', path: '/capabilities/manufacturing' },
-      { label: 'Materials', path: '/capabilities/materials' },
       { label: 'Engineering & Simulation', path: '/capabilities/engineering-simulation' },
       { label: 'In-House Testing', path: '/capabilities/in-house-testing' },
-      { label: 'Prototyping & Samples', path: '/capabilities/prototyping-samples' },
       { label: 'Customer Support', path: '/capabilities/customer-support' },
     ],
   },
@@ -160,9 +120,6 @@ export const navigation = [
     path: '/resources',
     children: [
       { label: 'Document Center', path: '/resources' },
-      { label: 'Guides', path: '/resources/guides' },
-      { label: 'Technical Support', path: '/resources/technical-support' },
-      { label: 'FAQs', path: '/resources/faqs' },
       { label: 'Glossary', path: '/resources/glossary' },
     ],
   },
@@ -181,20 +138,19 @@ export const navigation = [
   },
 ];
 
-// The menu bar's own Products list, read left to right, two to a row: the seal families (three open
-// a box of their products, API 6D goes straight to its page), then single products. The footer keeps the full list above.
+// The menu bar's own Products list, read left to right, two to a row: the seal families (each opens
+// a box of its products), then single products. The footer keeps the full list above.
 const productPages = navigation.find((item) => item.label === 'Products').children;
 const single = (path, label) => ({ label, path });
 
 const MENU_PRODUCTS = [
-  productPages.find((child) => child.children), // Custom Manufacturing
+  productPages.find((child) => child.label === 'Custom Manufacturing'),
   {
-    label: 'Oil & Gas Seals', path: '/oil-gas-seal',
+    label: 'Oil & Gas Seals', // no page of its own: it only opens this list
     types: [
       type('M-UNI Seals', MUNI),
-      type('Pump Seals', '/products/pump-seals'),
-      type('Packers & Stack Seals', '/products/packers-stack-seals'),
-      type('Hammer Union Seal', '/products/hammer-union-seal'),
+      type('Valve Seals', '/products/valve-seals'),
+      type('O-Rings', ORING), // encapsulated O-rings are on the same page
     ],
   },
   {
@@ -205,14 +161,6 @@ const MENU_PRODUCTS = [
       type('Wiper Seals', HYD, 'Hydraulic Wiper Seals'),
       type('Wear Rings', HYD, 'Hydraulic Wear Rings'),
       type('Back-up Rings', '/products/back-up-rings'),
-    ],
-  },
-  single('/products/api-6d-ball-valve-seals', 'API 6D Ball Valve Seals'),
-  {
-    label: 'O-Rings', path: ORING,
-    types: [
-      type('O-Rings', XMAS, 'Elastomer O-Rings'),
-      type('Encapsulated O-Rings', ORING),
     ],
   },
   single('/products/mith-plate', 'MITH PLATE'),

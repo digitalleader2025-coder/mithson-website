@@ -15,7 +15,7 @@ export const xtHero = {
 };
 
 export const heroChips = [
-  { icon: 'layers', title: '4 components', text: 'Spring, packing, seat, O-ring' },
+  { icon: 'layers', title: '3 components', text: 'Spring, packing, seat' },
   { icon: 'seal', title: 'PTFE jackets', text: 'With metal energiser springs' },
   { icon: 'shield', title: 'API 6A Appendix F', text: 'Referenced for this range' },
   { icon: 'flask', title: 'Polymer & elastomer', text: 'Selected per interface' },

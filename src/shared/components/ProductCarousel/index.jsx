@@ -1,70 +1,54 @@
 import { useState, useEffect, useRef, useCallback, useId } from 'react';
 import { Link } from 'react-router-dom';
-import { products } from '../../../content/products';
-import ProductSpecList from '../ProductSpecList';
+import { menuProducts as products } from '../../../content/menuProducts';
 import './ProductCarousel.css';
 
-// Crisp category & 1-line overview metadata for each product
+// Category, short explanation and badge for each product card
 const PRODUCT_METADATA = {
   'mith-plate': {
     category: 'COMPRESSOR VALVES',
-    overview: '70% lighter than steel with superior micro-sealing precision.',
+    overview: 'Polymer valve plates for reciprocating compressors, with low moving mass, low friction and vibration damping.',
     badge: '70% Lighter',
   },
   'm-uni-seal': {
     category: 'SPRING-ENERGIZED SEALS',
-    overview: 'Pressure-assisted PTFE seal with corrosion-resistant metal energizer.',
-    badge: 'High Pressure',
+    overview: 'Polymer jacket with an internal metal spring that maintains lip contact load in chemical and dynamic service.',
+    badge: 'Spring Energised',
   },
-  'hammer-union-seal': {
-    category: 'OILFIELD CONNECTIONS',
-    overview: 'Leak-proof elastomeric & PTFE seals for extreme flow lines.',
-    badge: 'High Temp',
-  },
-  'seals-x-mas-tree': {
-    category: 'WELLHEAD & GATE VALVES',
-    overview: 'API 6A compliant sealing engineered for extreme Christmas Tree conditions.',
-    badge: 'API 6A',
-  },
-  'seals-valve': {
-    category: 'INDUSTRIAL VALVES',
-    overview: 'High-performance PTFE and PEEK solutions for all valve types.',
+  'valve-seals': {
+    category: 'PLUG & GATE VALVES',
+    overview: 'PTFE sleeves for plug valves and seat seals for gate valves, with low friction and broad chemical resistance.',
     badge: 'PTFE & PEEK',
-  },
-  'plug-lined-valve': {
-    category: 'PLUG VALVES & SLEEVES',
-    overview: 'Bubble-tight bi-directional sealing with low torque operation.',
-    badge: 'Bubble-Tight',
   },
   'uni-lube-bearing': {
     category: 'SELF-LUBRICATING BEARINGS',
-    overview: 'Maintenance-free dry lubrication reducing friction and wear.',
+    overview: 'Self-lubricating bearings and bushes for locations with limited maintenance access or contamination risk.',
     badge: 'Self-Lube',
   },
   'seals-hydraulic': {
     category: 'HYDRAULIC CYLINDERS',
-    overview: 'Wear rings, piston, rod, and wiper seals for extreme hydraulics.',
-    badge: 'Heavy-Duty',
+    overview: 'Piston, rod and wiper seals with wear rings for fluid retention, contamination exclusion and guidance.',
+    badge: 'Polyurethane',
   },
   'diaphragm-aodd': {
     category: 'AODD PUMP COMPONENTS',
-    overview: 'Chemical-resistant fluoropolymer diaphragms, balls, and seats.',
+    overview: 'Diaphragms, balls, seats, O-rings and shafts for AODD pumps. PTFE provides broad chemical resistance.',
     badge: 'Pure PTFE',
   },
   'washers-transmission': {
     category: 'AUTOMATIC TRANSMISSIONS',
-    overview: 'Carbon-filled PEEK thrust washers rated for continuous 250°C.',
-    badge: 'Up to 250°C',
+    overview: 'Carbon-filled PEEK thrust and split-lock washers and PTFE seals that reduce friction and wear.',
+    badge: 'Carbon PEEK',
   },
   'nozzles-power-grid': {
     category: 'HIGH-VOLTAGE SWITCHGEAR',
-    overview: 'Thermal & electrical stress-resistant arc-quenching PTFE nozzles.',
+    overview: 'PTFE nozzles that direct the gas flow used to extinguish the arc during circuit breaker interruption.',
     badge: 'CIP Formed',
   },
   'encapsulated-o-ring': {
-    category: 'ENCAPSULATED SEALS',
-    overview: 'Seamless chemical-resistant FEP jacket over flexible elastomeric core.',
-    badge: 'FEP / Viton',
+    category: 'ELASTOMER & ENCAPSULATED SEALS',
+    overview: 'Elastomer and solid PTFE O-rings, and FEP-encapsulated O-rings with an FKM core for chemical service.',
+    badge: 'Elastomer & PTFE',
   },
 };
 
@@ -90,16 +74,6 @@ function Arrow({ direction = 'right', size = 18 }) {
       />
     </svg>
   );
-}
-
-function resolveProductImage(prod) {
-  if (prod.carouselImage) {
-    return Array.isArray(prod.carouselImage) ? prod.carouselImage[0] : prod.carouselImage;
-  }
-  if (prod.image) {
-    return Array.isArray(prod.image) ? prod.image[0] : prod.image;
-  }
-  return null;
 }
 
 export default function ProductCarousel() {
@@ -409,11 +383,6 @@ export default function ProductCarousel() {
           </div>
 
           <div className="os-header-actions">
-            <Link to="/products" className="os-view-all">
-              Explore All Products
-              <Arrow size={16} />
-            </Link>
-
             <div className="os-navigation">
               <button
                 type="button"
@@ -455,36 +424,27 @@ export default function ProductCarousel() {
           onLostPointerCapture={finishDrag}
         >
           {products.map((product, index) => {
-            const meta = PRODUCT_METADATA[product.slug] || {};
-            const category = meta.category || product.applications?.[0] || 'ENGINEERED POLYMERS';
-            const overview = meta.overview || product.tagline || product.summary;
-            const badge = meta.badge || product.materials?.[0] || '';
-            const imgSrc = resolveProductImage(product);
+            const { category, overview, badge } = PRODUCT_METADATA[product.slug];
 
             return (
-              <Link
-                key={product.slug || index}
-                to={product.path}
+              // the title link covers the whole card
+              <article
+                key={product.slug}
                 className="os-card"
-                draggable={false}
-                onClick={onCardClick}
+                onClickCapture={onCardClick}
               >
                 <div className="os-media">
                   <div className="os-image-layer">
-                    {imgSrc ? (
-                      <img
-                        src={imgSrc}
-                        alt={product.name}
-                        loading={index < 3 ? 'eager' : 'lazy'}
-                        decoding="async"
-                        draggable={false}
-                      />
-                    ) : (
-                      <span style={{ fontSize: '12px', color: '#64748b' }}>{product.name}</span>
-                    )}
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      loading={index < 3 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      draggable={false}
+                    />
                   </div>
 
-                  {badge && <span className="os-badge">{badge}</span>}
+                  <span className="os-badge">{badge}</span>
 
                   <span className="os-action" aria-hidden="true">
                     <span className="os-action-label">Explore Product</span>
@@ -495,10 +455,11 @@ export default function ProductCarousel() {
                 <div className="os-info">
                   <div className="os-category">{category}</div>
                   <div className="os-title-row">
-                    <h3 className="os-product-title">{product.name}</h3>
+                    <h3 className="os-product-title">
+                      <Link to={product.path} className="os-card-link" draggable={false}>{product.name}</Link>
+                    </h3>
                   </div>
                   <p className="os-detail">{overview}</p>
-                  <ProductSpecList product={product} variant="compact" />
                   <div className="os-meta">
                     <span className="os-number">{String(index + 1).padStart(2, '0')}</span>
                     <span className="os-small-arrow" aria-hidden="true">
@@ -506,7 +467,7 @@ export default function ProductCarousel() {
                     </span>
                   </div>
                 </div>
-              </Link>
+              </article>
             );
           })}
         </div>

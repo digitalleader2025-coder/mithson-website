@@ -1,5 +1,6 @@
 // The brochure request page (/request-brochure).
 import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { TEST_SITE_KEY, brochureErrors } from '../../content/brochureRequest';
 import '../More/ConnectWithUs/ConnectWithUs.css';
 import './Preview.css';
@@ -19,7 +20,8 @@ const FIELDS = [
 ];
 
 export default function BrochureRequest() {
-  const [form, setForm] = useState(EMPTY);
+  const product = useSearchParams()[0].get('product')?.slice(0, 100);
+  const [form, setForm] = useState(() => ({ ...EMPTY, requirement: product ? `Brochure for ${product}` : '' }));
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
   const [sending, setSending] = useState(false);
@@ -82,16 +84,20 @@ export default function BrochureRequest() {
         {files ? (
           <div role="status">
             <h1>Your brochures are ready</h1>
-            <p>Thank you, {form.name.trim()}. Download them below. The links work for 10 minutes.</p>
+            <p>Thank you, {form.name.trim()}. View or download them below. The links work for 10 minutes.</p>
             <ul className="preview-downloads">
               {files.map((f) => (
-                <li key={f.name}><a className="btn btn-primary" href={f.url}>Download: {titleOf(f.name)}</a></li>
+                <li key={f.name}>
+                  <strong>{titleOf(f.name)}</strong>{' '}
+                  <a className="btn btn-primary btn--sm" href={f.view} target="_blank" rel="noreferrer">View</a>{' '}
+                  <a className="btn btn-ghost btn--sm" href={f.url}>Download</a>
+                </li>
               ))}
             </ul>
           </div>
         ) : (
           <>
-            <h1>Request our brochures</h1>
+            <h1>{product ? `${product} brochure` : 'Request our brochures'}</h1>
             <p>Fill in your details and download them straight away. Fields marked * are required.</p>
             <form onSubmit={submit} noValidate>
               {FIELDS.map(({ name, label, required, ...input }) => (

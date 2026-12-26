@@ -21,7 +21,7 @@ export const eoHero = {
 
 export const heroTags = [
   'Seamless FEP protective jacket',
-  'Silicone and FKM/Viton core options',
+  'FKM/Viton core',
   'Resistance to many aggressive chemicals',
   'Wide application-specific temperature range',
   'Low-friction, non-stick outer surface',
@@ -32,18 +32,14 @@ export const heroTags = [
 
 export const heroChips = [
   { icon: 'shield', title: 'FEP jacket', text: 'Seamless, chemical-resistant' },
-  { icon: 'thermo', title: '−60°C to +205°C', text: 'Silicone core' },
-  { icon: 'thermo', title: '−20°C to +204°C', text: 'FKM / Viton core' },
-  { icon: 'gauge', title: 'Up to 1,500 psi', text: 'Typical reference, not a rating' },
+  { icon: 'flask', title: 'FKM / Viton core', text: 'Chemical-resistant sealing' },
+  { icon: 'drawing', title: 'Made to size', text: 'Solid or hollow core' },
 ];
 
 export const heroSpecs = [
   ['Product category', 'FEP encapsulated O-Rings'],
   ['Outer jacket', 'FEP'],
   ['Core materials', 'Silicone (VMQ), FKM (Viton)'],
-  ['Silicone core temperature', '−60°C to +205°C'],
-  ['FKM core temperature', '−20°C to +204°C'],
-  ['Pressure', 'Up to 1,500 psi — typical, subject to design validation'],
   ['Surface characteristics', 'Low friction and non-stick'],
   ['Chemical resistance', 'Resistance to many industrial chemicals'],
   ['Sealing type', 'Primarily static; selected light-duty dynamic applications'],
@@ -79,51 +75,14 @@ export const overviewTogether =
 // 02 - the two cores. `photo` keys map to the images in index.jsx.
 export const cores = [
   {
-    key: 'silicone',
-    number: '01',
-    name: 'FEP Encapsulated Silicone Core',
-    short: 'Silicone Core',
-    subtitle: 'Flexible sealing for low-temperature and high-purity applications',
-    job: 'Stays flexible when it gets cold',
-    photo: 'silicone',
-    detail: 'cores',
-    temperature: '−60°C to +205°C',
-    text: 'A flexible silicone elastomeric core inside a seamless FEP outer jacket. The silicone core stays flexible at low temperatures, where conventional elastomers stiffen and lose sealing contact. The FEP jacket gives the chemical-resistant barrier and a smooth, low-friction sealing surface.',
-    points: [
-      'Silicone (VMQ) elastomeric core',
-      'Seamless FEP encapsulation',
-      'Excellent low-temperature flexibility',
-      'Chemical-resistant outer surface',
-      'Low-friction characteristics',
-      'Smooth non-stick surface',
-      'Suitable for selected high-purity applications',
-      'Customisable dimensions',
-    ],
-    gains: [
-      'Supports sealing in low-temperature environments',
-      'Provides elastic recovery through the silicone core',
-      'Helps protect the core from direct chemical exposure',
-      'Reduces surface adhesion under suitable installation conditions',
-      'Supports high-purity applications once the complete construction is qualified',
-    ],
-    uses: 'Pharmaceutical processing equipment, chemical transfer systems, food and beverage processing, laboratory equipment, Clean-in-Place systems and specialised industrial sealing assemblies.',
-    choose: [
-      'The application needs very good low-temperature flexibility',
-      'The equipment runs under variable temperature conditions',
-      'A flexible elastomeric core matters',
-      'The work involves selected pharmaceutical or food-processing environments',
-    ],
-  },
-  {
     key: 'fkm',
     number: '02',
     name: 'FEP Encapsulated FKM / Viton Core',
     short: 'FKM Core',
     subtitle: 'Chemical-resistant sealing with better compression-set behaviour',
-    job: 'Holds its shape under long compression',
+    job: 'Low compression set under sustained load',
     photo: 'fkm',
     detail: 'rings',
-    temperature: '−20°C to +204°C',
     text: 'A fluoroelastomer core inside a seamless FEP outer jacket. FKM is chosen for its chemical and thermal properties and its generally favourable compression-set behaviour compared with many conventional elastomers. The jacket adds the fluoropolymer barrier, which suits this construction to aggressive process media.',
     points: [
       'FKM (Viton) elastomeric core',
@@ -155,7 +114,6 @@ export const cores = [
 export const coreCompare = [
   ['Outer jacket', 'FEP', 'FEP'],
   ['Core material', 'VMQ / Silicone', 'FKM / Fluoroelastomer'],
-  ['Temperature range', '−60°C to +205°C', '−20°C to +204°C'],
   ['Low-temperature flexibility', 'Excellent', 'More limited than silicone'],
   ['Compression-set behaviour', 'Compound dependent', 'Generally favourable'],
   ['Chemical compatibility', 'Depends on the silicone compound', 'Depends on the FKM compound'],
@@ -212,7 +170,7 @@ export const configurations = [
     name: 'Solid core',
     subtitle: 'The standard construction',
     text: 'A fully filled elastomeric cross-section surrounded by the FEP jacket. The solid core provides the elastic restoring force needed for normal sealing applications.',
-    points: ['Solid elastomeric core', 'Higher available contact force than a comparable hollow core', 'Suits conventional sealing grooves', 'Available in silicone and FKM'],
+    points: ['Solid elastomeric core', 'Higher available contact force than a comparable hollow core', 'Suits conventional sealing grooves', 'Available in FKM'],
   },
   {
     key: 'hollow',
@@ -227,27 +185,6 @@ export const configNote =
   'A hollow-core ring is not a drop-in replacement for a solid-core one. Its load-deflection behaviour, dimensional requirements and sealing performance are evaluated separately, every time.';
 
 // 06 - temperature and pressure
-export const tempRows = [
-  ['FEP + silicone core', '−60°C to +205°C'],
-  ['FEP + FKM core', '−20°C to +204°C'],
-];
-
-export const tempNote =
-  'Silicone cores suit applications needing more low-temperature flexibility. FKM cores suit work where the selected fluoroelastomer gives the required compression-set and chemical characteristics. Neither limit is a guarantee of continuous performance under every chemical and pressure condition.';
-
-export const pressureFactors = [
-  'O-Ring cross-section',
-  'Core material and construction',
-  'FEP jacket thickness',
-  'Groove geometry',
-  'Extrusion clearance',
-  'Temperature',
-  'Fluid compatibility',
-  'Static or dynamic operating conditions',
-];
-
-export const pressureNote =
-  'Up to 1,500 psi is a typical application reference, not a rating. For a high-pressure application the complete sealing assembly is evaluated for extrusion, deformation and long-term sealing performance before any figure is confirmed.';
 
 // 07 - applications
 export const applications = [
@@ -373,7 +310,7 @@ export const qualityNote =
 export const customOptions = [
   'Custom inner diameters',
   'Different cross-sectional dimensions',
-  'Silicone and FKM core configurations',
+  'FKM core configurations',
   'Solid and hollow core options, where available',
   'Application-specific FEP jacket construction',
   'Custom sealing dimensions',
@@ -398,7 +335,7 @@ export const customAsks = [
 // 12 - why Mithson
 export const whyMithson = [
   { icon: 'layers', title: 'Dual-component construction', text: 'A chemical-resistant fluoropolymer jacket combined with an elastic inner core.' },
-  { icon: 'flask', title: 'Flexible material selection', text: 'Silicone or FKM core, chosen against your application rather than from a catalogue.' },
+  { icon: 'flask', title: 'Flexible material selection', text: 'FKM core, chosen against your application rather than from a catalogue.' },
   { icon: 'thermo', title: 'Wide temperature capability', text: 'Two different ranges depending on which core you need.' },
   { icon: 'shield', title: 'Chemical-resistant protection', text: 'The FEP jacket resists many aggressive industrial chemicals.' },
   { icon: 'slide', title: 'Low-friction surface', text: 'The smooth outer surface supports easier installation and reduced adhesion.' },
@@ -410,20 +347,16 @@ export const faqs = [
   { q: 'What is an FEP encapsulated O-Ring?', a: 'A dual-component sealing ring: an elastomeric core surrounded by a seamless FEP fluoropolymer jacket.' },
   { q: 'What is the main advantage?', a: 'It combines the chemical-resistant surface of a fluoropolymer with the elasticity of an elastomeric core.' },
   { q: 'What is the difference between FEP and PTFE?', a: 'Both are fluoropolymers with excellent chemical resistance. FEP is melt-processable and can be formed into seamless encapsulating jackets, while PTFE has different processing characteristics and generally higher continuous-temperature capability.' },
-  { q: 'What core materials are available?', a: 'The two configurations shown on this page are silicone (VMQ) and FKM (Viton).' },
-  { q: 'What is the temperature range of a silicone core?', a: 'The listed application range is −60°C to +205°C, subject to the specific compound and operating conditions.' },
-  { q: 'What is the temperature range of an FKM core?', a: 'The listed application range is −20°C to +204°C, subject to the specific compound and operating conditions.' },
+  { q: 'What core materials are available?', a: 'The core shown on this page is FKM (Viton).' },
   { q: 'Can encapsulated O-Rings handle aggressive chemicals?', a: 'The FEP jacket resists many aggressive chemicals. Compatibility still has to be checked against the exact chemical, concentration, temperature, exposure duration and the possibility of permeation.' },
   { q: 'Can they be used in pharmaceutical applications?', a: 'They can suit selected pharmaceutical applications. The complete seal construction must be verified against the relevant FDA, USP or other applicable requirements before any compliance claim is made.' },
   { q: 'Can they be used in food-processing equipment?', a: 'They may suit compatible food-processing applications where the complete product has the necessary food-contact compliance documentation.' },
-  { q: 'What is the difference between silicone and FKM cores?', a: 'Silicone is particularly useful where low-temperature flexibility is required. FKM is commonly selected for its compression-set and chemical characteristics in compatible industrial environments.' },
   { q: 'Are they suitable for dynamic applications?', a: 'They are primarily static seals, and may suit selected light-duty dynamic applications. High-speed reciprocating or rotary service needs careful evaluation because of the jacket’s friction, flexibility and wear limits.' },
   { q: 'Can Mithson manufacture custom sizes?', a: 'Custom dimensions and configurations can be discussed from engineering drawings, reference samples and application requirements.' },
-  { q: 'What is the typical pressure capacity?', a: 'Up to 1,500 psi is shown as a typical reference. The permissible pressure has to be validated against your actual dimensions, groove, temperature, fluid and extrusion clearance.' },
   { q: 'How do I choose the right encapsulated O-Ring?', a: 'Consider the chemical medium, operating temperature, pressure, seal dimensions, core material, groove design and whether the application is static or dynamic.' },
 ];
 
 export const closing = [
   'Ready to specify encapsulated O-Rings?',
-  'Looking for dependable sealing for aggressive chemicals, high-purity processing or demanding industrial environments? Share your application, material requirements, operating conditions and dimensions with our engineering team. Whether you need a silicone core or an FKM core, we can help you evaluate a suitable configuration.',
+  'Looking for dependable sealing for aggressive chemicals, high-purity processing or demanding industrial environments? Share your application, material requirements, operating conditions and dimensions with our engineering team. We can help you evaluate a suitable configuration.',
 ];

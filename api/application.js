@@ -5,6 +5,7 @@ import { findCountry } from '../src/content/timezones.js';
 import { createDownloadLink, isSupabaseConfigured, listFiles, saveApplication } from './_lib/supabase.js';
 import { isMailConfigured, sendApplicationConfirmation, sendApplicationToHr } from './_lib/mailer.js';
 import { isOverLimit } from './_lib/store.js';
+import { spamCheck } from './_lib/spamCheck.js';
 import { clientAddress, getJsonBody, isProduction, sendJson } from './_lib/http.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -81,6 +82,9 @@ export default async function handler(req, res) {
   } catch (err) {
     console.error('[application] limit check failed', err);
   }
+
+  const refused = await spamCheck(req, body, data);
+  if (refused) return sendJson(res, refused.status, refused.body);
 
   let resume;
   try {

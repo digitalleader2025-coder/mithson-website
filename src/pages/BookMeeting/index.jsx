@@ -12,6 +12,7 @@ import { COUNTRIES, detectLocation, zoneLabel, zoneOptions } from '../../content
 import googleMeetLogo from '../../assets/platforms/google-meet.webp';
 import microsoftTeamsLogo from '../../assets/platforms/microsoft-teams.webp';
 import './BookMeeting.css';
+import Captcha, { CAPTCHA_PROMPT } from '../../shared/components/Captcha';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const PLATFORM_LOGOS = { teams: microsoftTeamsLogo, meet: googleMeetLogo };
@@ -202,6 +203,8 @@ export default function BookMeetingPage() {
     setFieldErrors((errs) => ({ ...errs, [e.target.name]: error }));
   };
 
+  const captchaRef = useRef(null);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     const errors = {
@@ -216,6 +219,9 @@ export default function BookMeetingPage() {
       return;
     }
 
+    const captcha = captchaRef.current?.token();
+    if (!captcha) { setSubmitError(CAPTCHA_PROMPT); return; }
+
     setSubmitting(true);
     setSubmitError('');
     try {
@@ -224,6 +230,7 @@ export default function BookMeetingPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...form,
+          captcha,
           date: selectedSlot.date,
           time: minutesToHHMM(selectedSlot.start),
           duration,
@@ -250,6 +257,7 @@ export default function BookMeetingPage() {
     } catch (err) {
       setSubmitError(err.message);
     } finally {
+      captchaRef.current?.reset(); // each tick works once
       setSubmitting(false);
     }
   };
@@ -501,7 +509,8 @@ export default function BookMeetingPage() {
                 </div>
                 <div className="book-field">
                   <label htmlFor="book-phone">Phone <span className="book-optional">(optional)</span></label>
-                  <input id="book-phone" name="phone" type="tel" autoComplete="tel" value={form.phone} onChange={updateField} />
+                  <input id="book-phone" name="phone" type="tel" autoComplete="tel" value={form.phone} onChange={updateField} aria-invalid={Boolean(fieldErrors.phone)} />
+                  {fieldErrors.phone && <p className="book-field-error" role="alert">{fieldErrors.phone}</p>}
                 </div>
               </div>
 
@@ -515,6 +524,8 @@ export default function BookMeetingPage() {
                 <label htmlFor="book-website">Website</label>
                 <input id="book-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={updateField} />
               </div>
+
+              <Captcha ref={captchaRef} />
 
               {submitError && <p className="book-error" role="alert">{submitError}</p>}
 

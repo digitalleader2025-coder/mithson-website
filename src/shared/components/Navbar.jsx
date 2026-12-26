@@ -17,11 +17,6 @@ const NAV_ICONS = {
       <path d="M21 16V8l-9-5-9 5v8l9 5 9-5z" /><path d="M3.3 7.3 12 12l8.7-4.7M12 12v9.5" />
     </svg>
   ),
-  Industries: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M3 21h18M4 21V10l6 4V10l6 4V6l4 2v13" /><path d="M8 21v-4M16 21v-4" />
-    </svg>
-  ),
   Capabilities: (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <circle cx="12" cy="12" r="3.2" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1" />
@@ -58,16 +53,22 @@ function ChevronIcon({ open }) {
 
 /* A product in the Products drop-down. With types, they open in a small box beside the panel,
    so the panel itself stays the same size. Hover, keyboard and the arrow button all open it. */
+// Custom Manufacturing sits alone on the first line of the Products menu; the products are listed below it
+const CUSTOM_PATH = '/products/custom-manufacturing';
+
 function ProductRow({ product, side, open, setOpenRow, onPick }) {
   const label = product.menuLabel ?? product.label;
-  const link = (
-    <Link to={product.path} className="dropdown-link" role="menuitem" onClick={onPick}>{label}</Link>
-  );
+  const id = product.path ?? label;
+  // a mouse has already opened it by hovering; a tap or the keyboard toggles it
+  const toggle = (e) => setOpenRow(open && (e.detail === 0 || window.matchMedia('(hover: none)').matches) ? null : id);
+  const link = product.path
+    ? <Link to={product.path} className="dropdown-link" role="menuitem" onClick={onPick}>{label}</Link>
+    : <button type="button" className="dropdown-link" aria-expanded={open} onClick={toggle}>{label}</button>;
   if (!product.types) return link;
   return (
     <div
       className={`dropdown-row${open ? ' is-open' : ''}`}
-      onMouseEnter={() => setOpenRow(product.path)}
+      onMouseEnter={() => setOpenRow(id)}
       onMouseLeave={() => setOpenRow(null)}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpenRow(null); }}
       onKeyDown={(e) => { if (e.key === 'Escape') setOpenRow(null); }}
@@ -78,8 +79,8 @@ function ProductRow({ product, side, open, setOpenRow, onPick }) {
         className="dropdown-more"
         aria-label={`Show ${label} types`}
         aria-expanded={open}
-        // a mouse has already opened it by hovering; a tap or the keyboard toggles it
-        onClick={(e) => setOpenRow(open && (e.detail === 0 || window.matchMedia('(hover: none)').matches) ? null : product.path)}
+        tabIndex={product.path ? undefined : -1}
+        onClick={toggle}
       >
         <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
           <path d={side === 'left' ? 'M8 2L4 6l4 4' : 'M4 2l4 4-4 4'} stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
@@ -101,6 +102,7 @@ function ProductRow({ product, side, open, setOpenRow, onPick }) {
 
 function MegaMenuItem({ item, onClose, isNavbarHidden }) {
   const [open, setOpen] = useState(false);
+  const pinned = useRef(false);
   const [openRow, setOpenRow] = useState(null);
   const hasChildren = item.children && item.children.length > 0;
   const location = useLocation();
@@ -152,30 +154,15 @@ function MegaMenuItem({ item, onClose, isNavbarHidden }) {
 
   const handleMouseLeave = () => {
     if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) return;
-    timerRef.current = setTimeout(() => setOpen(false), 10);
+    timerRef.current = setTimeout(() => { pinned.current = false; setOpen(false); }, 10);
   };
 
-  const handleKeyDown = (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      if (hasChildren) setOpen((v) => !v);
-    }
-    if (e.key === 'Escape') setOpen(false);
-  };
-
-  const handleClick = (e) => {
-    const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-    if (isTouch && hasChildren) {
-      if (!open) {
-        e.preventDefault(); // First tap opens the menu, don't navigate
-        setOpen(true);
-      } else {
-        setOpen(false); // Second tap navigates, close menu
-      }
-    } else {
-      setOpen(false); // Desktop or no children, close menu
-    }
-    onClose?.();
+  // A click keeps the menu open and a second click closes it, even if hovering opened it first
+  const handleClick = () => {
+    clearTimeout(timerRef.current);
+    const close = open && pinned.current;
+    pinned.current = !close;
+    setOpen(!close);
   };
 
   return (
@@ -184,18 +171,17 @@ function MegaMenuItem({ item, onClose, isNavbarHidden }) {
       className={`nav-item${isActive ? ' nav-item--active' : ''}`}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      onKeyDown={(e) => { if (e.key === 'Escape') setOpen(false); }}
     >
-      <Link
-        to={item.path}
-        className="nav-link"
-        aria-haspopup={hasChildren ? 'true' : undefined}
-        aria-expanded={hasChildren ? open : undefined}
-        onKeyDown={handleKeyDown}
-        onClick={handleClick}
-      >
-        {item.label}
-        {hasChildren && <ChevronIcon open={open} />}
-      </Link>
+      {hasChildren ? (
+        // a heading that only opens its list; it is not a page of its own
+        <button type="button" className="nav-link" aria-haspopup="true" aria-expanded={open} onClick={handleClick}>
+          {item.label}
+          <ChevronIcon open={open} />
+        </button>
+      ) : (
+        <Link to={item.path} className="nav-link">{item.label}</Link>
+      )}
 
       <AnimatePresence>
         {open && hasChildren && (
@@ -230,13 +216,18 @@ function MegaMenuItem({ item, onClose, isNavbarHidden }) {
                     </div>
                   </div>
                 ))}
+                {item.children.filter((child) => child.path === CUSTOM_PATH).map((child) => (
+                  <div key={child.path} className="dropdown-feature">
+                    <Link to={child.path} className="dropdown-link" role="menuitem" onClick={() => { setOpen(false); onClose?.(); }}>{child.label}</Link>
+                  </div>
+                ))}
                 <div className="dropdown-grid-inner">
-                  {item.children.filter((child) => !child.children).map((child, i) => (
+                  {item.children.filter((child) => !child.children && child.path !== CUSTOM_PATH).map((child, i) => (
                     <ProductRow
-                      key={child.path}
+                      key={child.path ?? child.label}
                       product={child}
                       side={i % 2 ? 'right' : 'left'}
-                      open={openRow === child.path}
+                      open={openRow === (child.path ?? child.label)}
                       setOpenRow={setOpenRow}
                       onPick={() => { setOpenRow(null); setOpen(false); onClose?.(); }}
                     />
@@ -319,9 +310,11 @@ export default function Navbar() {
           const atPageEnd = currentScrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
 
           // Keep the bar off the footer on the last screen
-          if (currentScrollY > 80 && (atPageEnd || currentScrollY > lastScrollY)) {
+          // product pages keep the bar on their first two views (useScreenSteps.js)
+          const keep = document.documentElement.classList.contains('keep-menu');
+          if (!keep && currentScrollY > 80 && (atPageEnd || currentScrollY > lastScrollY)) {
             setHidden(true); // scrolling down
-          } else if (currentScrollY < lastScrollY || currentScrollY <= 80) {
+          } else if (keep || currentScrollY < lastScrollY || currentScrollY <= 80) {
             setHidden(false); // scrolling up
           }
           
@@ -424,13 +417,9 @@ export default function Navbar() {
                     aria-expanded={mobileExpanded === item.path}
                   >
                     <span className="mobile-nav-icon" aria-hidden="true">{NAV_ICONS[item.label]}</span>
-                    <Link
-                      to={item.path}
-                      onClick={closeMobile}
-                      style={{ pointerEvents: item.children?.length ? 'none' : 'auto' }}
-                    >
-                      {item.label}
-                    </Link>
+                    {item.children?.length > 0
+                      ? <span className="mobile-nav-label">{item.label}</span>
+                      : <Link to={item.path} onClick={closeMobile}>{item.label}</Link>}
                     {item.children?.length > 0 && (
                       <ChevronIcon open={mobileExpanded === item.path} />
                     )}
@@ -455,22 +444,34 @@ export default function Navbar() {
                               ))}
                             </div>
                           ) : child.types ? (
-                            <div key={child.path}>
+                            <div key={child.path ?? child.label}>
                               <div className="mobile-nav-row">
-                                <Link to={child.path} className="mobile-nav-link" onClick={closeMobile}>
-                                  {child.menuLabel ?? child.label}
-                                </Link>
+                                {child.path ? (
+                                  <Link to={child.path} className="mobile-nav-link" onClick={closeMobile}>
+                                    {child.menuLabel ?? child.label}
+                                  </Link>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    className="mobile-nav-link"
+                                    aria-expanded={mobileType === child.label}
+                                    onClick={() => setMobileType((v) => (v === child.label ? null : child.label))}
+                                  >
+                                    {child.label}
+                                  </button>
+                                )}
                                 <button
                                   type="button"
                                   className="mobile-nav-more"
                                   aria-label={`Show ${child.menuLabel ?? child.label} types`}
-                                  aria-expanded={mobileType === child.path}
-                                  onClick={() => setMobileType((v) => (v === child.path ? null : child.path))}
+                                  aria-expanded={mobileType === (child.path ?? child.label)}
+                                  tabIndex={child.path ? undefined : -1}
+                                  onClick={() => setMobileType((v) => (v === (child.path ?? child.label) ? null : child.path ?? child.label))}
                                 >
-                                  <ChevronIcon open={mobileType === child.path} />
+                                  <ChevronIcon open={mobileType === (child.path ?? child.label)} />
                                 </button>
                               </div>
-                              {mobileType === child.path && (
+                              {mobileType === (child.path ?? child.label) && (
                                 <div className="mobile-nav-types">
                                   {child.types.map((t) => (
                                     <Link key={t.label} to={t.to} className="mobile-nav-link" onClick={closeMobile}>{t.label}</Link>

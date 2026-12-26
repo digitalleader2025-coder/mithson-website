@@ -300,27 +300,6 @@
   color: #0a5fd0;
 }
 
-.related-all {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  font-weight: 600;
-  color: var(--color-navy-base);
-}
-
-.related-all:hover {
-  color: var(--color-blue-accent);
-}
-
-.related-all span {
-  transition: transform var(--duration-base);
-}
-
-.related-all:hover span {
-  transform: translateX(4px);
-}
-
 .related-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -349,6 +328,7 @@
 /* every product photo tile is white, as agreed */
 .related-card-photo {
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr); /* the picture shrinks to fit, never cropped */
   place-items: center;
   aspect-ratio: 4 / 3;
   overflow: hidden;
@@ -421,21 +401,30 @@
 @media (prefers-reduced-motion: reduce) {
   .related-card,
   .related-card-photo img,
-  .related-card-go i,
-  .related-all span {
+  .related-card-go i {
     transition: none;
   }
 }
 
-@media (max-width: 1100px) {
+/* laptops and landscape tablets keep the four cards in one row */
+@media (min-width: 900px) and (max-width: 1100px) {
+  .related-grid { gap: var(--space-3); }
+  .related-card-body { padding: var(--space-4); }
+}
+
+@media (max-width: 899px) {
   .related-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
   }
+  .related-head { margin-bottom: var(--space-5); }
+  .related-card-photo { aspect-ratio: 16 / 10; }
 }
 
 @media (max-width: 560px) {
   .related-grid {
     grid-template-columns: 1fr;
+    gap: var(--space-3);
   }
   .related-card {
     flex-direction: row;
@@ -446,8 +435,16 @@
     aspect-ratio: 1;
   }
   .related-card-body {
-    padding: var(--space-4);
+    gap: 2px;
+    padding: var(--space-3) var(--space-4);
   }
+  .related-card-tagline {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+  .related-card-go { margin-top: 2px; }
   .related-card-accent {
     left: 0;
     top: var(--space-4);

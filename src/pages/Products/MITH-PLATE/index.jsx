@@ -1,29 +1,33 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { RelatedProducts } from '../../../shared/components/ProductPage';
-import { products, getProductBySlug } from '../../../content/products';
+import { getProductBySlug } from '../../../content/products';
 import {
-  applications,
-  applicationsNote,
   characteristics,
   closing,
   conditions,
   developmentSteps,
-  envelope,
   faqs,
   fittingCare,
   heroStats,
   materials,
   mithPlateHero,
   overview,
-  performance,
   specNote,
   validation,
 } from '../../../content/mithPlate';
 import mithPlateImage from './assets/mith-plate.webp';
 import './MithPlate.css';
 import PlateModel from './PlateModel';
+import PlateStage from './PlateStage';
+import usePageMeta from '../../../shared/hooks/usePageMeta';
+import { brochureLink } from '../../../content/brochureRequest';
+import { ProductViewer, ProductScreen, OrderBand } from '../../../shared/components/ProductShowcase';
+import banner from '../../../shared/components/ProductShowcase/banners/mith-plate.webp';
+import imgCarbon from './assets/materials/carbon-ptfe.webp';
+import imgPeek from './assets/materials/glass-peek.webp';
+import imgNylon from './assets/materials/nylon.webp';
+import './MithPlateScreens.css';
 
 const product = getProductBySlug('mith-plate');
 const EASE = [0.22, 1, 0.36, 1];
@@ -141,15 +145,6 @@ export function Hero({ visual }) {
               <span>Component dimensions developed around customer requirements and drawings.</span>
             </div>
           </div>
-          <span className="mp-envelope-title">Envelope</span>
-          <ul>
-            {envelope.map((e) => (
-              <li key={e.label}>
-                <span className="mp-icon mp-icon--sm"><Icon name={e.icon} size={18} /></span>
-                <div><strong>{e.value}</strong><span>{e.label}{e.note ? `, ${e.note}` : ''}</span></div>
-              </li>
-            ))}
-          </ul>
         </motion.aside>
       </div>
 
@@ -299,180 +294,113 @@ function Steps() {
   );
 }
 
-export default function MITHPLATEPage() {
-  useEffect(() => {
-    document.title = `${product.name} | Mithson Sealing Solutions`;
-    return () => { document.title = 'Mithson Sealing Solutions'; };
-  }, []);
+/* New short page. The helpers above stay because the Preview page still imports them. */
+const BROCHURE = brochureLink('MITH PLATE');
+const items = [{
+  code: 'MSS-MP-01',
+  name: 'MITH PLATE valve plate',
+  short: 'MITH PLATE',
+  image: mithPlateImage,
+  line: 'A precision-engineered polymer valve plate for reciprocating compressors, and an alternative to conventional metallic plates.',
+  points: ['Reduced moving mass compared with many metallic plates', 'Low coefficient of friction in suitable grades', 'Impact and vibration damping', 'Manufactured to customer drawings and valve design'],
+  specs: [['Materials', 'Carbon PTFE, Glass Filled PEEK, Nylon']],
+}];
+const MATERIAL_IMAGES = { 'carbon-ptfe': imgCarbon, 'glass-peek': imgPeek, nylon: imgNylon };
+// Screen 2: engineering wording asked for in December 2026. The title is the user's own.
+const POINTS = [
+  ['feather', 'Reduced moving mass', 'Lower plate inertia supports faster opening and closing response.'],
+  ['shield', 'Reduced impact loading', 'Lower contact stress helps limit wear on the valve seat and guard.'],
+  ['wave', 'Vibration damping', 'Polymer damping helps attenuate impact energy and valve noise.'],
+  ['slide', 'Low coefficient of friction', 'Reduced sliding resistance in suitable material grades.'],
+  ['seal', 'Sealing integrity', 'A precision-machined sealing face conforms closely to the valve seat.'],
+  ['drawing', 'Application-specific geometry', 'Manufactured to customer drawings, dimensions and valve design.'],
+];
 
+const KEY_FEATURES = [
+  ['feather', 'Reduced moving mass', 'Lower density than conventional metals.'],
+  ['slide', 'Low coefficient of friction', 'In suitable material grades.'],
+  ['wave', 'Sealing and damping', 'Dependent on grade and application.'],
+  ['drawing', 'Application-specific geometry', 'Dimensions to customer drawing.'],
+];
+
+function Features() {
   return (
-    <div className="page-wrapper mp-page">
-      <Hero visual={<PlateModel />} />
+    <>
+      <p className="mq-k">Key features</p>
+      <ul className="mq-avail">
+        {KEY_FEATURES.map(([icon, title, text]) => (
+          <li key={title}><span><Icon name={icon} size={18} /></span><div><strong>{title}</strong><em>{text}</em></div></li>
+        ))}
+      </ul>
+    </>
+  );
+}
 
-      {/* 01 Overview */}
-      <section className="section mp-section" id="mp-overview">
-        <div className="container mp-split">
+function Overview() {
+  return (
+    <ProductScreen label="Product overview" title="High-Performance Polymer Valve Plates for Reciprocating Compressors">
+      <div className="mq-lead">
+        <p>Suction and discharge valve plates in reciprocating compressors operate under cyclic loading, differential pressure, repeated impact and thermal exposure. MITH PLATE is a precision-engineered polymer valve plate designed for this duty as an alternative to conventional metallic plates.</p>
+        <p>The lower density of polymer reduces moving mass and inertia, which supports faster valve response. The material grade is selected against gas composition, operating temperature, differential pressure and cycle frequency to maintain dimensional stability in service.</p>
+      </div>
+      <div className="mq">
+        <ul className="mq-points">
+          {POINTS.map(([icon, title, text]) => <li key={title}><Icon name={icon} size={26} /><div><strong>{title}</strong><p>{text}</p></div></li>)}
+        </ul>
+        <aside className="mq-side">
+          <h3>Applications</h3>
+          <p>Industrial reciprocating, gas and process gas compressors, supplied as components for new valve assemblies or as replacement plates for existing valves.</p>
+          <p className="mq-ask">Submit a valve drawing or sample plate for material and dimensional evaluation.</p>
           <div>
-            <Head number="01" label="Product overview" title="Designed for the heart of reciprocating compressors" />
-            {overview.map((p) => <Reveal as="p" key={p} className="mp-text">{p}</Reveal>)}
+            <Link to={APPLICATION_DATA} className="btn btn-primary">Request a Quote</Link>
+            <Link to={BROCHURE} className="btn btn-outline">Request Brochure</Link>
           </div>
+        </aside>
+      </div>
+    </ProductScreen>
+  );
+}
+
+function Materials() {
+  const [open, setOpen] = useState(0);
+  const m = materials[open];
+  const note = m.warning || m.reference?.trim();
+  return (
+    <ProductScreen tint label="Available materials" title="Material Selection for Compressor Valve Plates" sub="Each polymer offers a different balance of mechanical strength, stiffness, friction, wear resistance and thermal capability.">
+      <div className="mq3">
+        <ul className="mq3-tabs" role="tablist">
+          {materials.map((x, i) => (
+            <li key={x.key} className={`mu2-card${open === i ? ' is-open' : ''}`} onMouseEnter={() => setOpen(i)}>
+              <button type="button" role="tab" aria-selected={open === i} onClick={() => setOpen(i)}>
+                <img src={MATERIAL_IMAGES[x.key]} alt="" loading="lazy" />
+                <span><strong>{x.name}</strong><em>{x.short}</em></span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <article className="mu2-card mq3-panel" key={m.key}>
+          <img src={MATERIAL_IMAGES[m.key]} alt={`MITH PLATE in ${m.name}`} />
           <div>
-            <Reveal as="h3" className="mp-subhead">Key product characteristics</Reveal>
-            <ul className="mp-checks">
-              {characteristics.map((c, i) => (
-                <Reveal as="li" key={c} delay={i * 0.05}><span><Icon name="check" size={14} /></span>{c}</Reveal>
-              ))}
-            </ul>
+            <h3>{m.name}</h3>
+            <p>{m.intro}</p>
+            <ul className="mq3-points">{m.points.map((t) => <li key={t}>{t}</li>)}</ul>
+            {note && <p className="mq3-note">{note}</p>}
           </div>
-        </div>
-      </section>
+        </article>
+      </div>
+      <p className="mu2-note">Final grade, dimensions and operating limits are confirmed by Mithson against the compressor design.</p>
+    </ProductScreen>
+  );
+}
 
-      {/* 02 Materials */}
-      <section className="section mp-section mp-tint" id="mp-materials">
-        <div className="container">
-          <Head
-            number="02"
-            label="Available materials"
-            title="Select the material for your compressor"
-            intro="Different polymer materials provide different combinations of strength, stiffness, friction, wear resistance and temperature capability."
-          />
-          <MaterialPicker />
-        </div>
-      </section>
-
-      {/* 03 Operating conditions */}
-      <section className="section mp-section" id="mp-conditions">
-        <div className="container">
-          <Head
-            number="03"
-            label="Operating conditions"
-            title="Understand the conditions before selecting"
-            intro="MITH PLATE selection should be based on the complete compressor operating environment."
-          />
-          <div className="mp-grid mp-grid--3">
-            {conditions.map((c, i) => (
-              <Reveal key={c.title} delay={(i % 3) * 0.07} className="mp-card">
-                <span className="mp-icon"><Icon name={c.icon} /></span>
-                <h3>{c.title}</h3>
-                <p>{c.text}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 04 Performance */}
-      <section className="mp-dark" id="mp-performance">
-        <div className="container">
-          <Head number="04" label="Performance considerations" title="Engineering characteristics that matter" light
-            intro="Actual performance always depends on component design, material grade and operating frequency." />
-          <div className="mp-perf">
-            {performance.map((p, i) => (
-              <Reveal key={p.title} delay={i * 0.07} className="mp-perf-item">
-                <span className="mp-icon mp-icon--dark"><Icon name={p.icon} /></span>
-                <h3>{p.title}</h3>
-                <p>{p.text}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 05 Specifications */}
-      <section className="section mp-section" id="mp-specs">
-        <div className="container mp-split">
-          <div>
-            <Head number="05" label="Product specifications" title="Published operating information"
-              intro="Mithson's product information currently presents the following indicative operating envelope." />
-            <Reveal className="mp-spec-table">
-              {envelope.map((e) => (
-                <div key={e.label}>
-                  <dt>{e.label}</dt>
-                  <dd>{e.value}{e.note ? <em>, {e.note}</em> : null}</dd>
-                </div>
-              ))}
-              <div>
-                <dt>Material options</dt>
-                <dd className="mp-spec-mats">{materials.map((m) => <span key={m.key}>{m.name}</span>)}</dd>
-              </div>
-            </Reveal>
-            <Reveal as="p" className="mp-warn"><Icon name="alert" size={18} /> {specNote}</Reveal>
-          </div>
-          <div>
-            <Reveal as="h3" className="mp-subhead">Final suitability depends on</Reveal>
-            <ol className="mp-numbered">
-              {validation.map((v, i) => (
-                <Reveal as="li" key={v} delay={i * 0.05}><span>{i + 1}</span>{v}</Reveal>
-              ))}
-            </ol>
-            <Reveal>
-              <Link to={APPLICATION_DATA} className="btn btn-navy mp-inline-btn">Request technical information <Arrow /></Link>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* 06 Applications */}
-      <section className="section mp-section mp-tint" id="mp-applications">
-        <div className="container mp-apps-grid">
-          <div>
-            <Head number="06" label="Applications" title="Designed for reciprocating compressor requirements" />
-            <div className="mp-apps">
-              {applications.map((a, i) => (
-                <Reveal key={a.title} delay={i * 0.06} className="mp-app">
-                  <span className="mp-icon mp-icon--sm"><Icon name={a.icon} size={18} /></span>
-                  {a.title}
-                </Reveal>
-              ))}
-            </div>
-            <Reveal as="p" className="mp-note">{applicationsNote}</Reveal>
-          </div>
-          <Reveal className="mp-aside" delay={0.1}>
-            <h3>At every valve overhaul</h3>
-            <ul className="mp-checks">
-              {fittingCare.map((f) => <li key={f}><span><Icon name="check" size={14} /></span>{f}</li>)}
-            </ul>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 07 Development */}
-      <section className="section mp-section" id="mp-development">
-        <div className="container">
-          <Head number="07" label="Development & manufacturing" title="From material selection to finished component"
-            intro="Every valve plate must meet the dimensional and material requirements of its intended valve assembly." />
-          <Steps />
-        </div>
-      </section>
-
-      {/* 08 FAQ */}
-      <section className="section mp-section mp-tint" id="mp-faq">
-        <div className="container mp-split mp-split--narrow">
-          <Head number="08" label="FAQ" title="Frequently asked questions"
-            intro="General guidance only. Mithson engineers confirm the right product and metric for each application." />
-          <Faqs />
-        </div>
-      </section>
-
-      {/* 09 CTA */}
-      <section className="mp-cta" id="mp-contact">
-        <div className="container mp-cta-grid">
-          <div>
-            <span className="mp-label mp-label--dark">09 — Specify your MITH PLATE</span>
-            <h2>Let&apos;s evaluate your compressor application</h2>
-            {closing.map((p) => <p key={p}>{p}</p>)}
-            <p className="mp-cta-contact">
-              Contact Mithson: <a href="mailto:sales@mithson.com">sales@mithson.com</a>
-            </p>
-          </div>
-          <div className="mp-cta-actions">
-            <Link to={APPLICATION_DATA} className="btn btn-white">Send compressor data <Arrow /></Link>
-            <Link to={CONTACT} className="btn mp-btn-ghost">Request technical review <Arrow /></Link>
-          </div>
-        </div>
-      </section>
-
-      <RelatedProducts currentSlug={product.slug} products={products} />
+export default function MITHPLATEPage() {
+  usePageMeta('MITH PLATE', mithPlateHero.lead.slice(0, 155));
+  return (
+    <div className="page-wrapper mp-page mu-page mu2">
+      <ProductViewer kicker="Polymer valve plates" title="MITH PLATE" banner={banner} items={items} brochure={BROCHURE} renderPhoto={(item, bg) => <PlateStage bg={bg} />} panelExtra={<Features />} />
+      <Overview />
+      <Materials />
+      <OrderBand brochure={BROCHURE} />
     </div>
   );
 }

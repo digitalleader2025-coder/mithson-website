@@ -28,19 +28,6 @@ const VIEWS = [
 const cardImage = (product) =>
   product.carouselImage ?? (Array.isArray(product.image) ? product.image[0] : product.image);
 
-function CompareCell({ spec }) {
-  if (!spec) return <span className="compare-missing">Ask our engineers</span>;
-  return (
-    <>
-      <strong>{spec.value}</strong>
-      <span className="compare-context">
-        {spec.origin === 'mithson' ? 'Mithson' : 'Typical'}
-        {spec.scope ? `: ${spec.scope}` : ''}
-      </span>
-    </>
-  );
-}
-
 function CompareTable({ items }) {
   return (
     <div className="compare-wrap" tabIndex={0} role="region" aria-label="Product comparison table">
@@ -48,14 +35,12 @@ function CompareTable({ items }) {
         <thead>
           <tr>
             <th scope="col">Product</th>
-            <th scope="col">Temperature</th>
-            <th scope="col">Pressure or load</th>
             <th scope="col">Materials</th>
           </tr>
         </thead>
         <tbody>
           {items.map((product) => {
-            const { temperature, pressure, materials } = getProductSummary(product);
+            const { materials } = getProductSummary(product);
             return (
               <tr key={product.id}>
                 <th scope="row">
@@ -64,14 +49,6 @@ function CompareTable({ items }) {
                     <span>{product.name}</span>
                   </Link>
                 </th>
-                {product.custom ? (
-                  <td colSpan={2}><span className="compare-missing">Set by your design and material</span></td>
-                ) : (
-                  <>
-                    <td><CompareCell spec={temperature} /></td>
-                    <td><CompareCell spec={pressure} /></td>
-                  </>
-                )}
                 <td>{materials.join(', ')}</td>
               </tr>
             );
@@ -196,11 +173,6 @@ export default function ProductsPage() {
             <CompareTable items={visible} />
           )}
 
-          <p className="product-legend">
-            <strong>Mithson</strong> figures come from Mithson product data. <strong>Typical</strong> figures are
-            common industry values for this type of product, not guaranteed Mithson ratings. Confirm your application
-            with our engineers.
-          </p>
         </div>
       </section>
 
@@ -210,10 +182,10 @@ export default function ProductsPage() {
           <div className="glass-card products-cta-card">
             <div>
               <h2 className="section-title" style={{ fontSize: 'var(--text-3xl)' }}>
-                Can't find what you need?
+                Application-specific requirement?
               </h2>
               <p className="section-subtitle">
-                Our engineering team designs custom polymer solutions for unique requirements.
+                Mithson engineers design custom polymer components for non-standard operating conditions.
               </p>
             </div>
             <Link to="/connect-with-us" className="btn btn-navy" id="products-cta-contact">

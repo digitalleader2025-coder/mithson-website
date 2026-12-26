@@ -15,11 +15,11 @@ export const hsseFacts = [
 ];
 
 export const qualityApproach = [
-  { icon: 'search', title: 'Application Understanding', text: 'We review customer drawings, specifications, operating conditions and application requirements to understand the purpose and expected performance of each component.' },
-  { icon: 'layers', title: 'Material Selection', text: "We consider the material's mechanical, thermal and chemical properties when selecting polymers, thermoplastics and elastomers. The selection is based on the intended application and specified operating conditions." },
-  { icon: 'cube', title: 'Engineering and Product Development', text: 'Product design and development focus on dimensional requirements, material behaviour, component geometry and functional suitability. Prototypes and samples can be evaluated against agreed specifications before production approval.' },
-  { icon: 'gear', title: 'Manufacturing Process Control', text: 'Manufacturing activities are monitored to maintain consistency with approved drawings, material specifications and process requirements. Appropriate inspection stages help identify deviations during production.' },
-  { icon: 'shield', title: 'Inspection and Customer Support', text: 'Finished components are checked against applicable requirements before dispatch. Customer feedback and post-delivery support contribute to corrective action and ongoing improvement.' },
+  { icon: 'search', title: 'Application Understanding', text: 'We review customer drawings, specifications, operating conditions and application requirements to understand the purpose and expected performance of each component.', points: ['Customer drawings and specifications', 'Operating conditions and media', 'Functional and performance requirements'] },
+  { icon: 'layers', title: 'Material Selection', text: "We consider the material's mechanical, thermal and chemical properties when selecting polymers, thermoplastics and elastomers. The selection is based on the intended application and specified operating conditions.", points: ['Polymers, thermoplastics and elastomers', 'Mechanical, thermal and chemical properties', 'Matched to your application'] },
+  { icon: 'cube', title: 'Engineering and Product Development', text: 'Product design and development focus on dimensional requirements, material behaviour, component geometry and functional suitability. Prototypes and samples can be evaluated against agreed specifications before production approval.', points: ['Dimensions, geometry and material behaviour', 'Prototypes and samples where needed', 'Checked against agreed specifications'] },
+  { icon: 'gear', title: 'Manufacturing Process Control', text: 'Manufacturing activities are monitored to maintain consistency with approved drawings, material specifications and process requirements. Appropriate inspection stages help identify deviations during production.', points: ['Made to approved drawings', 'Material and process requirements followed', 'Inspection stages during production'] },
+  { icon: 'shield', title: 'Inspection and Customer Support', text: 'Finished components are checked against applicable requirements before dispatch. Customer feedback and post-delivery support contribute to corrective action and ongoing improvement.', points: ['Finished parts checked before dispatch', 'Support after delivery', 'Your feedback leads to improvement'] },
 ];
 
 export const isoText = [
@@ -89,6 +89,21 @@ export const safety = [
   { icon: 'helmet', title: 'Personal Protective Equipment', text: 'Personal protective equipment is selected according to the hazards associated with each task. Depending on the activity, this may include safety footwear, eye protection, gloves, hearing protection or other task-specific equipment.' },
   { icon: 'people', title: 'Employee Awareness and Safe Working Practices', text: 'Safety awareness helps employees recognise workplace hazards, follow established procedures and report unsafe conditions.' },
   { icon: 'siren', title: 'Emergency Preparedness', text: "Emergency arrangements should be appropriate to the facility's identified risks, such as emergency contacts, evacuation arrangements, first-aid resources and emergency response procedures." },
+];
+
+// The short versions shown on the page today
+export const environmentShort = [
+  { icon: 'recycle', title: 'Scrap Reduction and Material Efficiency', text: 'Production planning and process control reduce material waste.' },
+  { icon: 'leaf', title: 'Sustainable Agriculture Practices', text: 'Part of our sustainability initiatives, beyond manufacturing.' },
+  { icon: 'cloud', title: 'Scope 1, 2 and 3 Emissions', text: 'Reducing our carbon footprint: direct emissions, purchased energy and our supply chain.' },
+];
+
+export const safetyShort = [
+  { icon: 'alert', title: 'Risk awareness', text: 'Early hazard identification.' },
+  { icon: 'gear', title: 'Machine safety', text: 'Safeguards and trained operators.' },
+  { icon: 'helmet', title: 'Protective equipment', text: 'Selected by task risk.' },
+  { icon: 'people', title: 'Safe working', text: 'Procedure compliance and hazard reporting.' },
+  { icon: 'siren', title: 'Emergency readiness', text: 'Response plans, contacts and first aid.' },
 ];
 
 export const applicationFactors = [

@@ -23,7 +23,7 @@ const getDecadesText = (foundedYear = company?.founded || 1996, inWords = true) 
   return `${countText} ${decades === 1 ? 'decade' : 'decades'}`;
 };
 
-const journeyData = [
+export const journeyData = [
   {
     year: "1996",
     title: "Fluoro Carbon Seals",

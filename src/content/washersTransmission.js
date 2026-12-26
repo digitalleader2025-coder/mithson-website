@@ -28,9 +28,9 @@ export const heroTags = [
 ];
 
 export const heroChips = [
-  { icon: 'thermo', title: 'Up to 250°C', text: 'Continuous, for the PEEK thrust washer' },
+  { icon: 'thermo', title: 'PEEK strength', text: 'For demanding transmission duty' },
   { icon: 'flask', title: 'Carbon-filled PEEK', text: 'High-performance thermoplastic' },
-  { icon: 'layers', title: 'Three product types', text: 'Thrust, split-lock and PTFE seals' },
+  { icon: 'layers', title: 'Two product types', text: 'Thrust, split-lock and PTFE seals' },
   { icon: 'drawing', title: 'Made to drawing', text: 'Dimensions, thickness and geometry' },
 ];
 
@@ -38,8 +38,6 @@ export const heroSpecs = [
   ['Product category', 'Transmission washers'],
   ['Primary material', 'Carbon-filled PEEK'],
   ['Material family', 'High-performance thermoplastic'],
-  ['Continuous temperature', 'Up to 250°C, as specified for the PEEK thrust washer'],
-  ['Pressure rating', 'Application-dependent; confirmed by our engineering team'],
   ['Surface characteristics', 'Low friction and high wear resistance'],
   ['Product types', 'PEEK thrust washer, PEEK split-lock washer, PTFE transmission seals'],
   ['Manufacturing', 'Precision machining and application-specific manufacturing'],
@@ -72,7 +70,7 @@ export const products = [
     name: 'PEEK Thrust Washer',
     short: 'Thrust Washer',
     subtitle: 'Precision axial load support and low-friction wear protection',
-    job: 'Carries axial load between rotating and still parts',
+    job: 'Supports axial load between rotating and stationary parts',
     spec: 'PEEK-Thrust Washer',
     photo: 'thrust',
     detail: 'product1',
@@ -105,7 +103,7 @@ export const products = [
     name: 'PEEK Split-Lock Washer',
     short: 'Split-Lock Washer',
     subtitle: 'Polymer locking support for specialised mechanical assemblies',
-    job: 'A polymer locking interface for special joints',
+    job: 'Polymer locking interface for specialised joints',
     spec: 'PEEK-Split Lock Washer',
     photo: 'split',
     detail: 'split',
@@ -122,28 +120,6 @@ export const products = [
     ],
     uses: 'Automotive transmission assemblies, specialised mechanical fastening systems, equipment exposed to elevated temperatures, industrial machinery and polymer-based fastening interfaces.',
     asks: ['Bolt or shaft size', 'Inner diameter', 'Outer diameter', 'Thickness', 'Clamping force', 'Operating temperature', 'Vibration conditions'],
-  },
-  {
-    key: 'seals',
-    number: '03',
-    name: 'PTFE Transmission Seals',
-    short: 'PTFE Seals',
-    subtitle: 'Low-friction sealing for transmission applications',
-    job: 'Holds the fluid, with very little drag',
-    spec: null,
-    photo: 'seals',
-    detail: 'seals',
-    text: 'The transmission range also includes PTFE-based sealing components for applications needing fluid retention, controlled leakage and reduced sliding friction. PTFE is widely used in sealing because of its low coefficient of friction, chemical resistance and broad operating-temperature capability. Depending on the design, a transmission seal can be configured for a dynamic or a static interface.',
-    points: [
-      'Low-friction sealing surface',
-      'Excellent chemical resistance',
-      'Good wear characteristics with a suitable design',
-      'Low moisture absorption',
-      'Precision-engineered sealing geometry',
-      'Application-specific material selection',
-    ],
-    uses: 'Automotive transmission systems, rotating shaft interfaces, hydraulic and lubrication circuits, and specialised mechanical assemblies.',
-    asks: ['Shaft diameter', 'Housing bore', 'Groove dimensions', 'Dynamic or static duty', 'Fluid', 'Operating temperature', 'Surface finish'],
   },
 ];
 
@@ -197,7 +173,7 @@ export const worksWith =
 
 // 05 - engineering parameters
 export const parameters = [
-  { icon: 'thermo', title: 'Temperature resistance', text: 'The PEEK thrust washer is specified for continuous operation up to 250°C. Actual limits depend on the PEEK formulation, mechanical loading, exposure duration and the application environment.', value: 'Up to 250°C continuous' },
+  { icon: 'thermo', title: 'Temperature resistance', text: 'PEEK is a high-temperature thermoplastic. Actual limits depend on the PEEK formulation, mechanical loading, exposure duration and the application environment.', value: 'Grade dependent' },
   { icon: 'gauge', title: 'Pressure and load capacity', text: 'Performance depends on contact pressure, axial load distribution, contact area and material grade. We do not publish one universal pressure rating without validated test data for your geometry.', value: 'Calculated for your geometry' },
   { icon: 'speed', title: 'PV performance', text: 'PV means pressure multiplied by velocity. A washer running at high pressure and high sliding speed generates more frictional heat. Material grade, lubrication, counterface finish and cooling all change what is permissible.', value: 'Grade and condition dependent' },
   { icon: 'shield', title: 'Wear resistance', text: 'Carbon-reinforced PEEK can give improved stiffness and wear performance in suitable sliding applications. Actual wear rates have to be established under representative testing conditions.', value: 'Established by testing' },
@@ -206,7 +182,7 @@ export const parameters = [
 ];
 
 export const parametersNote =
-  'Mithson publishes the 250°C continuous figure because it belongs to the featured thrust washer. Pressure limits, PV limits, wear rates, friction coefficients and load capacity are not published as general numbers, because they depend on the geometry and the conditions your washer actually runs in.';
+  'Limits depend on the design and the application, so they are confirmed for each part.';
 
 // 06 - applications
 export const applications = [
@@ -297,7 +273,7 @@ export const customAsks = [
 export const faqs = [
   { q: 'What is a PEEK thrust washer?', a: 'A high-performance polymer component used at an axial load-bearing interface. It reduces friction and wear between selected mechanical components.' },
   { q: 'What is the advantage of carbon-filled PEEK over standard PEEK?', a: 'Carbon reinforcement generally improves stiffness, creep resistance and thermal conductivity, and can improve wear performance in suitable applications.' },
-  { q: 'Can PEEK washers withstand high temperatures?', a: 'Yes. PEEK is a high-temperature engineering thermoplastic, and the featured Mithson thrust washer is specified for continuous operation up to 250°C. Actual suitability depends on the grade, the load and the operating conditions.' },
+  { q: 'Can PEEK washers withstand high temperatures?', a: 'Yes. PEEK is a high-temperature engineering thermoplastic. Actual suitability depends on the grade, the load and the operating conditions.' },
   { q: 'Where are PEEK thrust washers used?', a: 'In automotive transmissions, gearboxes, planetary gear systems, pumps, compressors and other suitable rotating machinery.' },
   { q: 'What is the purpose of a split-lock washer?', a: 'It provides a spring-like fastening interface that can help resist loosening in compatible joint designs.' },
   { q: 'Are PEEK washers better than metal washers?', a: 'Not universally. PEEK can offer advantages in friction, weight, corrosion resistance and specialised thermal environments. Metal washers may be the better answer for other load, stiffness and cost requirements.' },

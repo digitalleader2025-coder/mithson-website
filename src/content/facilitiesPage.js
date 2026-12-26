@@ -46,21 +46,18 @@ export const locations = [
 ];
 
 export const capabilityCards = [
-  { icon: 'cube', title: 'Polymer Component Manufacturing', path: '/capabilities/manufacturing', image: 'manufacturing', text: 'Development and manufacture of polymer-based sealing components for valves, pumps, compressors, hydraulic systems and other industrial equipment.' },
-  { icon: 'layers', title: 'Material Expertise', path: '/capabilities/materials', image: 'materials', text: 'Material selection depends on the intended application, operating environment and customer requirements.', chips: ['PTFE', 'RTFE', 'Modified PTFE', 'PEEK', 'PFA', 'FEP', 'Nylon', 'FKM', 'HNBR', 'FFKM', 'EPDM', 'POM'] },
-  { icon: 'chart', title: 'Engineering and Simulation', path: '/capabilities/engineering-simulation', image: 'engineering-simulation', text: 'Engineering activities support the evaluation of product geometry, material behaviour and application requirements during product development.' },
-  { icon: 'ruler', title: 'Prototyping and Samples', path: '/capabilities/prototyping-samples', image: 'seals', text: 'Prototype and sample development supports design evaluation and customer review before proceeding with approved production requirements.' },
-  { icon: 'flask', title: 'In-House Testing', path: '/capabilities/in-house-testing', image: 'records', text: 'Testing and verification activities support product evaluation against applicable specifications and agreed requirements. The specific tests performed depend on the product and its application.' },
-  { icon: 'headset', title: 'Customer Support', path: '/capabilities/customer-support', image: 'capabilities-overview', text: 'Technical and customer support helps coordinate product requirements, application information, documentation and post-delivery communication.' },
+  { icon: 'chart', title: 'Engineering and Simulation', path: '/capabilities/engineering-simulation', image: 'simulation', text: 'Engineering activities support the evaluation of product geometry, material behaviour and application requirements during product development.' },
+  { icon: 'flask', title: 'In-House Testing', path: '/capabilities/in-house-testing', image: 'testing', text: 'Testing and verification activities support product evaluation against applicable specifications and agreed requirements. The specific tests performed depend on the product and its application.' },
+  { icon: 'headset', title: 'Customer Support', path: '/capabilities/customer-support', image: 'support', text: 'Technical and customer support helps coordinate product requirements, application information, documentation and post-delivery communication.' },
 ];
 
 export const facilityIndustries = [
-  { title: 'Oil & Gas', image: 'Oil & Gas', icon: 'rig', path: '/oil-gas-seal', text: 'Sealing components for wellhead equipment, valves, downhole applications and other demanding oil and gas systems.' },
-  { title: 'Automotive', image: 'Automotive', icon: 'car', path: '/industries/automotive', text: 'Polymer components and sealing solutions for relevant automotive systems and applications.' },
-  { title: 'Life Sciences', image: 'Life Science', icon: 'flask', path: '/industries/life-science', text: 'Specialised polymer components for applications where material properties and operating requirements must be carefully considered.' },
-  { title: 'Mining', image: 'Mining', icon: 'truck', path: '/industries/mining', text: 'Sealing solutions for equipment operating in demanding industrial and material-handling environments.' },
-  { title: 'Semiconductor', image: 'Semiconductor', icon: 'chip', path: '/industries/semiconductor', text: 'Polymer components for applications where material selection, cleanliness and chemical compatibility may be important.' },
-  { title: 'Aerospace & Robotics', image: 'Aerospace', icon: 'plane', path: '/industries/aerospace', text: 'Engineered polymer components for specialised applications requiring appropriate material and dimensional characteristics.' },
+  { title: 'Oil & Gas', image: 'Oil & Gas', icon: 'rig', text: 'Sealing components for wellhead equipment, valves, downhole applications and other demanding oil and gas systems.' },
+  { title: 'Automotive', image: 'Automotive', icon: 'car', text: 'Polymer components and sealing solutions for relevant automotive systems and applications.' },
+  { title: 'Life Sciences', image: 'Life Science', icon: 'flask', text: 'Specialised polymer components for applications where material properties and operating requirements must be carefully considered.' },
+  { title: 'Mining', image: 'Mining', icon: 'truck', text: 'Sealing solutions for equipment operating in demanding industrial and material-handling environments.' },
+  { title: 'Semiconductor', image: 'Semiconductor', icon: 'chip', text: 'Polymer components for applications where material selection, cleanliness and chemical compatibility may be important.' },
+  { title: 'Aerospace & Robotics', image: 'Aerospace', icon: 'plane', text: 'Engineered polymer components for specialised applications requiring appropriate material and dimensional characteristics.' },
 ];
 
 export const facilityMaterials = [

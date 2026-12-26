@@ -1,0 +1,56 @@
+/* Seals - Hydraulic: screens 2 and 3 */
+.hy-fig { margin: 0; padding: 12px; text-align: center; }
+.hy-fig img { display: block; max-width: 100%; height: auto; max-height: clamp(280px, calc(100svh - 420px), 500px); margin: 0 auto; }
+.hy-fig figcaption { margin-top: 6px; font-size: 0.7rem; color: #6b7a93; }
+.mu2 .mu2-screen ol.hy-parts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+.hy-parts li { padding: 10px 12px; border-top: 4px solid #42a4ff; }
+.mu2 .mu2-screen .hy-parts h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 0.95rem; }
+.hy-parts b { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #0336a3; color: #fff; font-size: 0.76rem; }
+.mu2 .mu2-screen .hy-parts p { margin: 0 0 4px; font-size: 0.8rem; line-height: 1.4; }
+.hy-parts span { display: block; font: 700 0.66rem var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: #0a6cff; }
+
+.hy-grid { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); gap: 14px; align-items: start; }
+.hy-grid > .hy-side { align-self: stretch; }
+.mu2 .mu2-screen ul.hy-rows { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.hy-rows .acc-head img { width: 72px; height: 46px; }
+.hy-rows .is-open .acc-head img { width: 108px; height: 76px; }
+
+.hy-side { display: grid; gap: 10px; align-content: stretch; }
+.hy-box { display: flex; flex-direction: column; justify-content: center; padding: 12px 18px; }
+.mu2 .mu2-screen .hy-box h3 { margin: 0 0 4px; font-size: 1rem; }
+.mu2 .mu2-screen .hy-pu { margin: 0 0 8px; font-size: 0.84rem; line-height: 1.5; }
+.hy-box dl { margin: 0; }
+.hy-box dl > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 10px; padding: 6px 0; border-top: 1px solid #e3eefb; font-size: 0.8rem; line-height: 1.4; }
+.hy-box dt { font-weight: 700; color: var(--color-navy-base); }
+.hy-box dd { margin: 0; color: var(--color-text-2); }
+
+.hy-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 10px; padding: 10px 20px; border: 1px solid #cfe4fb; border-radius: 16px; background: #fff; }
+.hy-strip > div { flex: 1 1 360px; }
+.mu2 .mu2-screen .hy-strip h3, .mu2 .mu2-screen .hy-strip p { margin: 0; }
+.mu2 .mu2-screen .hy-strip p { font-size: 0.82rem; }
+.mu2 .mu2-screen .hy-note { margin-top: 3px; font-size: 0.7rem; color: #6b7a93; }
+
+@media (max-width: 1100px) {
+  .hy-box dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .hy-rows .is-open .acc-head img { width: 96px; height: 80px; }
+}
+/* tablet portrait and phone: the seal rows come first */
+@media (max-width: 899px) {
+  .hy-grid { grid-template-columns: minmax(0, 1fr); }
+  .hy-grid > .hy-rows { order: -1; }
+  .hy-side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mu2 .mu2-screen ol.hy-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hy-parts li:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .mu2 .mu2-screen ol.hy-parts, .hy-side { grid-template-columns: minmax(0, 1fr); }
+  .hy-rows .acc-head img { width: 60px; height: 50px; }
+  .hy-rows .is-open .acc-head img { width: 76px; height: 70px; }
+  .hy-strip .btn { flex: 1 1 100%; justify-content: center; }
+}
+/* laptops: tighter rows so the screen fits in one view */
+@media (min-width: 1101px) {
+  .hy-rows .acc-head { padding: 5px 14px; }
+  .mu2 .mu2-screen .hy-rows .acc-title strong { font-size: 0.95rem; }
+  .hy-rows .is-open .acc-body p { padding-bottom: 8px; }
+}

@@ -1,0 +1,142 @@
+.jr { height: 540vh; background: linear-gradient(180deg, #fff, #f6f9ff); }
+.jr-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  padding: 92px 0 20px;
+}
+.jr-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(24px, 3.4vw, 56px);
+  min-height: 0;
+}
+.jr-left { display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+.jr-intro { margin-top: 8px; font-size: clamp(0.95rem, 1.2vw, 1.1rem); line-height: 1.6; color: var(--color-text-2); }
+
+/* timeline */
+.jr-steps { position: relative; list-style: none; margin: clamp(16px, 3vh, 32px) 0 0; padding: 0; }
+.jr-steps::before,
+.jr-steps::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 14px;
+  width: 8px;
+  border-radius: 8px;
+  height: calc(100% - 40px);
+  background: #dce3f1;
+}
+.jr-steps::after { height: calc((100% - 40px) * var(--line, 0)); background: var(--color-blue-accent); }
+.jr-step {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 0 0 clamp(12px, 2.6vh, 28px) 52px;
+}
+.jr-step::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid #dce3f1;
+  transition: all 0.4s;
+}
+.jr-step.done::before { background: var(--color-blue-accent); border-color: var(--color-blue-accent); }
+.jr-step.on:not(.done)::before { border-color: var(--color-blue-accent); box-shadow: 0 0 0 8px rgba(66, 164, 255, 0.16); }
+.jr-step b { display: block; font: 800 1.1rem var(--font-display); color: #6b7690; }
+.jr-step strong { display: block; margin-top: 4px; font: 700 clamp(1.05rem, 1.5vw, 1.4rem) var(--font-display); color: #6b7690; }
+.jr-step.on b, .jr-step.done b { color: var(--color-blue-accent); }
+.jr-step.on strong, .jr-step.done strong { color: var(--color-navy-base); }
+/* each year's explanation opens only when the scroll reaches it */
+.jr-text { display: grid; grid-template-rows: 0fr; font-size: 0.95rem; line-height: 1.55; color: var(--color-navy-base); transition: grid-template-rows 0.55s var(--ease-out); }
+.jr-text > span { overflow: hidden; }
+.jr-text > span::before { content: ''; display: block; height: 6px; }
+.jr-step.on .jr-text { grid-template-rows: 1fr; }
+
+/* laptop screens: keep the heading and all four years on one screen */
+@media (min-width: 901px) and (max-height: 860px) {
+  .jr:not(.jr--flat) .section-title { font-size: 2.6rem; margin-bottom: 0; }
+  .jr:not(.jr--flat) .jr-intro { font-size: 1rem; line-height: 1.5; }
+  .jr:not(.jr--flat) .jr-steps { margin-top: 20px; }
+  .jr:not(.jr--flat) .jr-step b { font-size: 1rem; }
+  .jr:not(.jr--flat) .jr-step strong { margin-top: 2px; font-size: 1.25rem; }
+  .jr:not(.jr--flat) .jr-text { font-size: 0.98rem; line-height: 1.5; }
+}
+
+@media (min-width: 901px) and (max-height: 680px) {
+  .jr:not(.jr--flat) .section-title { font-size: 2rem; }
+  .jr:not(.jr--flat) .jr-step strong { font-size: 1.05rem; }
+  .jr:not(.jr--flat) .jr-text { font-size: 0.82rem; line-height: 1.4; }
+}
+
+@media (min-width: 901px) and (max-height: 680px) {
+  .jr:not(.jr--flat) .jr-intro { display: none; }
+}
+
+/* pictures */
+.jr-stage { position: relative; min-height: 0; }
+.jr-shot {
+  position: absolute;
+  padding: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e8edf6;
+  box-shadow: 0 26px 44px -34px rgba(3, 54, 163, 0.6);
+  cursor: zoom-in;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.9);
+  transition: left 0.75s var(--ease-out), top 0.75s var(--ease-out), width 0.75s var(--ease-out),
+    height 0.75s var(--ease-out), opacity 0.5s, transform 0.75s var(--ease-out), visibility 0.5s;
+}
+.jr-shot.show { opacity: 1; visibility: visible; transform: none; }
+.jr-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.jr-caption {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  max-width: calc(100% - 20px);
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.94);
+  font: 700 0.74rem var(--font-display);
+  color: var(--color-navy-base);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* enlarged picture */
+.jr-zoom { margin: auto; width: min(92vw, 1000px); max-height: 90vh; padding: 16px; border: 0; border-radius: 20px; text-align: center; }
+.jr-zoom::backdrop { background: rgba(1, 19, 63, 0.7); }
+.jr-zoom figure { margin: 0 0 12px; }
+.jr-zoom img { max-width: 100%; max-height: 66vh; object-fit: contain; }
+.jr-zoom figcaption { margin-top: 8px; font-weight: 700; color: var(--color-navy-base); }
+
+/* plain list */
+.jr--flat { height: auto; }
+.jr--flat .jr-pin { position: static; height: auto; padding: 56px 0; }
+.jr--flat .jr-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.jr--flat .jr-step { cursor: default; }
+.jr--flat .jr-stage { display: flex; flex-wrap: wrap; gap: 16px; }
+.jr--flat .jr-shot { position: relative; flex: 1 0 100%; transition: none; }
+.jr--flat .jr-shot img { position: static; display: block; height: auto; }
+.jr--flat .jr-caption { position: static; display: block; max-width: none; white-space: normal; padding: 8px 12px; }
+
+/* on tablets the two buildings sit side by side at the same height */
+@media (min-width: 601px) {
+  .jr--flat .jr-shot--building { flex: 1.468 1 0; }
+  .jr--flat .jr-shot--building:last-child { flex-grow: 1.781; }
+}

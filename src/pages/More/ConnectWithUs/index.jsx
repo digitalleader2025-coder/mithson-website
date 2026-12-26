@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import ScrollReveal from '../../../shared/components/ScrollReveal';
 import { company } from '../../../content/company';
 import { ENQUIRY, fileProblem, formatBytes, sendEnquiry } from '../../../content/enquiry';
+import Captcha, { CAPTCHA_PROMPT } from '../../../shared/components/Captcha';
 import './ConnectWithUs.css';
 
 const EMPTY_FORM = { name: '', email: '', subject: '', message: '', website: '' };
@@ -73,6 +74,8 @@ export default function ConnectWithUsPage() {
     return errors;
   };
 
+  const captchaRef = useRef(null);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     const errors = validate();
@@ -83,15 +86,19 @@ export default function ConnectWithUsPage() {
       return;
     }
 
+    const captcha = captchaRef.current?.token();
+    if (!captcha) { setSubmitError(CAPTCHA_PROMPT); return; }
+
     setSubmitError('');
     try {
-      setSent(await sendEnquiry({ form, files, onStatus: setStatus }));
+      setSent(await sendEnquiry({ form: { ...form, captcha }, files, onStatus: setStatus }));
       setForm(EMPTY_FORM);
       setFiles([]);
     } catch (err) {
       setFieldErrors(err.fields || {});
       setSubmitError(err.message || 'Your message could not be sent. Please try again.');
     } finally {
+      captchaRef.current?.reset(); // each tick works once
       setStatus('');
     }
   };
@@ -206,6 +213,8 @@ export default function ConnectWithUsPage() {
                     <label htmlFor="connect-website">Website</label>
                     <input id="connect-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={updateField} />
                   </div>
+
+                  <Captcha ref={captchaRef} />
 
                   {submitError && <p className="connect-alert" role="alert">{submitError}</p>}
 

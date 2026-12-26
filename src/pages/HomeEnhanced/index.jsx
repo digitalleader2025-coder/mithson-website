@@ -16,7 +16,7 @@ import OurJourney from '../../shared/components/OurJourney';
 
 import { products } from '../../content/products';
 import { company } from '../../content/company';
-import { customProducts } from '../../content/customManufacturing';
+import imgCustom from '../../assets/site-images/custom-manufacturing.webp';
 
 import HyperiuxDimensionalSwitch from '../../shared/components/HyperiuxDimensionalSwitch';
 import imgOil from '../../assets/industries/Oil & Gas.webp';
@@ -225,31 +225,31 @@ function CustomManufacturingSection() {
           <div className="custom-home-intro">
             <span className="section-label">Custom Manufacturing</span>
             <h2 className="section-title" id="custom-home-title">
-              Need something made to your drawing?
+              Custom Components Manufactured to Drawing
             </h2>
             <p className="section-subtitle">
-              When a standard part is not the right fit, we can help you choose the material and the
+              For non-standard requirements, Mithson supports selection of the material and the
               manufacturing route for your application.
             </p>
           </div>
         </ScrollReveal>
 
-        <div className="custom-home-grid">
-          {customProducts.map((item) => (
-            <ScrollReveal key={item.slug}>
-              <Link to={item.path} className="custom-home-card">
-                <div className="custom-home-image">
-                  <img src={item.image} alt={item.name} loading="lazy" />
-                </div>
-                <div className="custom-home-body">
-                  <h3>{item.name}</h3>
-                  <p>{item.homeText}</p>
-                  <span className="custom-home-link">View details</span>
-                </div>
-              </Link>
-            </ScrollReveal>
-          ))}
-        </div>
+        <ScrollReveal>
+          <Link to="/products/custom-manufacturing" className="custom-home-card">
+            <div className="custom-home-image">
+              <img src={imgCustom} alt="Vernier caliper measuring a white polymer seal ring, with a seat ring, diaphragm and O-ring beside it" loading="lazy" />
+            </div>
+            <div className="custom-home-body">
+              <h3>Custom Manufacturing</h3>
+              <p>
+                O-rings, diaphragms, packers, seat rings, back-up rings and thrust washers, molded or
+                machined to equipment geometry in elastomers, PTFE, PEEK and other engineering polymers.
+                Finished components are dimensionally inspected to drawing.
+              </p>
+              <span className="custom-home-link">View details</span>
+            </div>
+          </Link>
+        </ScrollReveal>
 
         <div className="custom-home-actions">
           <Link
@@ -281,9 +281,6 @@ function IndustriesSection() {
                 From extreme-pressure Oil & Gas environments to precision Life Science applications —
                 Mithson polymer expertise spans the most demanding sectors.
               </p>
-              <Link to="/industries" className="btn btn-outline" style={{ marginTop: '2rem' }} id="home-industries-link">
-                Explore Industries
-              </Link>
             </ScrollReveal>
           </div>
 
@@ -455,9 +452,6 @@ function HomeCTA() {
           <div className="home-cta-actions">
             <Link to="/connect-with-us" className="btn btn-primary" id="home-cta-contact">
               Contact Us
-            </Link>
-            <Link to="/oil-gas-seal" className="btn btn-ghost" id="home-cta-oil-gas">
-              Oil & Gas Seals
             </Link>
           </div>
         </ScrollReveal>

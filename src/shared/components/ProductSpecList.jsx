@@ -24,12 +24,10 @@ function SpecRow({ label, spec }) {
   );
 }
 
-/** Temperature, pressure, speed and materials for one item inside a product family. */
+/** Speed and materials for one item inside a product family. */
 export function ItemSpecList({ spec }) {
   return (
     <dl className="spec-list spec-list--item">
-      <SpecRow label="Temperature" spec={spec.temperature} />
-      <SpecRow label={spec.pressureLabel ?? 'Pressure'} spec={spec.pressure} />
       {spec.speed && <SpecRow label="Speed" spec={spec.speed} />}
       {spec.materials && (
         <div className="spec-row">
@@ -46,12 +44,10 @@ export function ItemSpecList({ spec }) {
 }
 
 export default function ProductSpecList({ product, variant = 'card' }) {
-  const { temperature, pressure, materials } = getProductSummary(product);
+  const { materials } = getProductSummary(product);
 
   return (
     <dl className={`spec-list spec-list--${variant}`}>
-      <SpecRow label="Temperature" spec={temperature} />
-      <SpecRow label="Pressure" spec={pressure} />
       {variant !== 'compact' && (
         <div className="spec-row">
           <dt>Materials</dt>

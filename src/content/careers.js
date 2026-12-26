@@ -30,7 +30,6 @@ export const careerStats = [
 export const careerProducts = [
   { id: 'm-uni-seal', use: 'Pressure-assisted PTFE seals with a metal spring.' },
   { id: 'mith-plate', use: 'Valve plates for reciprocating compressors.' },
-  { id: 'hammer-union-seal', use: 'Connection seals for extreme flow lines.' },
   { id: 'encapsulated-o-ring', use: 'Two-part O-rings with a seamless FEP jacket.' },
   { id: 'uni-lube-bearing', use: 'Self-lubricating bearings and bushings.' },
   { id: 'seals-valve', use: 'Complete sealing solutions for valves.' },

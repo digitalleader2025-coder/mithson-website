@@ -11,12 +11,6 @@ export const mithPlateHero = {
     'Precision-engineered polymer valve plates for demanding reciprocating compressor applications, and an alternative to conventional metallic plates. Available in Carbon PTFE, Glass Filled PEEK and Nylon.',
 };
 
-export const envelope = [
-  { icon: 'cold', label: 'Suction temperature', value: '−40°C' },
-  { icon: 'heat', label: 'Discharge temperature', value: 'Up to 230°C' },
-  { icon: 'gauge', label: 'Differential pressure', value: 'Up to 200 bar', note: 'depending on gas temperature' },
-];
-
 export const heroStats = [
   { icon: 'feather', value: 'Reduced', label: 'Moving mass' },
   { icon: 'layers', value: '3 options', label: 'Material grades' },
@@ -55,7 +49,7 @@ export const materials = [
       'Thermal performance dependent on the compound formulation.',
     ],
     reference:
-      'Some commercially available carbon-filled PTFE grades specify service temperatures from approximately −200°C to +260°C. This is a generic material reference, not a guaranteed MITH PLATE operating range.',
+      '',
   },
   {
     key: 'glass-peek',
@@ -72,7 +66,7 @@ export const materials = [
       'Resistance to deformation under appropriate loading conditions.',
     ],
     reference:
-      'Certain PEEK grades have continuous-use temperature references around 250–260°C. Actual performance depends on the formulation, loading and operating environment.',
+      ' Actual performance depends on the formulation, loading and operating environment.',
   },
   {
     key: 'nylon',
@@ -147,8 +141,6 @@ export const developmentSteps = [
 export const faqs = [
   { q: 'What is MITH PLATE?', a: "MITH PLATE is Mithson's polymer valve plate solution intended for reciprocating compressors." },
   { q: 'Which materials are available?', a: 'Carbon PTFE, Glass Filled PEEK and Nylon. Availability and grade selection should be confirmed with Mithson.' },
-  { q: 'Can MITH PLATE operate at 230°C?', a: 'Mithson publishes a discharge-temperature figure of up to 230°C. Actual suitability depends on the specific material grade, mechanical loading and compressor design. Standard Nylon grades should not be assumed suitable for this temperature.' },
-  { q: 'Can it withstand 200 bar differential pressure?', a: 'Mithson publishes a figure of up to 200 bar depending on gas temperature. This should be confirmed for the selected plate geometry, material and compressor configuration.' },
   { q: 'How do I select the right material?', a: "Material selection requires the compressor's operating temperatures, differential pressure, gas composition, lubrication conditions, operating frequency and valve design." },
   { q: 'Can MITH PLATE be manufactured to customer drawings?', a: 'Contact Mithson with the component drawing and specifications to discuss the manufacturing requirements and available options.' },
 ];

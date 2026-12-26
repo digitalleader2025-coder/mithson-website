@@ -3,27 +3,16 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, animate, motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import ScrollReveal from '../../../shared/components/ScrollReveal';
 import usePageMeta from '../../../shared/hooks/usePageMeta';
-import OurJourney from '../../../shared/components/OurJourney';
-import { company } from '../../../content/company';
-import { products } from '../../../content/products';
-import { materials } from '../../../content/materials';
 import {
   aboutIndustries,
   aboutStats,
-  highlights,
   lifecycle,
-  manufactureGroups,
-  materialFamilies,
-  philosophy,
-  qualityCredentials,
-  qualityFocus,
-  sustainabilityInitiatives,
-  values,
-  whoWeAre,
-  whyMithson,
+  whoWeAreShort,
 } from '../../../content/about';
-import imgHeroProducts from '../../../assets/about/hero-products.webp';
+import imgHeroProducts from '../../../assets/about/hero-seals-disc.webp';
 import imgBuilding from '../../../assets/about/mithson-building.webp';
+import imgFcs from '../../../assets/history/FCS.webp';
+import imgUnit2 from '../../../assets/about/unit-2.webp';
 import imgOilGas from '../../../assets/industries/Oil & Gas.webp';
 import imgAutomotive from '../../../assets/industries/Automotive.webp';
 import imgLifeScience from '../../../assets/industries/Life Science.webp';
@@ -31,7 +20,6 @@ import imgSemiconductor from '../../../assets/industries/Semiconductor.webp';
 import imgAerospace from '../../../assets/industries/Aerospace.webp';
 import imgMining from '../../../assets/industries/Mining.webp';
 import imgDownholetools from '../../../assets/industries/Downhole Tools.webp';
-import imgIso from '../../../assets/certificates/ISO.webp';
 import './AboutUs.css';
 
 const INDUSTRY_IMAGES = {
@@ -44,16 +32,11 @@ const INDUSTRY_IMAGES = {
   'Downhole Tools': imgDownholetools,
 };
 
-const productImage = (id) => {
-  const product = products.find((item) => item.id === id);
-  return product?.carouselImage ?? (Array.isArray(product?.image) ? product.image[0] : product?.image);
-};
-
-const materialInfo = (item) => {
-  if (!item.match) return item;
-  const found = materials.find((m) => m.name === item.match);
-  return { ...item, strengths: found?.strengths, uses: found?.uses };
-};
+const PLACES = [
+  { unit: 'Unit 01', name: 'Corporate Office and R&D Division', location: 'Located in OMR, Thoraipakkam', image: imgBuilding },
+  { unit: 'Unit 02', name: 'Advanced Polymer Seals Manufacturing Division', location: 'Located in Kayar, Mambakkam', image: imgFcs },
+  { unit: 'Unit 03', name: 'Oilfield Polymer Products Manufacturing Division', location: 'Located in Kayar, Mambakkam', image: imgUnit2 },
+];
 
 // Line icons, drawn on a 24px grid
 const ICONS = {
@@ -77,7 +60,6 @@ const ICONS = {
 };
 
 const STAT_ICONS = ['calendar', 'layers', 'sectors', 'pin'];
-const HIGHLIGHT_ICONS = ['layers', 'gear', 'tools', 'shield'];
 const LIFECYCLE_ICONS = ['search', 'layers', 'ruler', 'cube', 'factory', 'shield'];
 const INDUSTRY_ICONS = { 'Oil & Gas': 'rig', Automotive: 'car', 'Life Sciences': 'flask', Semiconductor: 'chip', Aerospace: 'plane', Mining: 'truck', 'Downhole Tools': 'factory' };
 
@@ -135,71 +117,27 @@ const item = {
   shown: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
 };
 
-/** On phones some long sections fold into a tap-to-open panel. */
-function useIsPhone() {
-  const query = '(max-width: 640px)';
-  const [phone, setPhone] = useState(() => window.matchMedia(query).matches);
-  useEffect(() => {
-    const list = window.matchMedia(query);
-    const update = () => setPhone(list.matches);
-    list.addEventListener('change', update);
-    return () => list.removeEventListener('change', update);
-  }, []);
-  return phone;
-}
-
-function Section({ id, label, title, intro, tint, foldable, className = '', aside, children }) {
-  const phone = useIsPhone();
-  const [open, setOpen] = useState(false);
-  const folded = foldable && phone;
-  const panelId = `${id}-panel`;
-
+function Section({ id, label, title, intro, tint, aside, children }) {
   return (
-    <section id={id} className={`section about-section${tint ? ' about-tint' : ''}${folded ? ' about-section--folded' : ''} ${className}`}>
+    <section id={id} className={`section about-section${tint ? ' about-tint' : ''}`}>
       <div className="container">
-        {folded ? (
-          <button type="button" className="about-fold" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen(!open)}>
-            <span>{title}</span>
-            <span className="about-fold-icon" aria-hidden="true">{open ? '−' : '+'}</span>
-          </button>
-        ) : (
-          <ScrollReveal>
-            <div className="about-head">
-              <div>
-                {label && <span className="section-label">{label}</span>}
-                <h2 className="section-title about-title">{title}</h2>
-                {intro && <p className="about-intro">{intro}</p>}
-              </div>
-              {aside}
+        <ScrollReveal>
+          <div className="about-head">
+            <div>
+              {label && <span className="section-label">{label}</span>}
+              <h2 className="section-title about-title">{title}</h2>
+              {intro && <p className="about-intro">{intro}</p>}
             </div>
-          </ScrollReveal>
-        )}
-        <div id={panelId} className="about-body" hidden={folded && !open}>
-          {folded && intro && <p className="about-intro">{intro}</p>}
-          {children}
-        </div>
+            {aside}
+          </div>
+        </ScrollReveal>
+        <div className="about-body">{children}</div>
       </div>
     </section>
   );
 }
 
-/** Captioned image that never crops its picture. */
-function Figure({ src, alt, caption, className = '' }) {
-  return (
-    <motion.figure
-      className={`about-figure ${className}`}
-      initial={{ opacity: 0, y: 30, scale: 0.97 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <img src={src} alt={alt} loading="lazy" />
-      {caption && <figcaption>{caption}</figcaption>}
-    </motion.figure>
-  );
-}
-
-function Hero({ onJourney }) {
+function Hero() {
   const ref = useRef(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
@@ -221,7 +159,6 @@ function Hero({ onJourney }) {
             <div className="about-actions">
               <Link to="/products" className="btn btn-primary">Explore Products <Arrow /></Link>
               <Link to="/capabilities" className="btn btn-outline">Our Capabilities</Link>
-              <button type="button" className="about-text-btn" onClick={onJourney}>Our Journey <Arrow /></button>
             </div>
           </motion.div>
           <motion.div
@@ -232,7 +169,7 @@ function Hero({ onJourney }) {
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
           >
             <span className="about-hero-glow" aria-hidden="true" />
-            <img className="about-hero-float" src={imgHeroProducts} alt="Polymer seals, bushings and a flange component" />
+            <img className="about-hero-float" src={imgHeroProducts} alt="PTFE spring-energized seals, O-rings and a packing set on a blue disc" />
             <span className="about-caption">Illustrative image</span>
           </motion.div>
         </div>
@@ -250,90 +187,6 @@ function Hero({ onJourney }) {
         </Stagger>
       </div>
     </section>
-  );
-}
-
-function ProductRow() {
-  const rowRef = useRef(null);
-  const [ends, setEnds] = useState({ start: true, end: false });
-  const update = () => {
-    const row = rowRef.current;
-    if (row) setEnds({ start: row.scrollLeft <= 4, end: row.scrollLeft + row.clientWidth >= row.scrollWidth - 4 });
-  };
-  useEffect(() => {
-    update();
-    window.addEventListener('resize', update);
-    return () => window.removeEventListener('resize', update);
-  }, []);
-  const move = (direction) => {
-    const row = rowRef.current;
-    const step = row.firstElementChild.offsetWidth + parseFloat(getComputedStyle(row).columnGap);
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    row.scrollBy({ left: direction * step, behavior: reduceMotion ? 'auto' : 'smooth' });
-  };
-
-  return (
-    <div className="about-products-wrap">
-      <button type="button" className="about-arrow about-arrow--prev" aria-label="Previous products" disabled={ends.start} onClick={() => move(-1)}><Arrow back /></button>
-      <Stagger className="about-products" step={0.06}>
-        <div className="about-products-track" ref={rowRef} onScroll={update}>
-          {manufactureGroups.map((group) => (
-            <motion.div key={group.title} variants={item} className="about-product-cell">
-              <Link to={group.path} className="about-product">
-                <div className="about-product-image"><img src={productImage(group.product)} alt="" loading="lazy" /></div>
-                <div className="about-product-text">
-                  <h3>{group.title}</h3>
-                  <p>{group.text}</p>
-                </div>
-                <span className="about-product-go" aria-hidden="true"><Arrow /></span>
-              </Link>
-            </motion.div>
-          ))}
-        </div>
-      </Stagger>
-      <button type="button" className="about-arrow about-arrow--next" aria-label="Next products" disabled={ends.end} onClick={() => move(1)}><Arrow /></button>
-    </div>
-  );
-}
-
-function MaterialExplorer() {
-  const [familyIndex, setFamilyIndex] = useState(0);
-  const [itemIndex, setItemIndex] = useState(0);
-  const family = materialFamilies[familyIndex];
-  const selected = materialInfo(family.items[itemIndex]);
-
-  return (
-    <div className="about-materials">
-      <div className="about-tabs" role="tablist" aria-label="Material families">
-        {materialFamilies.map((f, index) => (
-          <button key={f.family} type="button" role="tab" aria-selected={index === familyIndex} onClick={() => { setFamilyIndex(index); setItemIndex(0); }}>
-            {f.family}
-          </button>
-        ))}
-      </div>
-      <div className="about-materials-body">
-        <motion.div key={family.family} className="about-swatches" role="listbox" aria-label={family.family} initial="hidden" animate="shown" variants={{ shown: { transition: { staggerChildren: 0.05 } } }}>
-          {family.items.map((m, index) => (
-            <motion.button key={m.name} variants={item} type="button" role="option" aria-selected={index === itemIndex} onClick={() => setItemIndex(index)}>
-              <span className={`about-swatch about-swatch--${m.swatch}`} aria-hidden="true" />
-              <span>{m.name}</span>
-            </motion.button>
-          ))}
-        </motion.div>
-        <motion.div key={selected.name} className="about-material-card" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3 }}>
-          <span className={`about-swatch about-swatch--${selected.swatch} about-swatch--large`} aria-hidden="true" />
-          <span className="about-kicker">{family.family}</span>
-          <h3>{selected.name}</h3>
-          {selected.strengths && <p><strong>Strengths:</strong> {selected.strengths}</p>}
-          {selected.uses && <p><strong>Typical uses:</strong> {selected.uses}</p>}
-          <Link to="/capabilities/materials" className="about-link">Compare materials <Arrow /></Link>
-        </motion.div>
-      </div>
-      <p className="about-note">
-        Material selection is based on application requirements such as operating temperature, pressure, chemical exposure,
-        mechanical loading, friction, and compatibility with the operating medium. Tiles show typical colours only.
-      </p>
-    </div>
   );
 }
 
@@ -411,143 +264,59 @@ function Lifecycle() {
   );
 }
 
-function VisionValues() {
-  const tabs = ['Vision', 'Mission', 'Core Values'];
-  const [tab, setTab] = useState(0);
-
-  return (
-    <div className="about-vision">
-      <div className="about-tabs" role="tablist" aria-label="Vision, mission and values">
-        {tabs.map((name, index) => (
-          <button key={name} type="button" role="tab" aria-selected={index === tab} onClick={() => setTab(index)}>{name}</button>
-        ))}
-      </div>
-      <motion.div key={tab} role="tabpanel" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
-        {tab === 0 && (
-          <div className="about-statement">
-            <h3>To Be Recognized as a Global Leader in Polymer Engineering Technology.</h3>
-            <p>We aim to strengthen our position in polymer engineering through a continued commitment to quality, reliability, innovation, and customer satisfaction.</p>
-          </div>
-        )}
-        {tab === 1 && (
-          <div className="about-statement">
-            <h3>Delivering Reliable Solutions Through Engineering Excellence.</h3>
-            <p>To develop and manufacture high-performance polymer sealing solutions that address customer requirements through material expertise, application-focused engineering, manufacturing knowledge, and continuous improvement.</p>
-          </div>
-        )}
-        {tab === 2 && (
-          <div className="about-cards about-cards--5">
-            {values.map((v) => (
-              <article key={v.title} className="about-card"><h3>{v.title}</h3><p>{v.text}</p></article>
-            ))}
-          </div>
-        )}
-      </motion.div>
-    </div>
-  );
-}
-
 export default function AboutUsPage() {
   usePageMeta('About Us', 'Mithson Sealing Solutions designs and manufactures high-performance polymer seals and precision components, with over 25 years of group heritage.');
-
-  const scrollTo = (id) => {
-    const target = document.getElementById(id);
-    if (!target) return;
-    if (window.lenis) {
-      window.lenis.resize();
-      window.lenis.scrollTo(target, { offset: -100, force: true });
-    } else {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="page-wrapper about-page">
       {/* 01 Hero with key facts */}
-      <Hero onJourney={() => scrollTo('journey')} />
+      <Hero />
 
       {/* 02 Who we are */}
       <section id="who-we-are" className="section about-section about-who">
         <div className="container">
-          <div className="about-who-grid">
-            <ScrollReveal>
-              <span className="section-label">Who We Are</span>
-              <h2 className="section-title about-title">A Trusted Name in Polymer Engineering</h2>
-              <div className="about-prose">{whoWeAre.map((p) => <p key={p}>{p}</p>)}</div>
-            </ScrollReveal>
-            <Figure className="about-who-figure" src={imgBuilding} alt="Mithson Sealing Solutions building" caption="Illustrative image" />
-          </div>
+          <ScrollReveal>
+            <span className="section-label">Who We Are</span>
+            <h2 className="section-title about-title">A Trusted Name in Polymer Engineering</h2>
+            <p className="about-who-text">{whoWeAreShort}</p>
+          </ScrollReveal>
 
-          <Stagger className="about-highlights">
-            {highlights.map((h, index) => (
-              <motion.article key={h.title} variants={item} className="about-highlight">
-                <span className="about-icon"><Icon name={HIGHLIGHT_ICONS[index]} /></span>
-                <div>
-                  <h3>{h.title}</h3>
-                  <p>{h.text}</p>
+          <Stagger className="about-places">
+            {PLACES.map((place) => (
+              <motion.figure key={place.name} variants={item} className="about-place">
+                <div className="about-place-photo">
+                  <img src={place.image} alt={place.name} loading="lazy" />
                 </div>
-              </motion.article>
+                <figcaption>
+                  <span className="about-place-unit">{place.unit}</span>
+                  <strong>{place.name}</strong>
+                  <p><Icon name="pin" size={18} />{place.location}</p>
+                </figcaption>
+              </motion.figure>
             ))}
           </Stagger>
-
-          <ScrollReveal>
-            <aside className="about-panel about-philosophy">
-              <div>
-                <span className="section-label">Our Engineering Philosophy</span>
-                <h3>Understanding the Application Before Engineering the Solution.</h3>
-                <p>
-                  Every industrial application presents different operating conditions. Pressure, temperature, chemical exposure,
-                  friction, movement, and equipment geometry all influence sealing performance.
-                </p>
-              </div>
-              <ul className="about-checks">{philosophy.map((p) => <li key={p}>{p}</li>)}</ul>
-            </aside>
-          </ScrollReveal>
         </div>
       </section>
 
-      {/* 03 Journey */}
-      <div id="journey">
-        <OurJourney />
-      </div>
-
-      {/* 04 Materials */}
-      <Section id="materials" label="Advanced Materials Expertise" title="Selecting the Right Material for Every Application." intro="Material selection plays a critical role in the performance and service life of sealing components. Our group has experience working with a broad range of engineering polymers and elastomers.">
-        <MaterialExplorer />
-      </Section>
-
-      {/* 05 Products */}
-      <Section
-        id="manufacture"
-        label="What We Manufacture"
-        title="Precision Components for Critical Applications."
-        intro="Our product portfolio covers a range of polymer sealing solutions and engineered components."
-        tint
-        aside={<Link to="/products" className="about-link about-head-link">View All Products <Arrow /></Link>}
-      >
-        <ProductRow />
-      </Section>
-
-      {/* 06 Industries */}
+      {/* 03 Industries */}
       <Section id="industries" label="Industries We Serve" title="Engineering Solutions Across Multiple Sectors.">
         <Stagger className="about-industries" step={0.06}>
           {aboutIndustries.map((industry) => (
             <motion.div key={industry.title} variants={item} className={`about-industry-cell${industry.image ? '' : ' about-industry-cell--plain'}`}>
-              <Link to={industry.path} className="about-industry">
+              <div className="about-industry" tabIndex={0}>
                 {industry.image && <img src={INDUSTRY_IMAGES[industry.image]} alt="" loading="lazy" />}
                 <span className="about-industry-icon"><Icon name={INDUSTRY_ICONS[industry.title]} size={28} /></span>
                 <div className="about-industry-text">
                   <h3>{industry.title}</h3>
                   <p>{industry.text}</p>
                 </div>
-                <span className="about-industry-go" aria-hidden="true"><Arrow /></span>
-              </Link>
+              </div>
             </motion.div>
           ))}
         </Stagger>
       </Section>
 
-      {/* 07 Engineering & manufacturing lifecycle */}
+      {/* 04 Engineering & manufacturing lifecycle */}
       <Section
         id="capabilities"
         label="Engineering & Manufacturing"
@@ -559,86 +328,7 @@ export default function AboutUsPage() {
         <Lifecycle />
       </Section>
 
-      {/* 08 Quality */}
-      <Section id="quality" label="Quality Assurance" title="Quality Is Built Into Every Stage.">
-        <div className="about-quality">
-          <div className="about-prose">
-            <p>Quality is an essential part of our approach to engineering and manufacturing.</p>
-            <p>We emphasize quality throughout the product development lifecycle, from material selection and prototype development to production and post-delivery support.</p>
-            <ul className="about-checks">{qualityFocus.map((q) => <li key={q}>{q}</li>)}</ul>
-            <Link to="/who-we-are/hsse-and-quality" className="about-link">HSSE & Quality <Arrow /></Link>
-          </div>
-          <div className="about-quality-badges">
-            <motion.div
-              className="about-iso"
-              initial={{ opacity: 0, scale: 0.85, rotate: -6 }}
-              whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <img src={imgIso} alt="ISO 9001:2015 certified quality management system" loading="lazy" />
-              <strong>{qualityCredentials[0].title}</strong>
-              <span>{qualityCredentials[0].text}</span>
-            </motion.div>
-            <Stagger as="ul" className="about-creds">
-              {qualityCredentials.slice(1).map((c) => (
-                <motion.li key={c.title} variants={item}><strong>{c.title}</strong><span>{c.text}</span></motion.li>
-              ))}
-            </Stagger>
-            <p className="about-note">Specific product compliance and material qualifications are subject to the applicable product documentation and requirements.</p>
-          </div>
-        </div>
-      </Section>
-
-      {/* 09 Facilities */}
-      <Section id="facilities" label="Our Facilities" title="Where We Work" tint foldable>
-        <Stagger className="about-cards about-cards--2">
-          {company.offices.map((office) => (
-            <motion.article key={office.label} variants={item} className="about-card about-facility">
-              <span className="about-icon"><Icon name="pin" /></span>
-              <div>
-                <h3>{office.label}</h3>
-                <address>{office.address.slice(1).join(' ')}</address>
-              </div>
-            </motion.article>
-          ))}
-        </Stagger>
-      </Section>
-
-      {/* 10 Why Mithson */}
-      <Section id="why-mithson" label="Why Choose Mithson" title="Partnering for Dependable Performance" foldable>
-        <Stagger className="about-cards about-cards--5">
-          {whyMithson.map((w, index) => (
-            <motion.article key={w.title} variants={item} className="about-card about-card--lift">
-              <span className="about-flow-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-              <h3>{w.title}</h3>
-              <p>{w.text}</p>
-            </motion.article>
-          ))}
-        </Stagger>
-      </Section>
-
-      {/* 11 Vision, mission, values */}
-      <Section id="vision" label="Vision, Mission & Values" title="What Guides Us" tint foldable>
-        <VisionValues />
-      </Section>
-
-      {/* 12 Sustainability */}
-      <Section id="sustainability" label="Sustainability & Responsible Manufacturing" title="Engineering with Greater Environmental Responsibility." foldable className="about-sustain">
-        <div className="about-split">
-          <div className="about-prose">
-            <p>We recognize the importance of responsible manufacturing and reducing environmental impact.</p>
-            <p>These initiatives reflect our commitment to exploring practical ways to reduce our environmental footprint across our operations.</p>
-          </div>
-          <aside className="about-panel">
-            <span className="section-label">Our published initiatives</span>
-            <ul className="about-checks">{sustainabilityInitiatives.map((s) => <li key={s}>{s}</li>)}</ul>
-            <Link to="/who-we-are/sustainability" className="about-link">Sustainability <Arrow /></Link>
-          </aside>
-        </div>
-      </Section>
-
-      {/* 13 CTA */}
+      {/* 05 CTA */}
       <section className="section about-cta-section">
         <div className="container">
           <ScrollReveal>

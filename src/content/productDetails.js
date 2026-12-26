@@ -186,7 +186,7 @@ export const productDetails = {
       { title: 'MSS-MF Self Lube (MSS-DU Bush)', text: 'Metal-polymer bearing with dry lubrication, low friction, low noise and long maintenance-free life.' },
       { title: 'MSS-MP Pre Lube', text: 'Retaining pockets hold lubricant for high-load, low-speed, stop-start and oscillating movement.' },
       { title: 'MSS-BIM Bi-Metal', text: 'Steel-backed bushing for lubricated operation under heavy load, shock and low-speed oscillation.' },
-      { title: 'MSS-MB Solid Bush', text: 'Solid metal bearing with embedded solid lubricant, for long service without added lubrication. Source range: -40°C to +300°C.' },
+      { title: 'MSS-MB Solid Bush', text: 'Solid metal bearing with embedded solid lubricant, for long service without added lubrication.' },
       { title: 'MSS-Mithlon', text: 'Thermoplastic bushing for moist and underwater duties, where regular maintenance is difficult.' },
     ],
     selection: [
@@ -271,7 +271,7 @@ export const productDetails = {
       'Mithson\'s Carbon-Filled PEEK thrust and split-lock washers are designed to replace traditional metal and glass-filled plastics. They combine bearing-like durability with the versatility of a high-performance thermoplastic.',
     ],
     howItWorks: [
-      { title: 'Thermal management', text: 'Carbon fibres improve thermal conductivity, moving heat away from the friction surface. Structural integrity is stated at continuous temperatures up to 250°C.' },
+      { title: 'Thermal management', text: 'Carbon fibres improve thermal conductivity, moving heat away from the friction surface.' },
       { title: 'High PV capability', text: 'Pressure multiplied by velocity is a key wear measure. Carbon-filled PEEK is stated to handle nearly double the PV load of glass-filled alternatives.' },
       { title: 'Self-lubricating reliability', text: 'Carbon acts as a solid lubricant during cold starts and high-torque shifts, helping prevent galling.' },
     ],
@@ -324,7 +324,7 @@ export const productDetails = {
   'encapsulated-o-ring': {
     overview: [
       'An encapsulated O-ring combines a rubber core with a seamless FEP jacket. The core provides elasticity, and the jacket protects it from the media.',
-      'A silicone core suits extreme-temperature flexibility, while an FKM core offers compression-set resistance. These O-rings are used in chemical, pharmaceutical, food, beverage and oil and gas service.',
+      'The FKM core offers compression-set resistance. These O-rings are used in chemical, pharmaceutical, food, beverage and oil and gas service.',
     ],
     howItWorks: [
       { title: 'Elastic core', text: 'The core acts as a continuous spring and maintains sealing pressure.' },
@@ -332,8 +332,7 @@ export const productDetails = {
       { title: 'Non-stick surface', text: 'The smooth FEP surface reduces stiction at start-up and helps installation.' },
     ],
     selection: [
-      'Silicone core: -60°C to +205°C',
-      'FKM (Viton) core: -20°C to +204°C',
+      'FKM (Viton) core',
       'Chemicals and cleaning processes such as CIP and SIP',
       'Static use or slow movement',
       'Groove size, and whether a split groove is available',

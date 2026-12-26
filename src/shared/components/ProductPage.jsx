@@ -206,7 +206,6 @@ export function RelatedProducts({ currentSlug, products }) {
             <span className="related-label">More from Mithson</span>
             <h2 className="section-title">Related products</h2>
           </div>
-          <Link to="/products" className="related-all">View all products <span aria-hidden="true">→</span></Link>
         </div>
         <div className="related-grid">
           {related.map((p) => (

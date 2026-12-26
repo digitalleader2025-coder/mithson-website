@@ -162,7 +162,7 @@
 .about-hero-float {
   position: relative;
   width: 100%;
-  max-height: 520px;
+  max-height: 450px;
   object-fit: contain;
   filter: drop-shadow(0 30px 40px rgba(3, 54, 163, 0.25));
   animation: about-float 7s ease-in-out infinite;
@@ -1669,4 +1669,67 @@
   .about-cta-actions {
     max-width: none;
   }
+}
+
+/* Who we are: short text, then three places side by side at the same height */
+.about-who { padding-block: var(--space-10); }
+.about-who-text { max-width: 900px; margin-top: var(--space-3); color: var(--color-text-2); line-height: 1.7; }
+.about-places {
+  display: grid;
+  /* widths follow each photo's shape, so all three are equally tall with nothing cut off */
+  grid-template-columns: 1.468fr 1.468fr 1.781fr;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+.about-place {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f1f6fd;
+  box-shadow: var(--about-shadow);
+}
+.about-place-photo { border-bottom: 5px solid var(--color-navy-base); }
+.about-place:nth-child(2) .about-place-photo { border-color: var(--color-blue-accent); }
+.about-place-photo img { display: block; width: 100%; height: auto; }
+.about-place figcaption { flex: 1; padding: var(--space-4) var(--space-5) var(--space-5); }
+.about-place-unit {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-blue-accent);
+}
+.about-place strong {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.25;
+  color: var(--color-navy-base);
+}
+.about-place p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: var(--color-text-2);
+}
+.about-place p svg { flex-shrink: 0; color: var(--color-blue-accent); }
+
+/* phones: small photo on the left, name and location beside it, so all three fit on one screen */
+@media (max-width: 600px) {
+  .about-who { padding-block: var(--space-6); }
+  .about-who-text { font-size: 0.9rem; line-height: 1.55; }
+  .about-places { grid-template-columns: 1fr; gap: var(--space-3); margin-top: var(--space-4); }
+  .about-place { display: grid; grid-template-columns: 40% minmax(0, 1fr); align-items: center; }
+  .about-place-photo { border-bottom: 0; }
+  .about-place figcaption { padding: var(--space-2) var(--space-3); }
+  .about-place-unit { font-size: 0.65rem; }
+  .about-place strong { margin-top: 0; font-size: 0.88rem; }
+  .about-place p { gap: 4px; margin-top: 4px; font-size: 0.75rem; }
 }

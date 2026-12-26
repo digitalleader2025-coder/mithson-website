@@ -1,0 +1,11 @@
+/* Custom Manufacturing page: extra screens, light blue and white only. Shared look comes from ProductScreens.css */
+.hub-ways { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.hub-art-card { display: flex; align-items: center; padding: 14px; }
+.hub-art { display: block; width: 100%; height: auto; max-height: 62svh; object-fit: contain; }
+.hub-way-list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.hub-way-list li { display: flex; gap: 14px; align-items: flex-start; padding: 20px; }
+.hub-num { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #42a4ff; color: #fff; font: 800 1rem var(--font-display); }
+.hub-way-list h3 { margin: 0 0 6px; font-size: 1.25rem; color: var(--color-navy-base); }
+.hub-way-list p { margin: 0; font-size: 0.92rem; }
+
+@media (max-width: 899px) { .hub-ways { grid-template-columns: minmax(0, 1fr); } }

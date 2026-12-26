@@ -1,0 +1,33 @@
+/* Diaphragm - AODD: screens 2 and 3 */
+.ao-how { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: center; padding: 28px 40px; background: linear-gradient(100deg, #e3f1ff, #fff 62%); }
+.ao-how img { display: block; width: 100%; height: clamp(300px, 100svh - 290px, 520px); object-fit: contain; }
+.mu2 .mu2-screen .ao-how p { max-width: 34em; margin: 0; font-size: 1rem; line-height: 1.75; text-wrap: pretty; }
+.ao-text { display: grid; gap: 18px; }
+.mu2 .mu2-screen .ao-how strong { font: inherit; font-weight: 700; color: var(--color-navy-base); }
+
+.ao-parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.ao-part { display: flex; flex-direction: column; padding: 20px 24px 22px; transition: translate 0.25s, box-shadow 0.25s; }
+.ao-part:hover { translate: 0 -4px; box-shadow: 0 14px 30px rgba(3, 54, 163, 0.14); }
+.ao-part > img { display: block; width: 100%; height: clamp(110px, 100svh - 580px, 190px); margin-bottom: 14px; object-fit: contain; }
+.mu2 .mu2-screen .ao-part h3 { margin: 0 0 6px; font-size: 1.25rem; }
+.mu2 .mu2-screen .ao-part p { margin-bottom: 14px; font-size: 0.92rem; line-height: 1.6; }
+.ao-part > div { margin-top: auto; padding-top: 12px; border-top: 1px solid #dcebfc; }
+.ao-part strong { font-size: 0.85rem; }
+.mu2 .mu2-screen .ao-part ul { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.ao-part li { padding: 3px 11px; border-radius: 99px; background: #e3f1ff; font-size: 0.78rem; font-weight: 600; color: var(--color-navy-base); }
+.mu2 .mu2-screen .ao-note { margin-top: 12px; font-size: 0.82rem; }
+
+@media (max-width: 1100px) {
+  .mu2 .mu2-screen .ao-more { display: none; } /* laptop only: the short text already fills smaller screens */
+  .ao-how { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 36px; padding: 28px 36px 28px 28px; }
+  .ao-how img { height: auto; max-height: 440px; }
+  .ao-parts { gap: 14px; }
+  .ao-part { padding: 14px 16px 16px; }
+}
+@media (max-width: 600px) {
+  .ao-how { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 20px; background: linear-gradient(180deg, #e3f1ff, #fff 62%); }
+  .ao-how img { height: 270px; }
+  .ao-parts { grid-template-columns: minmax(0, 1fr); }
+  .ao-part > img { height: 130px; }
+}
+@media (prefers-reduced-motion: reduce) { .ao-part { transition: none; } }

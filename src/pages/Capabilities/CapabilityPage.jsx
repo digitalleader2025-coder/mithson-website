@@ -11,7 +11,7 @@ import SealDiagram from './SealDiagram';
 import './Capabilities.css';
 
 export function PageHero({ label, title, intro, image, photo, photoCaption, photoAlt, photoRatio, children }) {
-  // a real Mithson photograph carries its own caption; the rest of the set is marked illustrative
+  // a real Mithson photograph carries its own caption
   const photoSrc = siteImages[photo];
 
   return (
@@ -29,7 +29,7 @@ export function PageHero({ label, title, intro, image, photo, photoCaption, phot
           {children}
         </motion.div>
         {photoSrc
-          ? <AnimatedImage src={photoSrc} alt={photoAlt || ''} caption={photoCaption || 'Illustrative image'} ratio={photoRatio} />
+          ? <AnimatedImage src={photoSrc} alt={photoAlt || ''} caption={photoCaption} ratio={photoRatio} />
           : image && <img src={image} alt="" className="capability-hero-image" />}
       </div>
       <div className="page-hero-bg" aria-hidden="true"><div className="hero-grid" /></div>

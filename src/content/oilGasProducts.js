@@ -81,14 +81,14 @@ export const api6dItems = [
   { 
     image: imgBodyBonnet, 
     label: 'Body-Bonnet Seal', 
-    desc: "In a Trunnion-mounted ball valve, the seal located between the valve body and the bonnet (or closure) serves as the primary pressure-containing seal. Its main function is to prevent internal fluid—whether liquid or gas—from escaping through the joint between the valve body and the bonnet or closure. This seal is capable of withstanding pressures up to 10,000 PSI.",
+    desc: "In a Trunnion-mounted ball valve, the seal located between the valve body and the bonnet (or closure) serves as the primary pressure-containing seal. Its main function is to prevent internal fluid—whether liquid or gas—from escaping through the joint between the valve body and the bonnet or closure.",
     materials: 'CFT, Elgiloy Spring',
     application: 'Trunnion Mount Ball Valve'
   },
   { 
     image: imgSeatRetainer, 
     label: 'Seat Retainer', 
-    desc: "The seat retainer seal, a primary seal, is positioned between the seat retainer (or seat insert) and valve body to prevent process fluid leakage behind the valve seat. It ensures full flow containment through the ball-seat interface and maintains pressure integrity in Trunnion-mounted ball valves. A PEEK T-ring enhances support and energizing force, helping the PTFE lip maintain consistent sealing by compensating for cold flow and deformation under varying conditions. This seal is capable of withstanding pressures up to 10,000 PSI.",
+    desc: "The seat retainer seal, a primary seal, is positioned between the seat retainer (or seat insert) and valve body to prevent process fluid leakage behind the valve seat. It ensures full flow containment through the ball-seat interface and maintains pressure integrity in Trunnion-mounted ball valves. A PEEK T-ring enhances support and energizing force, helping the PTFE lip maintain consistent sealing by compensating for cold flow and deformation under varying conditions.",
     materials: 'PTFE, Elgiloy Spring, PEEK',
     application: 'Trunnion Mount Ball Valve'
   },
@@ -102,7 +102,7 @@ export const api6dItems = [
   { 
     image: imgLngSeal, 
     label: 'LNG Seal', 
-    desc: "Spring-energized seals are critical sealing elements used in Ball valves operating in LNG (Liquefied Natural Gas) applications. LNG processes involve cryogenic temperatures around –162°C (–260°F), requiring sealing systems that perform reliably under extreme cold, pressure variations, and thermal cycling—conditions where conventional elastomeric seals would fail.",
+    desc: "Spring-energized seals are critical sealing elements used in Ball valves operating in LNG (Liquefied Natural Gas) applications. LNG processes involve very low cryogenic temperatures, requiring sealing systems that perform reliably under extreme cold, pressure variations, and thermal cycling—conditions where conventional elastomeric seals would fail.",
     materials: 'PTFE, Elgiloy Spring',
     application: 'Ball Valve'
   }
@@ -117,7 +117,7 @@ export const downholeItems = [
   { 
     image: imgUnifiedStack, 
     label: 'Unified Stack Seal', 
-    desc: "The unified bi-directional seal is a reliable and proven sealing solution, especially well-suited for extreme HPHT (High Pressure High Temperature) environments. Its compact design occupies less space compared to traditional seal stacks, while the mechanically locked configuration helps minimize installation errors. It is ideal for well tools such as sliding sleeves, which enable infinitely adjustable switching. This seal is capable of withstanding pressures up to 15,000 PSI.",
+    desc: "The unified bi-directional seal is a reliable and proven sealing solution, especially well-suited for extreme HPHT (High Pressure High Temperature) environments. Its compact design occupies less space compared to traditional seal stacks, while the mechanically locked configuration helps minimize installation errors. It is ideal for well tools such as sliding sleeves, which enable infinitely adjustable switching.",
     materials: 'Filled PTFE, PEEK',
     application: 'Sliding Sleeves, Liner Hanger Seal'
   },

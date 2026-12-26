@@ -35,7 +35,7 @@
 
 .footer-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.72fr) minmax(0, 1.02fr) minmax(0, 0.78fr) minmax(0, 0.98fr) minmax(0, 1.3fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.72fr) minmax(0, 1.3fr) minmax(0, 0.98fr) minmax(0, 1.3fr);
 }
 
 /* Brand */
@@ -264,7 +264,7 @@
 /* Tablet: brand and contact side by side, with the link columns underneath */
 @media (max-width: 1199px) {
   .footer-grid {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.75fr) minmax(0, 0.85fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr) minmax(0, 1.4fr);
     row-gap: var(--space-6);
   }
   .footer-brand {
@@ -272,7 +272,7 @@
     grid-row: 1;
   }
   .footer-contact {
-    grid-column: 3 / -1;
+    grid-column: 3;
     grid-row: 1;
   }
   .footer-nav-col {

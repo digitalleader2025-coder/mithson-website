@@ -47,11 +47,13 @@
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-4);
 }
 
+/* four in a row on laptops and tablets, two on phones (end of this file) */
 .gallery-card {
+  position: relative;
   cursor: pointer;
   border-radius: var(--radius-xl);
   padding: var(--space-5);
@@ -63,7 +65,7 @@
   border: none;
   transition: border-color var(--duration-fast);
   border: 1px solid var(--color-border-2);
-  background: var(--grad-card);
+  background: #f1f8ff; /* a light tint, so the white PTFE parts stay visible */
 }
 
 .gallery-card:hover {
@@ -75,34 +77,36 @@
   outline-offset: 3px;
 }
 
-/* Placeholder visual */
+/* every picture sits whole inside the same size of space, so the rows line up */
 .gallery-card-visual {
   position: relative;
-  width: 80px;
-  height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 100%;
+  aspect-ratio: 5 / 4;
 }
 
-.gallery-card-shape {
+.gallery-card-visual img,
+.lightbox-visual img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* placed inside the box, so a tall picture cannot stretch it; room is left for the icon */
+.gallery-card-visual img { position: absolute; inset: 17% 10% 7%; width: 80%; height: 76%; }
+
+/* the enlarge icon */
+.gallery-card-zoom {
   position: absolute;
-  width: 56px;
-  height: 56px;
+  top: calc(var(--space-5) + 6px);
+  right: calc(var(--space-5) + 6px);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  border: 3px solid var(--color-accent);
-  opacity: 0.4;
-  animation: rotateSlow 8s linear infinite;
+  background: #fff;
+  color: var(--color-navy-base);
+  box-shadow: 0 4px 12px rgba(3, 54, 163, 0.16);
+  transition: background var(--duration-fast), color var(--duration-fast);
 }
 
-.gallery-card-shape--2 {
-  width: 36px;
-  height: 36px;
-  border-color: var(--color-blue);
-  animation-direction: reverse;
-  animation-duration: 5s;
-  opacity: 0.3;
-}
+.gallery-card:hover .gallery-card-zoom,
+.gallery-card:focus-visible .gallery-card-zoom { background: var(--color-navy-base); color: #fff; }
 
 .gallery-card-label {
   font-family: var(--font-display);
@@ -169,30 +173,8 @@
 }
 
 .lightbox-visual {
-  position: relative;
-  width: 400px;
-  height: 400px;
-  max-width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-@media (max-width: 768px) {
-  .lightbox-visual {
-    width: 250px;
-    height: 250px;
-  }
-}
-
-.lightbox-shape {
-  width: 90px !important;
-  height: 90px !important;
-}
-
-.lightbox-shape.gallery-card-shape--2 {
-  width: 56px !important;
-  height: 56px !important;
+  width: 100%;
+  height: min(420px, 46svh);
 }
 
 .lightbox-info { width: 100%; }
@@ -204,6 +186,14 @@
   color: var(--color-text);
 }
 
-@media (max-width: 640px) {
-  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 1024px) {
+  .gallery-card { padding: var(--space-3); }
+  .gallery-card-zoom { top: calc(var(--space-3) + 4px); right: calc(var(--space-3) + 4px); width: 28px; height: 28px; }
+}
+
+@media (max-width: 700px) {
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .lightbox-overlay { padding: var(--space-4); }
+  .lightbox-card { padding: var(--space-10) var(--space-5) var(--space-6); }
+  .lightbox-visual { height: min(300px, 40svh); }
 }

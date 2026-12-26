@@ -41,9 +41,12 @@ export async function brochureLinks(expiresInSeconds) {
   const { data, error } = await bucket.list();
   if (error) throw error;
   return Promise.all(data.filter((file) => file.name.toLowerCase().endsWith('.pdf')).map(async ({ name }) => {
-    const link = await bucket.createSignedUrl(name, expiresInSeconds, { download: name });
-    if (link.error) throw link.error;
-    return { name, url: link.data.signedUrl };
+    const [view, link] = await Promise.all([
+      bucket.createSignedUrl(name, expiresInSeconds),
+      bucket.createSignedUrl(name, expiresInSeconds, { download: name }),
+    ]);
+    if (view.error || link.error) throw view.error ?? link.error;
+    return { name, view: view.data.signedUrl, url: link.data.signedUrl };
   }));
 }
 

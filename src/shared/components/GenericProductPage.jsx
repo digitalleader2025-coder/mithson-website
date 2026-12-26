@@ -14,9 +14,7 @@ import {
 } from '../../shared/components/ProductPage';
 import { products } from '../../content/products';
 import SkewedCarousel from '../../shared/components/SkewedCarousel';
-import TypicalSpecs from '../../shared/components/TypicalSpecs';
 import ProductDetails from '../../shared/components/ProductDetails';
-import { typicalSpecs } from '../../content/typicalSpecs';
 import { ItemSpecList } from './ProductSpecList';
 import { productItems } from '../../content/productItems';
 
@@ -26,8 +24,6 @@ import imgHeli from '../../pages/Products/M-UNI-Seal/assets/genre/Heli Seals.web
 import imgIDFace from '../../pages/Products/M-UNI-Seal/assets/genre/ID Face Seals.webp';
 import imgODFace from '../../pages/Products/M-UNI-Seal/assets/genre/OD Face Seals.webp';
 
-import imgHammerUnionSeal from '../../pages/Products/Hammer-Union-Seal/assets/measurements/Seal Measurement.webp';
-import imgHammerUnionMeasurement from '../../pages/Products/Hammer-Union-Seal/assets/measurements/measurement.avif';
 
 import imgXmasElastomer from '../../pages/Products/Seals-X-Mas-Tree/assets/genre/Elastomer O-Ring.webp';
 import imgXmasSeat from '../../pages/Products/Seals-X-Mas-Tree/assets/genre/SEAT Seal.webp';
@@ -71,8 +67,6 @@ import shImg5 from '../../pages/Products/Seals-Hydraulic/assets/Hydraulic Seal K
 import diaImg1 from '../../pages/Products/Diaphragm-AODD/assets/Diaphragm.webp';
 import diaImg2 from '../../pages/Products/Diaphragm-AODD/assets/PILOT Shaft.webp';
 import diaImg3 from '../../pages/Products/Diaphragm-AODD/assets/PTFE Ball.webp';
-import diaImg4 from '../../pages/Products/Diaphragm-AODD/assets/PTFE O-Ring.webp';
-import diaImg5 from '../../pages/Products/Diaphragm-AODD/assets/PTFE Seat.webp';
 import diaImg6 from '../../pages/Products/Diaphragm-AODD/assets/Rubber Diaphragm.webp';
 
 import wtImg1 from '../../pages/Products/Washers-Transmission/assets/PEEK-Split Lock Washer.webp';
@@ -106,11 +100,6 @@ export default function GenericProductPage({ product }) {
             {product.slug === 'm-uni-seal' && (
               <ScrollReveal>
                 <MUNISealCustomSection />
-              </ScrollReveal>
-            )}
-            {product.slug === 'hammer-union-seal' && (
-              <ScrollReveal>
-                <HammerUnionCustomSection />
               </ScrollReveal>
             )}
             {product.slug === 'seals-x-mas-tree' && (
@@ -157,13 +146,6 @@ export default function GenericProductPage({ product }) {
             <ScrollReveal>
               <ProductHighlights highlights={product.highlights} />
             </ScrollReveal>
-            {typicalSpecs[product.slug] && (
-              <ScrollReveal>
-                <div style={{ marginBottom: '2.5rem' }}>
-                  <TypicalSpecs specs={typicalSpecs[product.slug]} />
-                </div>
-              </ScrollReveal>
-            )}
             <ScrollReveal delay={0.1}>
               <ProductApplications applications={product.applications} />
             </ScrollReveal>
@@ -323,31 +305,6 @@ function MUNISealCustomSection() {
   return (
     <div style={{ marginBottom: '3rem' }}>
       <SkewedCarousel items={withItemDetails('m-uni-seal', items)} />
-    </div>
-  );
-}
-
-function HammerUnionCustomSection() {
-  return (
-    <div style={{ marginBottom: '2rem' }}>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'center' }}>
-        
-        {/* First Image (Seal) */}
-        <div style={{ padding: '0.5rem', background: '#ffffff', borderRadius: '12px', boxShadow: '0 4px 20px rgba(3, 54, 163, 0.08)', width: '100%', maxWidth: '350px', display: 'flex', justifyContent: 'center' }}>
-          <img loading="lazy" src={imgHammerUnionSeal} alt="Hammer Union Seal" style={{ maxWidth: '100%', maxHeight: '200px', height: 'auto', borderRadius: '8px', objectFit: 'contain' }} />
-        </div>
-        
-        {/* Text */}
-        <p style={{ fontSize: '0.95rem', lineHeight: '1.5', color: 'var(--color-text)', textAlign: 'center', maxWidth: '600px', margin: '0' }}>
-          Hammer union seals are commonly offered in sizes ranging from 1″ to 6″ inner diameter, with dimensions specified by inner diameter (ID), outer diameter (OD), and overall height.
-        </p>
-
-        {/* Second Image (Measurement Data) */}
-        <div style={{ padding: '0.5rem', background: '#ffffff', borderRadius: '12px', boxShadow: '0 4px 20px rgba(3, 54, 163, 0.08)', width: '100%', maxWidth: '500px', display: 'flex', justifyContent: 'center' }}>
-          <img loading="lazy" src={imgHammerUnionMeasurement} alt="Hammer Union Seal Measurement Data" style={{ maxWidth: '100%', maxHeight: '250px', height: 'auto', borderRadius: '8px', objectFit: 'contain' }} />
-        </div>
-
-      </div>
     </div>
   );
 }
@@ -516,7 +473,7 @@ function UniLubeBearingCustomSection() {
       title: 'MSS-MB Solid Bush', 
       details: <CarouselItemDetails 
         title="Thick-Wall Single Metal Bearing"
-        description="MSS-MB bearings combine a durable metal structure with embedded solid lubricants made from graphite and oil, delivering high load and impact resistance with low friction. They provide reliable, maintenance-free performance across demanding operating conditions, including rotational, oscillating and frequent start-stop movements. With excellent wear resistance, low friction, chemical resistance and corrosion protection, they operate across temperatures from -40°C to +300°C."
+        description="MSS-MB bearings combine a durable metal structure with embedded solid lubricants made from graphite and oil, delivering high load and impact resistance with low friction. They provide reliable, maintenance-free performance across demanding operating conditions, including rotational, oscillating and frequent start-stop movements."
         attributes={[
           { label: 'Industries & Applications', value: 'Suitable for water, steam and gas turbines, iron foundries, steel and aluminum industries, furnaces, blowers, pumps, compressors, sewage treatment plants, thermal processing equipment, hot rolling mills, food and beverage machinery, packaging equipment, agricultural machinery and construction equipment.' }
         ]}
@@ -593,8 +550,6 @@ function DiaphragmAoddCustomSection() {
     { images: [diaImg1], title: 'Diaphragm' },
     { images: [diaImg2], title: 'Pilot Shaft' },
     { images: [diaImg3], title: 'PTFE Ball' },
-    { images: [diaImg4], title: 'PTFE O-Ring' },
-    { images: [diaImg5], title: 'PTFE Seat' },
     { images: [diaImg6], title: 'Rubber Diaphragm' }
   ];
 

@@ -66,7 +66,7 @@ export default function Footer() {
             </div>
 
             {/* Nav columns */}
-            {navigation.slice(0, 4).map((item) => (
+            {navigation.slice(0, 3).map((item) => (
               <div
                 key={item.path}
                 className={`footer-nav-col${item.label === 'Products' ? ' footer-nav-col--wide' : ''}${openColumn === item.path ? ' is-open' : ''}`}

@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import usePageMeta from '../../../shared/hooks/usePageMeta';
 import { ENQUIRY, fileProblem, sendEnquiry } from '../../../content/enquiry';
 import { PageHero } from '../../Capabilities/CapabilityPage';
 import '../../Capabilities/Capabilities.css';
 import '../ConnectWithUs/ConnectWithUs.css';
+import Captcha, { CAPTCHA_PROMPT } from '../../../shared/components/Captcha';
 
 const MARKETS = ['Oil & Gas', 'Downhole Tools', 'Life Science', 'Semiconductor', 'Aerospace', 'Automotive', 'Mining', 'Robotics', 'Other'];
 const INQUIRIES = ['Proposal', 'Material data', 'Drawing review', 'Other'];
@@ -93,6 +94,8 @@ export default function ApplicationDataPage() {
     </Field>
   );
 
+  const captchaRef = useRef(null);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     const found = check(form);
@@ -103,12 +106,15 @@ export default function ApplicationDataPage() {
       return;
     }
 
+    const captcha = captchaRef.current?.token();
+    if (!captcha) { setSubmitError(CAPTCHA_PROMPT); return; }
+
     setSubmitError('');
     const { name, email, notes, website, ...application } = form;
     try {
       await sendEnquiry({
         form: {
-          name, email, website,
+          name, email, website, captcha,
           subject: `Application data: ${form.company.trim()}`.slice(0, 160),
           message: notes.trim() || 'See the application data in this email.',
           application,
@@ -123,6 +129,7 @@ export default function ApplicationDataPage() {
       setErrors(err.fields ?? {});
       setSubmitError(err.message || 'Your details could not be sent. Please try again.');
     } finally {
+      captchaRef.current?.reset(); // each tick works once
       setStatus('');
     }
   };
@@ -183,6 +190,8 @@ export default function ApplicationDataPage() {
                 <label htmlFor="app-website">Website</label>
                 <input id="app-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={update} />
               </div>
+
+              <Captcha ref={captchaRef} />
 
               {submitError && <p className="application-error" role="alert">{submitError}</p>}
               <div>

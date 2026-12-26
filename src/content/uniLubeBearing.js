@@ -131,7 +131,7 @@ export const families = [
     detail: 'mb-graphite',
     lube: 'Embedded solid lubricant, such as graphite',
     text: 'For demanding applications with heavy mechanical loads, low-speed movement and reduced lubrication requirements. A metallic body incorporates solid lubricants such as graphite: the metal provides support and impact resistance, while the embedded lubricant reduces friction against the mating shaft.',
-    note: 'The published application temperature range of -40°C to +300°C belongs to this family only. Actual operating limits depend on material grade, load, movement and operating conditions.',
+    note: ' Actual operating limits depend on material grade, load, movement and operating conditions.',
     points: [
       'Thick-wall single-metal construction',
       'Embedded solid lubricants',

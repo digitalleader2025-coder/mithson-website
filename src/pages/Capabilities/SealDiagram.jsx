@@ -16,7 +16,7 @@ export default function SealDiagram() {
         <text x="505" y="155" className="seal-label">Pressure</text>
         <text x="125" y="155" className="seal-label">Sealed side</text>
       </svg>
-      <figcaption>Illustration only. It shows how pressure helps press a seal against the surfaces.</figcaption>
+      <figcaption>This shows how pressure helps press a seal against the surfaces.</figcaption>
     </figure>
   );
 }
