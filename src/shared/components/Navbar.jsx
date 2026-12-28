@@ -310,11 +310,9 @@ export default function Navbar() {
           const atPageEnd = currentScrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
 
           // Keep the bar off the footer on the last screen
-          // product pages keep the bar on their first two views (useScreenSteps.js)
-          const keep = document.documentElement.classList.contains('keep-menu');
-          if (!keep && currentScrollY > 80 && (atPageEnd || currentScrollY > lastScrollY)) {
+          if (currentScrollY > 80 && (atPageEnd || currentScrollY > lastScrollY)) {
             setHidden(true); // scrolling down
-          } else if (keep || currentScrollY < lastScrollY || currentScrollY <= 80) {
+          } else if (currentScrollY < lastScrollY || currentScrollY <= 80) {
             setHidden(false); // scrolling up
           }
           

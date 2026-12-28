@@ -1,21 +1,18 @@
 // The parts every short product page shares: the product viewer (screen 1), a picture with clickable
 // seal points (used for screen 2 on pages that need it), and the order band (screen 4).
 // Related products (screen 5) come from App.jsx.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import '../../../pages/Products/MITH-PLATE/MithPlate.css';
-import useScreenSteps from './useScreenSteps';
 import './ProductShowcase.css';
 
 const DATA = '/connect-with-us/application-data';
 
-/** Screen 1: a photo with the page title that stays still while the product slides over it, then one large picture with its name behind it; the picture choices change everything together. */
+/** Screen 1: a photo with the page title, then one large picture with its name behind it; the picture choices change everything together. */
 export function ProductViewer({ kicker, title, banner, items, brochure, renderPhoto, panelExtra }) {
   const [active, setActive] = useState(0);
   const [auto, setAuto] = useState(true); // turns itself until the customer touches it
   const item = items[active];
-  const section = useRef(null);
-  useScreenSteps(section);
   useEffect(() => {
     if (!auto || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     const timer = setTimeout(() => setActive((active + 1) % items.length), 5000);
@@ -28,7 +25,6 @@ export function ProductViewer({ kicker, title, banner, items, brochure, renderPh
 
   return (
     <section
-      ref={section}
       className="mv"
       aria-label={`${title} product types`}
       onKeyDown={(e) => { if (e.key === 'ArrowRight') pick(active + 1); if (e.key === 'ArrowLeft') pick(active - 1); }}
