@@ -18,7 +18,7 @@ export const navigation = [
     path: '/who-we-are',
     activePaths: ['/who-we-are'],
     children: [
-      { label: 'About Us', path: '/who-we-are/about-us' },
+      { label: 'About Us', path: '/' }, // the home page; listed in the footer only
       { label: 'HSSE & Quality', path: '/who-we-are/hsse-and-quality' },
       { label: 'Facilities', path: '/who-we-are/facilities' },
       { label: 'Sustainability', path: '/who-we-are/sustainability' },
@@ -171,7 +171,7 @@ const MENU_PRODUCTS = [
   single('/product-gallery', 'Product Gallery'),
 ];
 
-export const menuNavigation = navigation.map((item) => (item.label !== 'Products' ? item : {
+export const menuNavigation = navigation.map((item) => ({
   ...item,
-  children: MENU_PRODUCTS,
+  children: item.label === 'Products' ? MENU_PRODUCTS : item.children?.filter((child) => child.path !== '/'),
 }));

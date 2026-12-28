@@ -98,13 +98,13 @@ export const lifecycle = [
 ];
 
 export const aboutIndustries = [
-  { title: 'Oil & Gas', image: 'Oil & Gas', text: 'Sealing components for wellhead equipment, valves, downhole tools, and high-pressure applications.' },
-  { title: 'Automotive', image: 'Automotive', text: 'Polymer sealing and wear-related components for demanding automotive systems.' },
-  { title: 'Life Sciences', image: 'Life Science', text: 'Material-specific components for applications where chemical compatibility and product requirements are important.' },
-  { title: 'Semiconductor', image: 'Semiconductor', text: 'Precision polymer components for specialized equipment and demanding process environments.' },
-  { title: 'Aerospace', image: 'Aerospace', text: 'Engineered polymer components for applications requiring carefully selected materials and dimensional precision.' },
-  { title: 'Mining', image: 'Mining', text: 'Wear-resistant polymer components for equipment operating in demanding industrial environments.' },
-  { title: 'Downhole Tools', image: 'Downhole Tools', text: 'Sealing solutions for fluid handling, pumps, compressors, and process equipment.' },
+  { title: 'Oil & Gas', image: 'Oil & Gas', text: 'Seals for wellheads, valves and downhole tools.' },
+  { title: 'Automotive', image: 'Automotive', text: 'Sealing and wear parts for automotive systems.' },
+  { title: 'Life Sciences', image: 'Life Science', text: 'Chemically compatible polymer components.' },
+  { title: 'Semiconductor', image: 'Semiconductor', text: 'Precision polymer parts for process equipment.' },
+  { title: 'Aerospace', image: 'Aerospace', text: 'Dimensionally precise polymer components.' },
+  { title: 'Mining', image: 'Mining', text: 'Wear-resistant parts for heavy equipment.' },
+  { title: 'Downhole Tools', image: 'Downhole Tools', text: 'Sealing solutions for fluid handling.' },
 ];
 
 export const qualityFocus = [

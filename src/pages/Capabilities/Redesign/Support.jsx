@@ -5,14 +5,14 @@ import CapPage, { CapHero, ProductScreen, Link, motion, DATA, MEETING, Tabs } fr
 import support from './assets/support.webp';
 
 const STAGES = [
-  ['Before you order', 'Requirement definition and component selection.'],
-  ['During the project', 'Progress updates on drawings and samples.'],
-  ['After delivery', 'Performance feedback and continual improvement.'],
+  ['Pre-order', 'Requirement definition and component selection.'],
+  ['Project execution', 'Progress updates on drawings and samples.'],
+  ['Post-delivery', 'Performance feedback and continual improvement.'],
 ];
 const CONTACT = [
   ['Book a meeting', 'Microsoft Teams or Google Meet', MEETING, 'M3 7h18M7 3v4M17 3v4M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z'],
-  ['Send your details', 'Submit drawings and operating conditions in one form', DATA, 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7'],
-  ['Ask a question', 'Send a message or upload a file', '/connect-with-us', 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5'],
+  ['Submit application data', 'Submit drawings and operating conditions in one form', DATA, 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7'],
+  ['Technical query', 'Send a message or upload a file', '/connect-with-us', 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5'],
 ];
 
 function Stages() {

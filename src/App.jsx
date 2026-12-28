@@ -12,9 +12,6 @@ const CapOverview = lazy(() => import('./pages/Capabilities/Redesign/Overview'))
 const CapEngineering = lazy(() => import('./pages/Capabilities/Redesign/Engineering'));
 const CapTesting = lazy(() => import('./pages/Capabilities/Redesign/Testing'));
 const CapSupport = lazy(() => import('./pages/Capabilities/Redesign/Support'));
-const Home = lazy(() => import('./pages/Home'));
-// a sample, seen on localhost only
-const HomeEnhanced = import.meta.env.DEV ? lazy(() => import('./pages/HomeEnhanced')) : null;
 const AboutUs = lazy(() => import('./pages/WhoWeAre/AboutUs'));
 const HSSEQuality = lazy(() => import('./pages/WhoWeAre/HSSEQuality'));
 const Facilities = lazy(() => import('./pages/WhoWeAre/Facilities'));
@@ -94,8 +91,6 @@ function ScrollToTop() {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
-    // the home page journey scrolls itself into view
-    if (window.location.hash === '#journey') return;
     if (window.lenis) {
       window.lenis.scrollTo(0, { immediate: true });
     }
@@ -161,12 +156,12 @@ export default function App() {
         <Suspense fallback={<div className="page-loader" />}>
           <PageTransition>
             <Routes location={location}>
-              <Route path="/" element={<Home />} />
-              {import.meta.env.DEV && <Route path="/enhanced-home" element={<HomeEnhanced />} />}
+              {/* About Us is the home page; the earlier one is kept in future-products/home */}
+              <Route path="/" element={<AboutUs />} />
               
               {/* Who We Are */}
-              <Route path="/who-we-are" element={<Navigate to="/who-we-are/about-us" replace />} />
-              <Route path="/who-we-are/about-us" element={<AboutUs />} />
+              <Route path="/who-we-are" element={<Navigate to="/" replace />} />
+              <Route path="/who-we-are/about-us" element={<Navigate to="/" replace />} />
               <Route path="/who-we-are/quality-and-certification" element={<Navigate to="/who-we-are/hsse-and-quality" replace />} />
               <Route path="/who-we-are/hsse-and-quality" element={<HSSEQuality />} />
               <Route path="/who-we-are/facilities" element={<Facilities />} />

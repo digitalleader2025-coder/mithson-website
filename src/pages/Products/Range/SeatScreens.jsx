@@ -39,7 +39,7 @@ export function Strip({ title, text, brochure }) {
 
 export default function SeatScreen({ brochure }) {
   return (
-    <ProductScreen label="Valve seats: types and materials" title="Valve Seat Geometry and Material Selection" sub="A contoured seat matches the spherical surface of a ball valve. A flat-faced seat seals against the gate of a gate valve.">
+    <ProductScreen label="Valve seats: types and materials" title="Valve Seat Geometry and Material Selection">
       <div className="vs-grid">
         <div className="mu2-card vs-tight">
           <img src={tightSeal} alt="The seat between the valve body and the closed ball, holding the fluid back with no leak" loading="lazy" />

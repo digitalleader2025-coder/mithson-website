@@ -8,11 +8,8 @@
 .or-how li { padding: 8px 10px; border-radius: 12px; background: #e3f1ff; font-size: 0.8rem; text-align: center; }
 .or-how li b { display: block; font: 800 0.92rem var(--font-display); color: var(--color-navy-base); }
 .mu2 .mu2-screen ul.or-mats { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
-.or-mats li { display: flex; flex-direction: column; gap: 3px; padding: 10px 14px; border-left: 4px solid #42a4ff; }
-.or-mats strong { font-size: 1.05rem; color: var(--color-navy-base); }
-.or-mats span { font-size: 0.74rem; font-weight: 700; color: #2b8ff0; }
-.or-mats p { margin: 0; font-size: 0.79rem; line-height: 1.4; }
-.or-mats em { margin-top: auto; font-style: normal; font-size: 0.74rem; color: var(--color-navy-base); }
+.or-mats li { display: grid; place-items: center; min-height: 64px; padding: 7px 14px; border-left: 4px solid #42a4ff; text-align: center; }
+.or-mats strong { font: 800 1.35rem var(--font-display); color: var(--color-navy-base); }
 .or-strip { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 14px; padding: 12px 20px; border-radius: 16px; background: #e3f1ff; }
 .or-strip strong { font: 800 1rem var(--font-display); color: var(--color-navy-base); }
 .or-strip p { margin: 2px 0 0; font-size: 0.85rem; }
@@ -31,8 +28,6 @@
 .mu2 .mu2-screen .oh dd { margin: 0; font-size: 0.8rem; color: var(--color-navy-base); }
 
 @media (max-width: 1100px) {
-  .or-mats li { padding: 8px 10px; }
-  .or-mats p { font-size: 0.74rem; }
   .oh p { font-size: 0.8rem; }
 }
 @media (max-width: 899px) {
@@ -40,14 +35,12 @@
   .oh { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
-  .mu2 .mu2-screen ul.or-mats { grid-template-columns: minmax(0, 1fr); }
   .mu2 .mu2-screen .or-how ol { grid-template-columns: minmax(0, 1fr); }
   .mu2 .mu2-screen .oh dl { grid-template-columns: minmax(0, 1fr); }
 }
 /* keep the elastomer screen to one view: wider intro, tighter rows */
 .mu2 .mu2-screen:has(.or) .mu2-sub { max-width: 1100px; margin-bottom: 10px; }
 .mu2 .mu2-screen ul.or-mats { gap: 8px; }
-.or-mats li { padding-block: 7px; }
 .or-strip { margin-top: 10px; padding-block: 8px; }
 /* this picture has its own white background: blend it into the card instead of shadowing a box */
 .oh-pics img.oh-flat { filter: none; mix-blend-mode: multiply; }

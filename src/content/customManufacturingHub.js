@@ -25,11 +25,11 @@ export const customManufacturingHub = {
   waysNote: 'Many components can be produced by either route, and PTFE components often combine both. Mithson engineers advise on route selection.',
   // screen 3: [title, what we do, picture, what the customer sends, confirms or receives]
   steps: [
-    ['Requirement Input', 'Drawing, CAD model, sample or operating conditions, with data for the existing component.', input, 'You send: service conditions and quantity.'],
-    ['Material Selection', 'Elastomers, fluoropolymers and thermoplastics compared against service conditions.', material, 'You get: a material recommendation.'],
-    ['Design Review', 'Dimensions, fits and surface finish reviewed. Mold preparation for molded components.', review, 'You confirm: the drawing before manufacture.'],
-    ['Sample Part', 'First article produced and inspected before batch production.', sample, 'You approve: the sample.'],
-    ['Production', 'Molded in dedicated tooling, or CNC turned, milled, drilled and threaded.', production, 'We choose: the molding or machining route.'],
-    ['Inspection and Support', 'Dimensional and visual inspection to drawing, with technical support after delivery.', inspect, 'You receive: components verified to drawing.'],
+    ['Requirement Input', 'Drawing, CAD model, sample or operating conditions, with data for the existing component.', input, 'Input: service conditions and quantity.'],
+    ['Material Selection', 'Elastomers, fluoropolymers and thermoplastics compared against service conditions.', material, 'Output: material recommendation.'],
+    ['Design Review', 'Dimensions, fits and surface finish reviewed. Mold preparation for molded components.', review, 'Approval: drawing before manufacture.'],
+    ['Sample Part', 'First article produced and inspected before batch production.', sample, 'Approval: first article.'],
+    ['Production', 'Molded in dedicated tooling, or CNC turned, milled, drilled and threaded.', production, 'Selection: molding or machining route.'],
+    ['Inspection and Support', 'Dimensional and visual inspection to drawing, with technical support after delivery.', inspect, 'Output: components verified to drawing.'],
   ],
 };

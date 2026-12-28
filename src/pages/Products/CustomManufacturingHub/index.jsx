@@ -34,7 +34,7 @@ function Flow() {
     <section className="cm-screen">
       <div className="container">
         <p className="cm-k">Customization</p>
-        <h2>From Your Drawing to a Finished Part</h2>
+        <h2>From Customer Drawing to Finished Component</h2>
         <ProcessFlow steps={page.steps} long />
       </div>
     </section>

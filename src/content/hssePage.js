@@ -14,14 +14,6 @@ export const hsseFacts = [
   { icon: 'layers', title: 'API 6A / NORSOK / BAM', text: 'Material-related references' },
 ];
 
-export const qualityApproach = [
-  { icon: 'search', title: 'Application Understanding', text: 'We review customer drawings, specifications, operating conditions and application requirements to understand the purpose and expected performance of each component.', points: ['Customer drawings and specifications', 'Operating conditions and media', 'Functional and performance requirements'] },
-  { icon: 'layers', title: 'Material Selection', text: "We consider the material's mechanical, thermal and chemical properties when selecting polymers, thermoplastics and elastomers. The selection is based on the intended application and specified operating conditions.", points: ['Polymers, thermoplastics and elastomers', 'Mechanical, thermal and chemical properties', 'Matched to your application'] },
-  { icon: 'cube', title: 'Engineering and Product Development', text: 'Product design and development focus on dimensional requirements, material behaviour, component geometry and functional suitability. Prototypes and samples can be evaluated against agreed specifications before production approval.', points: ['Dimensions, geometry and material behaviour', 'Prototypes and samples where needed', 'Checked against agreed specifications'] },
-  { icon: 'gear', title: 'Manufacturing Process Control', text: 'Manufacturing activities are monitored to maintain consistency with approved drawings, material specifications and process requirements. Appropriate inspection stages help identify deviations during production.', points: ['Made to approved drawings', 'Material and process requirements followed', 'Inspection stages during production'] },
-  { icon: 'shield', title: 'Inspection and Customer Support', text: 'Finished components are checked against applicable requirements before dispatch. Customer feedback and post-delivery support contribute to corrective action and ongoing improvement.', points: ['Finished parts checked before dispatch', 'Support after delivery', 'Your feedback leads to improvement'] },
-];
-
 export const isoText = [
   'Mithson identifies itself as an ISO 9001:2015 certified company. ISO 9001 is an international quality management system standard that provides a framework for consistent processes, customer focus, documented controls and continual improvement.',
   'For customers, a quality management system helps establish a structured approach to managing product requirements, manufacturing processes, inspection activities and customer feedback.',
@@ -100,9 +92,9 @@ export const environmentShort = [
 
 export const safetyShort = [
   { icon: 'alert', title: 'Risk awareness', text: 'Early hazard identification.' },
-  { icon: 'gear', title: 'Machine safety', text: 'Safeguards and trained operators.' },
+  { icon: 'machine', title: 'Machine safety', text: 'Safeguards and trained operators.' },
   { icon: 'helmet', title: 'Protective equipment', text: 'Selected by task risk.' },
-  { icon: 'people', title: 'Safe working', text: 'Procedure compliance and hazard reporting.' },
+  { icon: 'worker', title: 'Safe working', text: 'Procedure compliance and hazard reporting.' },
   { icon: 'siren', title: 'Emergency readiness', text: 'Response plans, contacts and first aid.' },
 ];
 

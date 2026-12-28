@@ -2,12 +2,13 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import usePageMeta from '../../../shared/hooks/usePageMeta';
+import ColorIcon from '../../../shared/components/ColorIcon';
 import { capabilityCards, facilitiesIntro, facilityFacts, locations } from '../../../content/facilitiesPage';
 import imgBuilding from '../../../assets/about/mithson-building.webp';
 import imgUnit2 from '../../../assets/about/unit-2.webp';
-// the capability cards use the same pictures as the pages they open
-import imgSimulation from '../../Capabilities/Redesign/assets/sim-pressure.webp';
-import imgTesting from '../../Capabilities/Redesign/assets/testing-samples.webp';
+// the capability card pictures: simulation squared to the front, testing without the scale
+import imgSimulation from '../../../assets/about/facility-simulation.webp';
+import imgTesting from '../../../assets/about/facility-testing.webp';
 import imgSupport from '../../Capabilities/Redesign/assets/support.webp';
 import imgSemiconductor from '../../../assets/industries/Semiconductor.webp';
 import './Facilities.css';
@@ -34,16 +35,12 @@ const ICONS = {
   layers: <path d="M12 3 3 8l9 5 9-5-9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" />,
   people: <><circle cx="9" cy="8" r="3" /><circle cx="17" cy="9" r="2.5" /><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5.5" /></>,
   cube: <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12v9M12 12 4 7.5" />,
-  chart: <><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M7 12l3-3 3 2 4-4M8 20h8M12 16v4" /></>,
   ruler: <path d="M3 17 17 3l4 4L7 21l-4-4ZM7 13l2 2M10 10l2 2M13 7l2 2" />,
-  flask: <path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7 15h10" />,
-  headset: <><path d="M4 14v-2a8 8 0 0 1 16 0v2" /><rect x="3" y="14" width="4" height="6" rx="1.5" /><rect x="17" y="14" width="4" height="6" rx="1.5" /></>,
   rig: <path d="M12 3 7 21M12 3l5 18M8.5 15h7M10 9h4M5 21h14" />,
   car: <><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3z" /><circle cx="7.5" cy="16" r="1.5" /><circle cx="16.5" cy="16" r="1.5" /></>,
   truck: <><path d="M2 16V8h11l3 4h5v4H2Z" /><circle cx="6" cy="17" r="2" /><circle cx="17" cy="17" r="2" /></>,
   chip: <><rect x="7" y="7" width="10" height="10" rx="1.5" /><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4" /></>,
   plane: <path d="M10 14 3 12l1-2 7 1 4-7h2l-1 8 5 1v2l-5 1 1 5h-2l-4-5-1 4H8l1-5Z" />,
-  building: <path d="M4 21V5l8-2v18M12 21V9l8 3v9M2 21h20M7 8h2M7 12h2M7 16h2M15 14h2M15 17h2" />,
   calendar: <path d="M4 5h16v15H4zM4 9h16M9 3v4M15 3v4" />,
   phone: <path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" />,
 };
@@ -182,7 +179,7 @@ export default function FacilitiesPage() {
                 <Link to={cap.path} className="fac-cap">
                   <Picture name={cap.image} className="fac-cap-pic" />
                   <div className="fac-cap-body">
-                    <span className="fac-icon"><Icon name={cap.icon} /></span>
+                    <span className="fac-icon"><ColorIcon name={cap.icon} size={32} /></span>
                     <h3>{cap.title}</h3>
                     <p>{cap.text}</p>
                     <span className="fac-more">Learn more <Arrow /></span>
@@ -198,7 +195,7 @@ export default function FacilitiesPage() {
       <section className="fac-cta">
         <div className="container fac-cta-grid">
           <Reveal className="fac-cta-text">
-            <span className="fac-cta-icon"><Icon name="building" size={40} /></span>
+            <span className="fac-cta-icon"><ColorIcon name="building" size={52} /></span>
             <div>
               <span className="fac-label">Plan a Visit or Discuss Your Requirements</span>
               <h2>Connect with the Right Team</h2>

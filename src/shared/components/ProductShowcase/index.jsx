@@ -144,8 +144,8 @@ export function OrderBand({ brochure }) {
       <div className="container mp-cta-grid">
         <div>
           <span className="mp-label mp-label--dark">Engineering review</span>
-          <h2>Let&apos;s find the right sealing configuration</h2>
-          <p>Share your drawing and operating conditions, or ask for our brochure.</p>
+          <h2>Specify the right sealing configuration</h2>
+          <p>Submit the drawing and operating conditions, or request the brochure.</p>
           <p className="mp-cta-contact">Contact Mithson: <a href="mailto:sales@mithson.com">sales@mithson.com</a></p>
         </div>
         <div className="mp-cta-actions">

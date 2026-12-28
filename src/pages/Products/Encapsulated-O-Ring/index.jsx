@@ -31,7 +31,7 @@ const plain = [
     points: ['Available in NBR, HNBR, FKM (Viton) and FFKM', ...oring.points.slice(0, 3)] },
   { name: 'Red O-Ring', short: 'Red', photo: 'red', mat: 'Silicone',
     text: 'Silicone O-rings. ' + oring.text.split('. ')[0] + '.',
-    points: ['Silicone (VMQ) compound', ...oring.points.slice(0, 3)] },
+    points: ['Silicone compound', ...oring.points.slice(0, 3)] },
   { name: 'PTFE O-Ring', short: 'PTFE', photo: 'white', mat: 'Solid PTFE',
     text: 'Solid PTFE O-rings with a low coefficient of friction and broad chemical resistance.',
     points: ['Resistant to almost all chemicals', 'Low-friction, non-stick surface', 'Higher stiffness and lower elastic recovery than elastomers', 'Requires application-specific groove design'],
@@ -50,14 +50,7 @@ const steps = [
   ['Compression', 'Joint closure applies initial squeeze.'],
   ['Energisation', 'Fluid pressure increases contact stress at the clearance gap.'],
 ];
-const materials = [
-  ['NBR', 'General oil service', 'An economical general-purpose compound for mineral oils, greases and hydraulic fluids.', 'Hydraulic systems'],
-  ['HNBR', 'Improved over NBR', 'Retains oil resistance with higher tensile strength, heat resistance and abrasion resistance.', 'Demanding oil and gas service'],
-  ['FKM', 'Heat and chemical service', 'Good resistance to elevated temperature, oils, fuels and many chemicals.', 'Hot oil and fuel systems'],
-  ['FFKM', 'Severe service', 'A high-performance compound for extreme temperature and aggressive chemical media.', 'Critical process equipment'],
-  ['EPDM', 'Water, steam and weathering', 'Resistant to water, steam, UV and ozone. Not compatible with mineral oils.', 'Water, steam and outdoor equipment'],
-  ['Silicone (VMQ)', 'Wide temperature range', 'Retains elasticity across a wide temperature range.', 'Static sealing joints'],
-];
+const materials = ['NBR', 'HNBR', 'FKM', 'FFKM', 'EPDM', 'Silicone'];
 
 function Elastomer() {
   return (
@@ -73,9 +66,7 @@ function Elastomer() {
         <div>
           <h3>Elastomer Selection</h3>
           <ul className="or-mats">
-            {materials.map(([name, tag, text, best]) => (
-              <li key={name} className="mu2-card"><strong>{name}</strong><span>{tag}</span><p>{text}</p><em><b>Typical service:</b> {best}</em></li>
-            ))}
+            {materials.map((name) => <li key={name} className="mu2-card"><strong>{name}</strong></li>)}
           </ul>
         </div>
       </div>
@@ -98,7 +89,7 @@ function Harsh() {
           <p>An elastomer core is fully enclosed in a seamless fluoropolymer jacket. The core provides elastic recovery and sealing force, while the jacket isolates the elastomer from aggressive media.</p>
           <dl>
             <div><dt>Core</dt><dd>FKM, for low compression set</dd></div>
-            <div><dt>Jacket</dt><dd>FEP for general service, PFA for higher temperature</dd></div>
+            <div><dt>Jacket</dt><dd>FEP for general service</dd></div>
             <div><dt>Service</dt><dd>Aggressive media in static joints</dd></div>
             <div><dt>Applications</dt><dd>Valves, pumps, flanges and tanks</dd></div>
           </dl>

@@ -301,40 +301,26 @@ const items = [{
   name: 'MITH PLATE valve plate',
   short: 'MITH PLATE',
   image: mithPlateImage,
-  line: 'A precision-engineered polymer valve plate for reciprocating compressors, and an alternative to conventional metallic plates.',
-  points: ['Reduced moving mass compared with many metallic plates', 'Low coefficient of friction in suitable grades', 'Impact and vibration damping', 'Manufactured to customer drawings and valve design'],
+  line: 'A polymer valve plate for the suction and discharge valves of reciprocating compressors. Differential pressure lifts the plate to pass gas, and springs return it to the seat to limit reverse flow.',
+  points: [
+    'Lower moving mass than steel plates for rapid valve response',
+    'Reduced impact stress on the valve seat and guard',
+    'Conforming sealing face to limit reverse gas leakage',
+    'Non-metallic construction, not subject to metallic corrosion',
+    'Plate thickness and port profile to customer drawing',
+  ],
   specs: [['Materials', 'Carbon PTFE, Glass Filled PEEK, Nylon']],
 }];
 const MATERIAL_IMAGES = { 'carbon-ptfe': imgCarbon, 'glass-peek': imgPeek, nylon: imgNylon };
 // Screen 2: engineering wording asked for in December 2026. The title is the user's own.
 const POINTS = [
-  ['feather', 'Reduced moving mass', 'Lower plate inertia supports faster opening and closing response.'],
-  ['shield', 'Reduced impact loading', 'Lower contact stress helps limit wear on the valve seat and guard.'],
-  ['wave', 'Vibration damping', 'Polymer damping helps attenuate impact energy and valve noise.'],
-  ['slide', 'Low coefficient of friction', 'Reduced sliding resistance in suitable material grades.'],
-  ['seal', 'Sealing integrity', 'A precision-machined sealing face conforms closely to the valve seat.'],
-  ['drawing', 'Application-specific geometry', 'Manufactured to customer drawings, dimensions and valve design.'],
+  ['feather', 'Reduced moving mass', 'Low-density polymer reduces inertia, supporting rapid opening and closing.'],
+  ['shield', 'Reduced impact stress', 'Lower elastic modulus than steel reduces seat and guard impact stress.'],
+  ['wave', 'Impact damping', 'Viscoelastic material behaviour dissipates part of the impact energy.'],
+  ['gas', 'Particulate tolerance', 'Helps resist nicks and cracks from debris.'],
+  ['seal', 'Seat conformity', 'The polymer face conforms to the seat, limiting reverse leakage.'],
+  ['drawing', 'Application-specific geometry', 'Plate thickness and port profile to customer drawing.'],
 ];
-
-const KEY_FEATURES = [
-  ['feather', 'Reduced moving mass', 'Lower density than conventional metals.'],
-  ['slide', 'Low coefficient of friction', 'In suitable material grades.'],
-  ['wave', 'Sealing and damping', 'Dependent on grade and application.'],
-  ['drawing', 'Application-specific geometry', 'Dimensions to customer drawing.'],
-];
-
-function Features() {
-  return (
-    <>
-      <p className="mq-k">Key features</p>
-      <ul className="mq-avail">
-        {KEY_FEATURES.map(([icon, title, text]) => (
-          <li key={title}><span><Icon name={icon} size={18} /></span><div><strong>{title}</strong><em>{text}</em></div></li>
-        ))}
-      </ul>
-    </>
-  );
-}
 
 function Overview() {
   return (
@@ -397,7 +383,7 @@ export default function MITHPLATEPage() {
   usePageMeta('MITH PLATE', mithPlateHero.lead.slice(0, 155));
   return (
     <div className="page-wrapper mp-page mu-page mu2">
-      <ProductViewer kicker="Polymer valve plates" title="MITH PLATE" banner={banner} items={items} brochure={BROCHURE} renderPhoto={(item, bg) => <PlateStage bg={bg} />} panelExtra={<Features />} />
+      <ProductViewer kicker="Polymer valve plates" title="MITH PLATE" banner={banner} items={items} brochure={BROCHURE} renderPhoto={(item, bg) => <PlateStage bg={bg} />} />
       <Overview />
       <Materials />
       <OrderBand brochure={BROCHURE} />

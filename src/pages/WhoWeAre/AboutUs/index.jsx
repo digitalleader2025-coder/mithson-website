@@ -2,14 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, animate, motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import ScrollReveal from '../../../shared/components/ScrollReveal';
-import usePageMeta from '../../../shared/hooks/usePageMeta';
 import {
   aboutIndustries,
   aboutStats,
   lifecycle,
   whoWeAreShort,
 } from '../../../content/about';
-import imgHeroProducts from '../../../assets/about/hero-seals-disc.webp';
+import imgOffshore from '../../../assets/about/hero-offshore.webp'; // the Oil & Gas picture with 400px more sky on top
 import imgBuilding from '../../../assets/about/mithson-building.webp';
 import imgFcs from '../../../assets/history/FCS.webp';
 import imgUnit2 from '../../../assets/about/unit-2.webp';
@@ -20,6 +19,12 @@ import imgSemiconductor from '../../../assets/industries/Semiconductor.webp';
 import imgAerospace from '../../../assets/industries/Aerospace.webp';
 import imgMining from '../../../assets/industries/Mining.webp';
 import imgDownholetools from '../../../assets/industries/Downhole Tools.webp';
+import stepApplication from '../../../assets/about/step-application.webp';
+import stepMaterial from '../../Capabilities/Redesign/assets/photo-material.webp';
+import stepDesign from '../../Capabilities/Redesign/assets/photo-design.webp';
+import stepPrototype from '../../Capabilities/Redesign/assets/photo-prototype.webp';
+import stepManufacture from '../../Capabilities/Redesign/assets/photo-manufacture.webp';
+import stepSupport from '../../Capabilities/Redesign/assets/photo-support.webp';
 import './AboutUs.css';
 
 const INDUSTRY_IMAGES = {
@@ -44,24 +49,10 @@ const ICONS = {
   layers: <path d="M12 3 3 8l9 5 9-5-9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" />,
   sectors: <><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" /></>,
   pin: <><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11Z" /><circle cx="12" cy="10" r="2.5" /></>,
-  flask: <path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7 15h10" />,
-  gear: <><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z" /></>,
-  tools: <path d="m14.7 6.3 3-3a4 4 0 0 1-5.4 5.4L6 15l-2 1-1 2 1 1 2-1 1-2 6.3-6.3M15 15l5 5M17 13l4 4-2 2-4-4" />,
-  shield: <><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z" /><path d="m9 12 2 2 4-4" /></>,
-  search: <><circle cx="11" cy="11" r="6" /><path d="m20 20-4.5-4.5M8.5 11h5M11 8.5v5" /></>,
-  ruler: <path d="M3 17 17 3l4 4L7 21l-4-4ZM7 13l2 2M10 10l2 2M13 7l2 2" />,
-  cube: <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12v9M12 12 4 7.5" />,
-  factory: <path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17H3ZM7 17h2M12 17h2M17 17h1" />,
-  rig: <path d="M12 3 7 21M12 3l5 18M8.5 15h7M10 9h4M5 21h14M12 3V1" />,
-  car: <><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3z" /><circle cx="7.5" cy="16" r="1.5" /><circle cx="16.5" cy="16" r="1.5" /></>,
-  chip: <><rect x="7" y="7" width="10" height="10" rx="1.5" /><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4" /></>,
-  plane: <path d="M10 14 3 12l1-2 7 1 4-7h2l-1 8 5 1v2l-5 1 1 5h-2l-4-5-1 4H8l1-5Z" />,
-  truck: <><path d="M2 16V8h11l3 4h5v4H2Z" /><circle cx="6" cy="17" r="2" /><circle cx="17" cy="17" r="2" /></>,
 };
 
 const STAT_ICONS = ['calendar', 'layers', 'sectors', 'pin'];
-const LIFECYCLE_ICONS = ['search', 'layers', 'ruler', 'cube', 'factory', 'shield'];
-const INDUSTRY_ICONS = { 'Oil & Gas': 'rig', Automotive: 'car', 'Life Sciences': 'flask', Semiconductor: 'chip', Aerospace: 'plane', Mining: 'truck', 'Downhole Tools': 'factory' };
+const LIFECYCLE_PHOTOS = [stepApplication, stepMaterial, stepDesign, stepPrototype, stepManufacture, stepSupport];
 
 function Icon({ name, size = 24 }) {
   return (
@@ -142,11 +133,10 @@ function Hero() {
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const bgY = useTransform(scrollYProgress, [0, 1], ['0%', reduceMotion ? '0%' : '18%']);
-  const imageY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : -60]);
 
   return (
     <section ref={ref} className="about-hero">
-      <motion.div className="about-hero-bg" style={{ y: bgY, backgroundImage: `url("${imgOilGas}")` }} aria-hidden="true" />
+      <motion.div className="about-hero-bg" style={{ y: bgY, backgroundImage: `url("${imgOffshore}")` }} role="img" aria-label="Offshore oil and gas platform at sea" />
       <div className="container">
         <div className="about-hero-grid">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
@@ -157,20 +147,9 @@ function Hero() {
               high-performance sealing solutions for critical industries.
             </p>
             <div className="about-actions">
-              <Link to="/products" className="btn btn-primary">Explore Products <Arrow /></Link>
-              <Link to="/capabilities" className="btn btn-outline">Our Capabilities</Link>
+              <Link to="/book-a-meeting" className="btn btn-primary"><Icon name="calendar" size={18} /> Book a Meeting</Link>
+              <Link to="/products" className="btn btn-outline">Explore Products</Link>
             </div>
-          </motion.div>
-          <motion.div
-            className="about-hero-visual"
-            style={{ y: imageY }}
-            initial={{ opacity: 0, scale: 0.9, x: 40 }}
-            animate={{ opacity: 1, scale: 1, x: 0 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-          >
-            <span className="about-hero-glow" aria-hidden="true" />
-            <img className="about-hero-float" src={imgHeroProducts} alt="PTFE spring-energized seals, O-rings and a packing set on a blue disc" />
-            <span className="about-caption">Illustrative image</span>
           </motion.div>
         </div>
 
@@ -199,10 +178,11 @@ function useFlowPath(ref) {
     const measure = () => {
       const icons = box.querySelectorAll('.about-flow-icon');
       if (icons.length < 6) return;
-      const origin = box.getBoundingClientRect();
+      // offsets ignore the steps' scale-in animation, so the line meets the middle of each picture
+      const origin = { width: box.offsetWidth, height: box.offsetHeight };
       const centre = (i) => {
-        const r = icons[i].getBoundingClientRect();
-        return { x: r.left - origin.left + r.width / 2, y: r.top - origin.top + r.height / 2 };
+        const [icon, li] = [icons[i], icons[i].closest('li')];
+        return { x: li.offsetLeft + icon.offsetLeft + icon.offsetWidth / 2, y: li.offsetTop + icon.offsetTop + icon.offsetHeight / 2 };
       };
       const [a, c, d, f] = [centre(0), centre(2), centre(3), centre(5)];
       if (d.y <= c.y + 1) { setShape(null); return; }
@@ -253,7 +233,7 @@ function Lifecycle() {
             animate={inView ? { opacity: 1, scale: 1 } : undefined}
             transition={{ duration: 0.45, delay: 0.2 + index * 0.22 }}
           >
-            <span className="about-flow-icon"><Icon name={LIFECYCLE_ICONS[index]} size={26} /></span>
+            <img className="about-flow-icon" src={LIFECYCLE_PHOTOS[index]} alt="" loading="lazy" />
             <span className="about-flow-number">{String(index + 1).padStart(2, '0')}</span>
             <h3>{stage.title}</h3>
             <p>{stage.text}</p>
@@ -265,8 +245,6 @@ function Lifecycle() {
 }
 
 export default function AboutUsPage() {
-  usePageMeta('About Us', 'Mithson Sealing Solutions designs and manufactures high-performance polymer seals and precision components, with over 25 years of group heritage.');
-
   return (
     <div className="page-wrapper about-page">
       {/* 01 Hero with key facts */}
@@ -302,10 +280,9 @@ export default function AboutUsPage() {
       <Section id="industries" label="Industries We Serve" title="Engineering Solutions Across Multiple Sectors.">
         <Stagger className="about-industries" step={0.06}>
           {aboutIndustries.map((industry) => (
-            <motion.div key={industry.title} variants={item} className={`about-industry-cell${industry.image ? '' : ' about-industry-cell--plain'}`}>
+            <motion.div key={industry.title} variants={item} className="about-industry-cell">
               <div className="about-industry" tabIndex={0}>
-                {industry.image && <img src={INDUSTRY_IMAGES[industry.image]} alt="" loading="lazy" />}
-                <span className="about-industry-icon"><Icon name={INDUSTRY_ICONS[industry.title]} size={28} /></span>
+                <img src={INDUSTRY_IMAGES[industry.image]} alt="" loading="lazy" />
                 <div className="about-industry-text">
                   <h3>{industry.title}</h3>
                   <p>{industry.text}</p>
