@@ -7,20 +7,12 @@ import imgHero from './assets/hero.webp';
 import imgAbsorb from './assets/absorb.webp';
 import imgReduce from './assets/reduce.webp';
 import imgRethink from './assets/reverse-logistics.webp';
+import ColorIcon from '../../../shared/components/ColorIcon';
 import './Green.css';
 
 const EASE = [0.22, 1, 0.36, 1];
 const CONTACT = '/connect-with-us';
 const PHOTOS = { absorb: imgAbsorb, reduce: imgReduce, rethink: imgRethink };
-const ICONS = {
-  tree: <><circle cx="12" cy="9" r="6" /><path d="M12 15v6M9 21h6" /></>,
-  bolt: <path d="M13 2 4 14h7l-1 8 9-12h-7z" />,
-  cycle: <path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5" />,
-  leaf: <path d="M5 21c0-9 5-15 15-16-1 10-7 15-15 16Zm0 0c3-4 6-7 10-9" />,
-};
-const Icon = ({ name, size = 22 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[name]}</svg>
-);
 const Arrow = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
@@ -46,13 +38,13 @@ function Hero() {
     <section className="sg-hero" id="sus-top">
       <div className="container sg-hero-grid">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE }}>
-          <span className="sg-chip"><Icon name="leaf" size={16} /> Sustainability</span>
+          <span className="sg-chip"><ColorIcon name="leaf" size={18} /> Sustainability</span>
           <h1>Building a More Responsible <span>Industrial Future</span></h1>
           <p>{heroText}</p>
           <p className="sg-focus"><strong>Our focus:</strong> {focusLine}</p>
           <div className="sg-actions">
             <button type="button" className="sg-btn sg-btn--solid" onClick={() => goTo('sus-initiatives')}>Explore Our Initiatives <Arrow /></button>
-            <Link to={CONTACT} className="sg-btn sg-btn--ghost"><Icon name="leaf" size={18} /> Discuss Sustainability</Link>
+            <Link to={CONTACT} className="sg-btn sg-btn--ghost"><ColorIcon name="leaf" size={20} /> Discuss Sustainability</Link>
           </div>
         </motion.div>
         <motion.div className="sg-hero-photo" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.15, ease: EASE }}>
@@ -74,7 +66,7 @@ function Initiatives() {
           {carbonCards.map((c, i) => (
             <Reveal as="article" key={c.key} delay={0.1 + i * 0.12} className="sg-card">
               <div className={`sg-card-photo sg-card-photo--${c.key}`}><img src={PHOTOS[c.key]} alt={c.alt ?? ''} loading="lazy" /></div>
-              <header><span className="sg-ico"><Icon name={c.icon} /></span><div><h3>{c.title}</h3><span>{c.sub}</span></div></header>
+              <header><span className="sg-ico"><ColorIcon name={c.icon === 'cycle' ? 'recycle' : c.icon} size={28} /></span><div><h3>{c.title}</h3><span>{c.sub}</span></div></header>
               <ul>{c.points.map((p) => <li key={p}>{p}</li>)}</ul>
             </Reveal>
           ))}

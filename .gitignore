@@ -49,3 +49,7 @@ build-docs/Mithson-Setup-Steps.pdf
 
 # Copy of the old website for review with the customer: not for GitHub
 build-docs/old-site-review/
+
+# Cloudflare tool
+.wrangler/
+.dev.vars*

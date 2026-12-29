@@ -4,6 +4,7 @@ import { BROCHURE_RATE_LIMIT, TEST_SECRET_KEY, brochureErrors } from '../src/con
 import { isNewTemporaryDomain, isPublicNumber, isTemporaryEmail } from './_lib/temporaryContacts.js';
 import { brochureLinks, isSupabaseConfigured, saveEnquiry } from './_lib/supabase.js';
 import { sendEnquiryEmail } from './_lib/mailer.js';
+import { UNSAFE_LINK, hasUnsafeLink } from './_lib/unsafeLinks.js';
 import { isOverLimit } from './_lib/store.js';
 import { clientAddress, getJsonBody, isProduction, sendJson } from './_lib/http.js';
 
@@ -70,6 +71,7 @@ export default async function handler(req, res) {
     return sendJson(res, 502, { error: 'We could not check the reCAPTCHA. Please try again.' });
   }
 
+  if (await hasUnsafeLink(body)) return sendJson(res, 400, { error: UNSAFE_LINK });
   if (await isNewTemporaryDomain(data.email)) {
     return sendJson(res, 400, { error: 'Check the highlighted fields.', fields: { email: TEMPORARY_EMAIL } });
   }

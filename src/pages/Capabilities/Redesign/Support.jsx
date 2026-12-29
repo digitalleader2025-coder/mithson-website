@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import CapPage, { CapHero, ProductScreen, Link, motion, DATA, MEETING, Tabs } from './shared';
+import ColorIcon from '../../../shared/components/ColorIcon';
 import support from './assets/support.webp';
 
 const STAGES = [
@@ -10,9 +11,9 @@ const STAGES = [
   ['Post-delivery', 'Performance feedback and continual improvement.'],
 ];
 const CONTACT = [
-  ['Book a meeting', 'Microsoft Teams or Google Meet', MEETING, 'M3 7h18M7 3v4M17 3v4M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z'],
-  ['Submit application data', 'Submit drawings and operating conditions in one form', DATA, 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7'],
-  ['Technical query', 'Send a message or upload a file', '/connect-with-us', 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5'],
+  ['Book a meeting', 'Microsoft Teams or Google Meet', MEETING, 'calendar'],
+  ['Submit application data', 'Submit drawings and operating conditions in one form', DATA, 'clipboard'],
+  ['Technical query', 'Send a message or upload a file', '/connect-with-us', 'chat'],
 ];
 
 function Stages() {
@@ -30,7 +31,7 @@ function Stages() {
         {CONTACT.map(([name, text, path, icon], i) => (
           <motion.li key={name} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}>
             <Link to={path}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg>
+              <ColorIcon name={icon} />
               <strong>{name}</strong>{text}<i>&rarr;</i>
             </Link>
           </motion.li>
@@ -49,7 +50,7 @@ export default function Support() {
         text="Technical assistance from initial enquiry to post-delivery, covering drawings, material selection and application questions."
         actions={<><Link to={MEETING} className="btn btn-primary">Book a Meeting</Link><Link to={DATA} className="btn btn-outline">Send an Enquiry</Link></>}
       >
-        <figure className="cp-photo cp-float"><img src={support} alt="Laptop video call, a parcel of seals and a support headset" /></figure>
+        <figure className="cp-photo cp-float"><img src={support} alt="Support engineer with a headset and laptop, beside message, calendar, quality badge and email panels" /></figure>
       </CapHero>
       <ProductScreen label="Support" title="Support Across the Project Lifecycle" tint>
         <Stages />

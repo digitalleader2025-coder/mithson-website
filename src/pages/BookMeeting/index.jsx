@@ -11,6 +11,7 @@ import {
 import { COUNTRIES, detectLocation, zoneLabel, zoneOptions } from '../../content/timezones';
 import googleMeetLogo from '../../assets/platforms/google-meet.webp';
 import microsoftTeamsLogo from '../../assets/platforms/microsoft-teams.webp';
+import ColorIcon from '../../shared/components/ColorIcon';
 import './BookMeeting.css';
 import Captcha, { CAPTCHA_PROMPT } from '../../shared/components/Captcha';
 
@@ -46,33 +47,6 @@ function monthCells(key) {
   const cells = Array(lead).fill(null);
   for (let d = 1; d <= days; d++) cells.push(`${key}-${String(d).padStart(2, '0')}`);
   return cells;
-}
-
-function ClockIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M12 7v5l3 2" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function VideoIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3" y="6" width="12" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M15 10l6-3v10l-6-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function GlobeIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" strokeWidth="1.5" />
-    </svg>
-  );
 }
 
 function ChevronIcon({ dir }) {
@@ -296,7 +270,7 @@ export default function BookMeetingPage() {
             </p>
 
             <fieldset className="book-duration" disabled={step !== 'pick'}>
-              <legend className="book-meta-label"><ClockIcon /> Duration</legend>
+              <legend className="book-meta-label"><ColorIcon name="clock" size={22} /> Duration</legend>
               <div className="book-duration-options">
                 {BOOKING.durations.map((d) => (
                   <button
@@ -313,7 +287,7 @@ export default function BookMeetingPage() {
             </fieldset>
 
             <fieldset className="book-location" disabled={step !== 'pick'}>
-              <legend className="book-meta-label"><GlobeIcon /> Your location</legend>
+              <legend className="book-meta-label"><ColorIcon name="globe" size={22} /> Your location</legend>
               <label className="book-select-label" htmlFor="book-country">Country</label>
               <select id="book-country" className="book-select" value={country} onChange={(e) => changeCountry(e.target.value)}>
                 {COUNTRIES.map(({ code, name }) => <option key={code} value={code}>{name}</option>)}
@@ -335,7 +309,7 @@ export default function BookMeetingPage() {
               )}
             </fieldset>
 
-            <p className="book-meta"><VideoIcon /> Microsoft Teams or Google Meet — the link is emailed to you</p>
+            <p className="book-meta"><ColorIcon name="video" size={22} /> Microsoft Teams or Google Meet — the link is emailed to you</p>
 
             {summary && step !== 'pick' && (
               <p className="book-summary">

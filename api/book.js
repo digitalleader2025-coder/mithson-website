@@ -14,11 +14,11 @@ import {
   startTimes,
 } from '../src/content/booking.js';
 import { findCountry, zoneLabel } from '../src/content/timezones.js';
-import { claimBlocks, isPersistentStore, releaseBlocks, saveBooking } from './_lib/store.js';
+import { claimBlocks, isOverLimit, isPersistentStore, releaseBlocks, saveBooking } from './_lib/store.js';
 import { createTeamsMeeting, isTeamsConfigured } from './_lib/teams.js';
 import { createGoogleMeeting, isGoogleMeetConfigured } from './_lib/googleMeet.js';
 import { companyInbox, isMailConfigured, sendBookingEmails } from './_lib/mailer.js';
-import { getJsonBody, isProduction, sendJson } from './_lib/http.js';
+import { clientAddress, getJsonBody, isProduction, sendJson } from './_lib/http.js';
 import { spamCheck } from './_lib/spamCheck.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -94,6 +94,10 @@ export default async function handler(req, res) {
     console.error('[booking] meeting platform not configured', data.platform);
     const error = `${data.platformLabel} is not available right now. Choose the other platform or contact sales@mithson.com.`;
     return sendJson(res, 503, { error, fields: { platform: error } });
+  }
+
+  if (await isOverLimit('booking', clientAddress(req), BOOKING.rateLimit)) {
+    return sendJson(res, 429, { error: 'Too many attempts. Please try again later or contact sales@mithson.com.' });
   }
 
   const refused = await spamCheck(req, body, data);

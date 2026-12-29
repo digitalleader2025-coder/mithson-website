@@ -53,12 +53,19 @@ export async function releaseBlocks(date, blocks, bookingId) {
 export async function isOverLimit(scope, address, limit) {
   const key = `mithson:limit:${scope}:${address}`;
   if (redis) {
-    const count = await redis.incr(key);
-    if (count === 1) await redis.expire(key, 3600);
-    return count > limit;
+    try {
+      const count = await redis.incr(key);
+      if (count === 1) await redis.expire(key, 3600);
+      return count > limit;
+    } catch (err) {
+      // keep limiting, and keep the forms working, while Redis is down
+      console.error('[limit] Redis failed, counting in memory', err.message);
+    }
   }
-  const count = (memory.get(key) ?? 0) + 1;
-  memory.set(key, count);
+  // shortcut: counted per server instance, exact only while Redis works
+  const hourKey = `${key}:${Math.floor(Date.now() / 3600000)}`;
+  const count = (memory.get(hourKey) ?? 0) + 1;
+  memory.set(hourKey, count);
   return count > limit;
 }
 

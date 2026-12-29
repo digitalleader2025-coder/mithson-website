@@ -1,5 +1,7 @@
 # Hosting the Mithson website on Cloudflare
 
+> **Replaced on 29-12-2026 by [WEBSITE-SETUP-GUIDE.pdf](WEBSITE-SETUP-GUIDE.pdf).** Use that one. This file is kept only for the old account details.
+
 - Live address: https://mithson.pages.dev
 - Cloudflare project name: `mithson` (Workers & Pages), in the company's Cloudflare account
 - Type: Cloudflare Pages, direct upload. Nothing is published by itself: a change goes live only when you publish.

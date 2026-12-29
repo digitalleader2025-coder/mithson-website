@@ -1,4 +1,5 @@
 // Booking confirmation emails over SMTP.
+import { connect } from 'node:tls';
 import nodemailer from 'nodemailer';
 import { APPLICATION } from '../../src/content/careers.js';
 import { APPLICATION_FIELDS, ENQUIRY, formatBytes } from '../../src/content/enquiry.js';
@@ -16,6 +17,22 @@ const transport = isMailConfigured
       auth: { user: SMTP_USER, pass: SMTP_PASS },
     })
   : null;
+
+// Nodemailer connects to the mail server's IP number, which Cloudflare refuses, so the connection is opened by name here.
+// shortcut: port 465 only; on Cloudflare, port 587 needs its own handling.
+if (transport?.options.secure) {
+  transport.getSocket = ({ host, port }, done) => {
+    const socket = connect({ host, port, servername: host });
+    const fail = (err) => { socket.destroy(); done(err); };
+    const timer = setTimeout(fail, 15000, new Error('The mail server did not answer'));
+    socket.once('error', (err) => { clearTimeout(timer); fail(err); });
+    socket.once('secureConnect', () => {
+      clearTimeout(timer);
+      socket.removeAllListeners('error');
+      done(null, { connection: socket, secured: true });
+    });
+  };
+}
 
 const escapeHtml = (value = '') =>
   String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);

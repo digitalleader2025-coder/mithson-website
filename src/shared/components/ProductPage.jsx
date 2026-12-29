@@ -1,11 +1,6 @@
-import { Suspense, lazy, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import ProductSpecList from './ProductSpecList';
-import InteractiveProximityImage from '../../shared/components/InteractiveProximityImage';
 import './ProductPage.css';
-
-const ProductHeroScene = lazy(() => import('../../shared/3d/ProductHeroScene'));
 
 /* ----------------------------------------------------------------
    Reusable product page section components
@@ -24,114 +19,6 @@ export function ProductBreadcrumb({ productName }) {
         <li aria-current="page">{productName}</li>
       </ol>
     </nav>
-  );
-}
-
-/** Hero section with 3D viewer */
-export function ProductHero({ product }) {
-  const { name, tagline, shortDescription, heroDescription, accent, folder, image, images } = product;
-
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-
-  useEffect(() => {
-    if (images && images.length > 1) {
-      const t = setInterval(() => {
-        setCurrentImageIndex((prev) => (prev + 1) % images.length);
-      }, 5000);
-      return () => clearInterval(t);
-    }
-  }, [images]);
-
-  // Dynamic asset paths — user drops files here; component reads automatically
-  const heroImageSrc = image || `/src/pages/Products/${folder}/assets/hero.jpg`;
-  const modelSrc     = `/src/pages/Products/${folder}/models/product.glb`;
-
-  return (
-    <section className="product-hero" aria-labelledby="product-hero-title">
-      <div className="product-hero-inner container">
-        {/* Left Column wrapper for Desktop stacking */}
-        <div className="hero-desktop-col-left">
-          {/* Text side */}
-          <motion.div
-          className="hero-text-area"
-          initial={{ opacity: 0, x: -40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <h1 className="product-hero-title" id="product-hero-title">{name}</h1>
-          <p className="product-hero-tagline">{tagline}</p>
-        </motion.div>
-
-        <motion.div 
-          className="hero-desc-area"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-        >
-          <div className="product-hero-desc">{heroDescription || shortDescription}</div>
-          <ProductSpecList product={product} variant="hero" />
-        </motion.div>
-        </div>
-
-        {/* Right Column wrapper for Desktop stacking */}
-        <div className="hero-desktop-col-right">
-          {/* 3D / image viewer side */}
-        <motion.div
-          className="hero-viewer-area"
-          initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          aria-hidden="true"
-        >
-          <div
-            className="product-viewer-frame"
-            style={{ '--accent': accent, background: product.has3D ? undefined : 'transparent' }}
-          >
-            {product.has3D ? (
-              <Suspense fallback={null}>
-                <ProductHeroScene imageSrc={heroImageSrc} modelSrc={modelSrc} alt={name} accent={accent} />
-              </Suspense>
-            ) : images && images.length > 1 ? (
-              <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-                {images.map((src, i) => (
-                  <div key={i} style={{ 
-                    position: 'absolute', 
-                    inset: 0, 
-                    opacity: i === currentImageIndex ? 1 : 0, 
-                    transition: 'opacity 0.8s ease-in-out',
-                    pointerEvents: i === currentImageIndex ? 'auto' : 'none'
-                  }}>
-                    <InteractiveProximityImage src={src} alt={`${name} view ${i + 1}`} />
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <InteractiveProximityImage src={heroImageSrc} alt={name} />
-            )}
-            {/* Decorative frame glow */}
-            <div className="viewer-glow" style={{ '--glow-color': accent }} />
-          </div>
-        </motion.div>
-
-        {/* Action Buttons */}
-        <motion.div 
-          className="hero-actions-area"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.7, delay: 0.3 }}
-        >
-          <Link to="/connect-with-us" className="btn btn-primary" id={`product-enquire-${product.id}`}>
-            Enquire Now
-          </Link>
-        </motion.div>
-        </div>
-      </div>
-
-      {/* Background grid */}
-      <div className="product-hero-bg" aria-hidden="true">
-        <div className="hero-grid" />
-      </div>
-    </section>
   );
 }
 

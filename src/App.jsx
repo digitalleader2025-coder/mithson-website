@@ -22,7 +22,6 @@ const Resources = lazy(() => import('./pages/Resources'));
 const ApplicationData = lazy(() => import('./pages/More/ApplicationData'));
 
 // Products
-const Products = lazy(() => import('./pages/Products'));
 const CustomManufacturingHub = lazy(() => import('./pages/Products/CustomManufacturingHub'));
 const MithPlate = lazy(() => import('./pages/Products/MITH-PLATE'));
 const BrochureRequest = lazy(() => import('./pages/Preview/BrochureRequest'));
@@ -183,15 +182,16 @@ export default function App() {
               <Route path="/resources/*" element={<Navigate to="/resources" replace />} />
 
               {/* Products */}
-              <Route path="/products" element={<Products />} />
+              {/* The All Products page is parked in unused-modules; its address opens the Product Gallery */}
+              <Route path="/products" element={<Navigate to="/product-gallery" replace />} />
               <Route path="/products/custom-manufacturing" element={<CustomManufacturingHub />} />
               <Route path="/products/custom-molded-products" element={<Navigate to="/products/custom-manufacturing" replace />} />
               <Route path="/products/machined-products" element={<Navigate to="/products/custom-manufacturing" replace />} />
               <Route path="/products/mith-plate" element={<MithPlate />} />
               <Route path="/request-brochure" element={<BrochureRequest />} />
               <Route path="/products/m-uni-seal" element={<MUniSeal />} />
-              <Route path="/products/pump-seals" element={<Navigate to="/products" replace />} />
-              <Route path="/products/hammer-union-seal" element={<Navigate to="/products" replace />} />
+              <Route path="/products/pump-seals" element={<Navigate to="/product-gallery" replace />} />
+              <Route path="/products/hammer-union-seal" element={<Navigate to="/product-gallery" replace />} />
               <Route path="/products/seals-x-mas-tree" element={<Navigate to="/products/m-uni-seal" replace />} />
               <Route path="/products/seals-valve" element={<SealsValve />} />
               <Route path="/products/plug-lined-valve" element={<PlugLinedValve />} />
@@ -201,16 +201,16 @@ export default function App() {
               <Route path="/products/washers-transmission" element={<WashersTransmission />} />
               <Route path="/products/nozzles-power-grid" element={<NozzlesPowerGrid />} />
               <Route path="/products/encapsulated-o-ring" element={<EncapsulatedORing />} />
-              <Route path="/products/api-6d-ball-valve-seals" element={<Navigate to="/products" replace />} />
-              <Route path="/products/packers-stack-seals" element={<Navigate to="/products" replace />} />
+              <Route path="/products/api-6d-ball-valve-seals" element={<Navigate to="/product-gallery" replace />} />
+              <Route path="/products/packers-stack-seals" element={<Navigate to="/product-gallery" replace />} />
               <Route path="/products/valve-seals" element={<ValveSeals />} />
               <Route path="/products/valve-seats" element={<Navigate to="/products/valve-seals" replace />} />
               <Route path="/products/plug-sleeve" element={<Navigate to="/products/valve-seals" replace />} />
               <Route path="/products/back-up-rings" element={<Navigate to="/products/seals-hydraulic" replace />} />
 
               {/* Industries is parked in future-products/industries; its old addresses still land somewhere useful */}
-              <Route path="/industries/*" element={<Navigate to="/products" replace />} />
-              <Route path="/oil-gas-seal/*" element={<Navigate to="/products" replace />} />
+              <Route path="/industries/*" element={<Navigate to="/product-gallery" replace />} />
+              <Route path="/oil-gas-seal/*" element={<Navigate to="/product-gallery" replace />} />
 
               {/* Product Gallery */}
               <Route path="/product-gallery" element={<ProductGallery />} />

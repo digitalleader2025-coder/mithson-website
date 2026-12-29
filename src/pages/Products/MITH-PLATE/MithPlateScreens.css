@@ -4,7 +4,7 @@
 .mq { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 40px; }
 .mu2 .mu2-screen .mq-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 32px; align-content: space-between; padding-block: 12px; }
 .mq-points li { display: flex; align-items: flex-start; gap: 16px; }
-.mq-points svg { flex: none; box-sizing: content-box; padding: 11px; border-radius: 14px; background: #e3f1ff; color: #0a5fd0; }
+.mq-points svg { flex: none; box-sizing: content-box; padding: 9px; border-radius: 14px; background: #e3f1ff; }
 .mq-points strong { font-size: 1.08rem; }
 .mu2 .mu2-screen .mq-points p { margin-top: 2px; font-size: 0.9rem; }
 .mq-side { padding: 22px 24px; border-radius: 18px; background: #f3f8ff; }
@@ -30,7 +30,6 @@
 .mu2 .mu2-screen ul.mq3-points { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; padding: 0; list-style: none; }
 .mq3-points li { position: relative; padding-left: 20px; font-size: 0.86rem; }
 .mq3-points li::before { content: ''; position: absolute; left: 2px; top: 0.4em; width: 8px; height: 8px; border-radius: 50%; background: #42a4ff; }
-.mq3-panel .mq3-note { padding: 8px 12px; border-radius: 10px; background: #e3f1ff; font-size: 0.8rem; }
 @keyframes mq-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 1100px) {

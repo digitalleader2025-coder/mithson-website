@@ -184,12 +184,14 @@
 
 .hsse-hero-bg {
   position: absolute;
-  inset: var(--nav-height) 0 0 auto;
-  width: 82%;
-  background-position: right center;
+  inset: 0 0 auto auto; /* runs up behind the menu bar */
+  width: min(82%, 160svh); /* keeps the objects above the white bar on short screens */
+  aspect-ratio: 16 / 9;
   background-size: cover;
-  -webkit-mask-image: linear-gradient(90deg, transparent 18%, #000 58%);
-  mask-image: linear-gradient(90deg, transparent 18%, #000 58%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%), linear-gradient(#000 80%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 45%), linear-gradient(#000 80%, transparent);
+  mask-composite: intersect;
 }
 
 .hsse-hero .container {
@@ -1380,7 +1382,9 @@
 .hsse-page .hsse-head { margin-bottom: var(--space-5); }
 
 /* certificates: choices, then the chosen one */
-.hsse-certtabs { justify-content: center; margin-top: var(--space-3); }
+/* four equal buttons across the full width of the card below; two by two on phones */
+.hsse-certtabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3) clamp(12px, 9%, 122px); margin-top: var(--space-3); }
+.hsse-certtabs button { min-height: 60px; padding: 0 var(--space-3); font-size: 1.12rem; }
 .hsse-certpanel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
@@ -1423,6 +1427,8 @@
   .hsse-page .hsse-section { padding-block: var(--space-8); }
   .hsse-half { padding: var(--space-4); }
   .hsse-points--two { grid-template-columns: minmax(0, 1fr); }
+  .hsse-certtabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hsse-certtabs button { min-height: 52px; font-size: 1rem; }
   .hsse-certpanel { padding: var(--space-4); }
   .hsse-certpanel .hsse-certgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -1435,26 +1441,19 @@
 
 .hsse-fact-icon svg { width: 76%; height: 76%; }
 
-/* The lab picture in full colour: beside the text on laptops, above it on tablets and phones */
-@media (min-width: 1101px) and (max-width: 1450px) {
-  .hsse-hero-bg {
-    height: 46vw;
-    -webkit-mask-image: linear-gradient(90deg, transparent 18%, #000 58%), linear-gradient(#000 82%, transparent);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(90deg, transparent 18%, #000 58%), linear-gradient(#000 82%, transparent);
-    mask-composite: intersect;
-  }
-}
+/* The health and safety picture: beside the text on laptops, above it on tablets and phones */
 @media (max-width: 1100px) {
+  .hsse-certtabs { column-gap: 3%; }
   .hsse-page .hsse-hero { --photo: min(56.25vw, 60svh); min-height: 0; padding-top: calc(var(--nav-height) + var(--photo) + var(--space-5)); }
   .hsse-hero-bg {
-    inset: var(--nav-height) 0 auto;
+    inset: calc(var(--nav-height) * 0.4) 0 auto;
     width: 100%;
-    height: var(--photo);
-    background-position: center top;
+    height: calc(var(--nav-height) * 0.6 + var(--photo));
+    aspect-ratio: auto;
+    background-position: right center;
     transform: none !important;
-    -webkit-mask-image: linear-gradient(#000 85%, transparent);
-    mask-image: linear-gradient(#000 85%, transparent);
+    -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 85%, transparent);
+    mask-image: linear-gradient(transparent, #000 22%, #000 85%, transparent);
   }
   .hsse-hero .hsse-hero-grid { grid-template-columns: minmax(0, 1fr); }
 }

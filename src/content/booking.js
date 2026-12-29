@@ -3,6 +3,7 @@
 // sees the same slots converted to the time zone they pick.
 export const BOOKING = {
   timeZone: 'Asia/Kolkata',
+  rateLimit: 10, // booking attempts allowed from one address per hour
   timeZoneLabel: 'India Standard Time (IST)',
   utcOffsetMinutes: 330,
   dayStart: 8 * 60, // 8:00 am

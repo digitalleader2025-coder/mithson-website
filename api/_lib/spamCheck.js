@@ -2,6 +2,7 @@
 import { TEST_SECRET_KEY } from '../../src/content/brochureRequest.js';
 import { isNewTemporaryDomain, isPublicNumber, isTemporaryEmail } from './temporaryContacts.js';
 import { clientAddress, isProduction } from './http.js';
+import { UNSAFE_LINK, hasUnsafeLink } from './unsafeLinks.js';
 
 const TEMPORARY_EMAIL = 'Temporary email addresses are not accepted. Use your work or personal email.';
 const TEMPORARY_PHONE = 'Temporary phone numbers are not accepted. Use your own number, or email sales@mithson.com.';
@@ -37,5 +38,6 @@ export async function spamCheck(req, body, { email, phone }) {
     }
   }
 
+  if (await hasUnsafeLink(body)) return { status: 400, body: { error: UNSAFE_LINK } };
   return (await isNewTemporaryDomain(email)) ? fieldProblem({ email: TEMPORARY_EMAIL }) : null;
 }

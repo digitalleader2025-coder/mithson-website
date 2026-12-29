@@ -21,26 +21,27 @@ const PHONE_LIST = 'https://raw.githubusercontent.com/iP1SMS/disposable-phone-nu
 const KEEP_MS = 12 * 60 * 60 * 1000;
 const cache = {};
 
-async function publicList(url, read) {
-  if (cache[url]?.until > Date.now()) return cache[url].entries;
+// The lists stay plain text: turning 4 MB into objects takes more time than Cloudflare's free plan gives a request.
+async function publicList(url) {
+  if (cache[url]?.until > Date.now()) return cache[url].text;
   try {
     const reply = await fetch(url, { signal: AbortSignal.timeout(8000) });
     if (!reply.ok) throw new Error(`HTTP ${reply.status}`);
-    cache[url] = { entries: new Set(read(await reply.text())), until: Date.now() + KEEP_MS };
+    cache[url] = { text: `\n${await reply.text()}\n`, until: Date.now() + KEEP_MS };
   } catch (err) {
     // the older copy, or the built-in checks alone, still work
     console.error('[brochure] could not read a block list', err.message);
   }
-  return cache[url]?.entries ?? new Set();
+  return cache[url]?.text ?? '';
 }
 
 /** Built-in package first, then the GitHub list (which also covers "anything.listed-domain.com"). */
 export async function isTemporaryEmail(email) {
   const address = String(email).trim().toLowerCase();
   if (!MailChecker.isValid(address)) return true;
-  const listed = await publicList(EMAIL_LIST, (text) => text.split(/\s+/).filter(Boolean));
+  const listed = await publicList(EMAIL_LIST);
   const parts = address.split('@').pop().split('.');
-  return parts.slice(0, -1).some((_, i) => listed.has(parts.slice(i).join('.')));
+  return parts.slice(0, -1).some((_, i) => listed.includes(`\n${parts.slice(i).join('.')}\n`));
 }
 
 /** A live lookup for the new ones. Only the part after "@" is sent, never the person's address. */
@@ -66,6 +67,6 @@ export async function isPublicNumber(phone) {
   const digits = phoneDigits(phone).replace(/^0+/, '');
   if (PUBLIC_NUMBERS.some((n) => digits.endsWith(n) || (digits.length >= 10 && n.endsWith(digits)))) return true;
   // the list stores numbers with their country code; a bare 10-digit number is read as Indian
-  const listed = await publicList(PHONE_LIST, (text) => Object.keys(JSON.parse(text)));
-  return listed.has(digits) || (digits.length === 10 && listed.has(`91${digits}`));
+  const listed = await publicList(PHONE_LIST);
+  return listed.includes(`"${digits}"`) || (digits.length === 10 && listed.includes(`"91${digits}"`));
 }

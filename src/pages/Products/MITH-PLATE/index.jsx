@@ -18,11 +18,11 @@ import {
 } from '../../../content/mithPlate';
 import mithPlateImage from './assets/mith-plate.webp';
 import './MithPlate.css';
-import PlateModel from './PlateModel';
 import PlateStage from './PlateStage';
 import usePageMeta from '../../../shared/hooks/usePageMeta';
 import { brochureLink } from '../../../content/brochureRequest';
 import { ProductViewer, ProductScreen, OrderBand } from '../../../shared/components/ProductShowcase';
+import ColorIcon from '../../../shared/components/ColorIcon';
 import banner from '../../../shared/components/ProductShowcase/banners/mith-plate.webp';
 import imgCarbon from './assets/materials/carbon-ptfe.webp';
 import imgPeek from './assets/materials/glass-peek.webp';
@@ -316,8 +316,8 @@ const MATERIAL_IMAGES = { 'carbon-ptfe': imgCarbon, 'glass-peek': imgPeek, nylon
 const POINTS = [
   ['feather', 'Reduced moving mass', 'Low-density polymer reduces inertia, supporting rapid opening and closing.'],
   ['shield', 'Reduced impact stress', 'Lower elastic modulus than steel reduces seat and guard impact stress.'],
-  ['wave', 'Impact damping', 'Viscoelastic material behaviour dissipates part of the impact energy.'],
-  ['gas', 'Particulate tolerance', 'Helps resist nicks and cracks from debris.'],
+  ['damper', 'Impact damping', 'Viscoelastic material behaviour dissipates part of the impact energy.'],
+  ['particles', 'Particulate tolerance', 'Helps resist nicks and cracks from debris.'],
   ['seal', 'Seat conformity', 'The polymer face conforms to the seat, limiting reverse leakage.'],
   ['drawing', 'Application-specific geometry', 'Plate thickness and port profile to customer drawing.'],
 ];
@@ -331,7 +331,7 @@ function Overview() {
       </div>
       <div className="mq">
         <ul className="mq-points">
-          {POINTS.map(([icon, title, text]) => <li key={title}><Icon name={icon} size={26} /><div><strong>{title}</strong><p>{text}</p></div></li>)}
+          {POINTS.map(([icon, title, text]) => <li key={title}><ColorIcon name={icon} size={30} /><div><strong>{title}</strong><p>{text}</p></div></li>)}
         </ul>
         <aside className="mq-side">
           <h3>Applications</h3>
@@ -350,7 +350,6 @@ function Overview() {
 function Materials() {
   const [open, setOpen] = useState(0);
   const m = materials[open];
-  const note = m.warning || m.reference?.trim();
   return (
     <ProductScreen tint label="Available materials" title="Material Selection for Compressor Valve Plates" sub="Each polymer offers a different balance of mechanical strength, stiffness, friction, wear resistance and thermal capability.">
       <div className="mq3">
@@ -370,11 +369,9 @@ function Materials() {
             <h3>{m.name}</h3>
             <p>{m.intro}</p>
             <ul className="mq3-points">{m.points.map((t) => <li key={t}>{t}</li>)}</ul>
-            {note && <p className="mq3-note">{note}</p>}
           </div>
         </article>
       </div>
-      <p className="mu2-note">Final grade, dimensions and operating limits are confirmed by Mithson against the compressor design.</p>
     </ProductScreen>
   );
 }

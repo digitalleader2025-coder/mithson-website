@@ -23,13 +23,13 @@ export const customManufacturingHub = {
     { name: 'Custom Machined Products', text: 'Components machined from solid polymer to drawing by turning, milling and drilling, with no mold required. This route suits rigid components, special geometries, samples and smaller batches.' },
   ],
   waysNote: 'Many components can be produced by either route, and PTFE components often combine both. Mithson engineers advise on route selection.',
-  // screen 3: [title, what we do, picture, what the customer sends, confirms or receives]
+  // screen 3: [title, what we do, picture]
   steps: [
-    ['Requirement Input', 'Drawing, CAD model, sample or operating conditions, with data for the existing component.', input, 'Input: service conditions and quantity.'],
-    ['Material Selection', 'Elastomers, fluoropolymers and thermoplastics compared against service conditions.', material, 'Output: material recommendation.'],
-    ['Design Review', 'Dimensions, fits and surface finish reviewed. Mold preparation for molded components.', review, 'Approval: drawing before manufacture.'],
-    ['Sample Part', 'First article produced and inspected before batch production.', sample, 'Approval: first article.'],
-    ['Production', 'Molded in dedicated tooling, or CNC turned, milled, drilled and threaded.', production, 'Selection: molding or machining route.'],
-    ['Inspection and Support', 'Dimensional and visual inspection to drawing, with technical support after delivery.', inspect, 'Output: components verified to drawing.'],
+    ['Requirement Input', 'Drawing, CAD model, sample or operating conditions, with data for the existing component.', input],
+    ['Material Selection', 'Elastomers, fluoropolymers and thermoplastics compared against service conditions.', material],
+    ['Design Review', 'Dimensions, fits and surface finish reviewed. Mold preparation for molded components.', review],
+    ['Sample Part', 'First article produced and inspected before batch production.', sample],
+    ['Production', 'Molded in dedicated tooling, or CNC turned, milled, drilled and threaded.', production],
+    ['Inspection and Support', 'Dimensional and visual inspection to drawing, with technical support after delivery.', inspect],
   ],
 };

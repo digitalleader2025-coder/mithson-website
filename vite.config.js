@@ -41,9 +41,5 @@ export default defineConfig(({ mode }) => {
       allowedHosts: ['.trycloudflare.com'],
       watch: { ignored: ['**/flow-mcp/**'] },
     },
-    build: {
-      // The lazy-loaded 3D library is about 950 kB on its own
-      chunkSizeWarningLimit: 1000,
-    },
   }
 })

@@ -24,7 +24,8 @@ import stepMaterial from '../../Capabilities/Redesign/assets/photo-material.webp
 import stepDesign from '../../Capabilities/Redesign/assets/photo-design.webp';
 import stepPrototype from '../../Capabilities/Redesign/assets/photo-prototype.webp';
 import stepManufacture from '../../Capabilities/Redesign/assets/photo-manufacture.webp';
-import stepSupport from '../../Capabilities/Redesign/assets/photo-support.webp';
+import stepSupport from '../../../assets/about/step-support.svg';
+import ColorIcon from '../../../shared/components/ColorIcon';
 import './AboutUs.css';
 
 const INDUSTRY_IMAGES = {
@@ -43,24 +44,8 @@ const PLACES = [
   { unit: 'Unit 03', name: 'Oilfield Polymer Products Manufacturing Division', location: 'Located in Kayar, Mambakkam', image: imgUnit2 },
 ];
 
-// Line icons, drawn on a 24px grid
-const ICONS = {
-  calendar: <path d="M4 5h16v15H4zM4 9h16M9 3v4M15 3v4" />,
-  layers: <path d="M12 3 3 8l9 5 9-5-9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" />,
-  sectors: <><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" /></>,
-  pin: <><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11Z" /><circle cx="12" cy="10" r="2.5" /></>,
-};
-
-const STAT_ICONS = ['calendar', 'layers', 'sectors', 'pin'];
+const STAT_ICONS = ['calendar', 'layers', 'factory', 'pin'];
 const LIFECYCLE_PHOTOS = [stepApplication, stepMaterial, stepDesign, stepPrototype, stepManufacture, stepSupport];
-
-function Icon({ name, size = 24 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {ICONS[name]}
-    </svg>
-  );
-}
 
 const Arrow = ({ back }) => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -147,8 +132,8 @@ function Hero() {
               high-performance sealing solutions for critical industries.
             </p>
             <div className="about-actions">
-              <Link to="/book-a-meeting" className="btn btn-primary"><Icon name="calendar" size={18} /> Book a Meeting</Link>
-              <Link to="/products" className="btn btn-outline">Explore Products</Link>
+              <Link to="/book-a-meeting" className="btn btn-primary">Book a Meeting</Link>
+              <Link to="/product-gallery" className="btn btn-outline">Explore Products</Link>
             </div>
           </motion.div>
         </div>
@@ -156,7 +141,7 @@ function Hero() {
         <Stagger as="ul" className="about-stats">
           {aboutStats.map((stat, index) => (
             <motion.li key={stat.label} variants={item}>
-              <span className="about-icon"><Icon name={STAT_ICONS[index]} /></span>
+              <span className="about-icon"><ColorIcon name={STAT_ICONS[index]} size={32} /></span>
               <div>
                 <strong><CountUp value={stat.value} suffix={stat.suffix} plain={stat.plain} /></strong>
                 <span>{stat.label}</span>
@@ -268,7 +253,7 @@ export default function AboutUsPage() {
                 <figcaption>
                   <span className="about-place-unit">{place.unit}</span>
                   <strong>{place.name}</strong>
-                  <p><Icon name="pin" size={18} />{place.location}</p>
+                  <p><ColorIcon name="pin" size={20} />{place.location}</p>
                 </figcaption>
               </motion.figure>
             ))}
@@ -321,7 +306,7 @@ export default function AboutUsPage() {
               </div>
               <div className="about-cta-actions">
                 <Link to="/connect-with-us/application-data" className="btn btn-white">Discuss Your Application <Arrow /></Link>
-                <Link to="/products" className="btn btn-outline-white">Explore Our Products <Arrow /></Link>
+                <Link to="/product-gallery" className="btn btn-outline-white">Explore Our Products <Arrow /></Link>
                 <Link to="/book-a-meeting" className="btn btn-outline-white">Book a Meeting <Arrow /></Link>
               </div>
             </div>

@@ -13,11 +13,10 @@
 .flow-arrow path { vector-effect: non-scaling-stroke; }
 .flow li:nth-child(3) .flow-arrow { top: calc(100% + 18px); left: calc(50% - 23px); width: 46px; height: 20px; rotate: 90deg; }
 .flow li:nth-child(n + 4) .flow-arrow { left: auto; right: calc(100% + var(--gap) / 2 - 50px); rotate: 180deg; }
-/* a longer flow (Custom Manufacturing): wider columns, smaller pictures, one extra line per step */
+/* a longer flow (Custom Manufacturing): wider columns, smaller pictures */
 .flow.flow.flow--long { --pic: clamp(104px, 17svh, 140px); --gap: 70px; gap: 46px var(--gap); max-width: 1230px; }
 .flow.flow.flow--long p { font-size: 0.88rem; line-height: 1.42; }
 .flow--long li:nth-child(3) .flow-arrow { top: calc(100% + 13px); left: calc(50% - 16px); width: 32px; }
-.flow.flow .flow-you { margin-top: 3px; font-weight: 600; color: #1668d8; }
 @media (max-width: 999px) {
   .flow.flow, .flow.flow.flow--long { --pic: clamp(120px, 20vw, 170px); --gap: 44px; }
   .flow-arrow { width: 56px; left: calc(100% + var(--gap) / 2 - 28px); }

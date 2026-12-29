@@ -29,7 +29,7 @@ export default function AoddScreens() {
     <>
       <ProductScreen label="How it works" title="Mithson Components in an AODD Pump">
         <div className="mu2-card ao-how">
-          <img src={pump} alt="Blue air-operated double diaphragm pump" width="725" height="1144" loading="lazy" />
+          <img src={pump} alt="Cutaway of a blue air-operated double diaphragm pump showing the diaphragm, shaft and check balls" width="896" height="1337" loading="lazy" />
           <div className="ao-text">
             <p>
               Compressed air drives two <strong>Mithson AODD diaphragms</strong>, which displace the process fluid and isolate it from the air side.

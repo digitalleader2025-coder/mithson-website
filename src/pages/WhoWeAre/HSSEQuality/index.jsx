@@ -9,8 +9,7 @@ import {
   safetyShort,
   hsseFacts,
 } from '../../../content/hssePage';
-// Backgrounds differ from the About page so each page has its own look
-import imgHeroBg from '../../../assets/industries/Life Science.webp';
+import imgHeroBg from '../../../assets/hsse/hero-hse.webp';
 import ColorIcon from '../../../shared/components/ColorIcon';
 import './HSSEQuality.css';
 
@@ -62,7 +61,7 @@ function Hero() {
 
   return (
     <section ref={ref} className="hsse-hero" id="hsse-top">
-      <motion.div className="hsse-hero-bg" style={{ y: bgY, backgroundImage: `url("${imgHeroBg}")` }} role="img" aria-label="Material sample being examined under a microscope" />
+      <motion.div className="hsse-hero-bg" style={{ y: bgY, backgroundImage: `url("${imgHeroBg}")` }} role="img" aria-label="Globe, safety helmet and health symbol in light blue glass" />
       <div className="container hsse-hero-grid">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE }}>
           <span className="hsse-label">HSSE & Quality</span>

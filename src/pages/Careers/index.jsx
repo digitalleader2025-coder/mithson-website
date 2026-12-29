@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import ScrollReveal from '../../shared/components/ScrollReveal';
 import { company } from '../../content/company';
-import { products } from '../../content/products';
+import { menuProducts } from '../../content/menuProducts';
+import encapsulatedORing from '../Products/Encapsulated-O-Ring/assets/orings/fkm-core.webp';
 import { COUNTRIES } from '../../content/timezones';
 import { uploadFile } from '../../content/enquiry';
 import {
@@ -74,11 +75,9 @@ function OpenRoles() {
   );
 }
 
-const showcase = careerProducts.map(({ id, use }) => {
-  const product = products.find((item) => item.id === id);
-  const image = product.carouselImage ?? (Array.isArray(product.image) ? product.image[0] : product.image);
-  return { ...product, use, cardImage: image };
-});
+// The menu entry covers all O-rings; this card is about the encapsulated one
+const OWN = { 'encapsulated-o-ring': { name: 'Encapsulated O-Ring', image: encapsulatedORing } };
+const showcase = careerProducts.map(({ id, use }) => ({ ...menuProducts.find((item) => item.slug === id), use, ...OWN[id] }));
 
 function Arrow({ direction }) {
   return (
@@ -130,16 +129,15 @@ function ProductShowcase() {
       </div>
       <div className="careers-products" ref={rowRef} onScroll={updateEnds}>
         {showcase.map((product) => (
-          <Link key={product.id} to={product.path} className="careers-product">
+          <Link key={product.slug} to={product.path} className="careers-product">
             <div className="careers-product-image">
-              <img src={product.cardImage} alt={product.name} />
+              <img src={product.image} alt={product.name} />
             </div>
             <h4>{product.name}</h4>
             <p>{product.use}</p>
           </Link>
         ))}
       </div>
-      <Link to="/products" className="btn btn-outline careers-products-all">View All Products</Link>
     </>
   );
 }

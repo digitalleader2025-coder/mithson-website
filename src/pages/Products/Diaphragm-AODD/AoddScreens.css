@@ -1,6 +1,6 @@
 /* Diaphragm - AODD: screens 2 and 3 */
 .ao-how { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: center; padding: 28px 40px; background: linear-gradient(100deg, #e3f1ff, #fff 62%); }
-.ao-how img { display: block; width: 100%; height: clamp(300px, 100svh - 290px, 520px); object-fit: contain; }
+.ao-how img { display: block; width: 100%; height: clamp(300px, 100svh - 290px, 520px); object-fit: contain; mix-blend-mode: multiply; }
 .mu2 .mu2-screen .ao-how p { max-width: 34em; margin: 0; font-size: 1rem; line-height: 1.75; text-wrap: pretty; }
 .ao-text { display: grid; gap: 18px; }
 .mu2 .mu2-screen .ao-how strong { font: inherit; font-weight: 700; color: var(--color-navy-base); }

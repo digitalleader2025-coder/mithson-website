@@ -10,7 +10,7 @@ import design from './assets/photo-design.webp';
 import prototype from './assets/photo-prototype.webp';
 import manufacture from './assets/photo-manufacture.webp';
 import test from './assets/photo-test.webp';
-import support from './assets/photo-support.webp';
+import support from '../../../assets/about/step-support.svg';
 
 const STEPS = [
   ['Material', 'Material selection against media, temperature and pressure.', material],
